@@ -903,6 +903,7 @@ const micOff = () => {
     s.rec.addEventListener('stop', offTracks); setTimeout(offTracks, 1000);
     try { s.rec.stop(); } catch(e) { offTracks(); }
   } else offTracks();
+  if (s.recWait && s.job.noRec) s.job.noRec('녹음 마이크가 아직 준비되지 않았어요. 한 번 더 해볼까?');  /* 폰이 마이크를 끝내 안 내줬어요 */
   s.recWait = false;
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}  // 녹음용 오디오 세션을 놓아요
 };
