@@ -194,7 +194,7 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 .big:disabled{opacity:.45}
 /* 듣기·말하기: 글씨·아이콘·높이 1.5배 */
 #blend,#mic{font-size:31.5px;min-height:90px;padding:8px 6px;line-height:1.15}
-#blend::before,#mic::before{content:"";display:inline-block;width:33px;height:33px;margin-right:10px;vertical-align:-6px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#blend::before,#mic::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.32em;vertical-align:-.19em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 #blend{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 #mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 @keyframes pulse{50%{transform:scale(1.04)}}
@@ -359,27 +359,28 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
   .lvl button{min-height:40px}
 }
 @media (min-width: 600px) and (min-height: 450px) and (min-aspect-ratio: 3/4) {
-  /* ABC 도로: 그림 왼쪽, 단어·블록·버튼 오른쪽 */
-  #english .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:18px;align-items:center}
-  #english .card > .pic{grid-column:1;grid-row:1 / span 6;font-size:clamp(120px,19vw,190px);margin:0}
-  #english .card > :not(.pic){grid-column:2}
-  #english .word{font-size:46px;justify-self:center}
-  #english .blocks{gap:14px;margin:8px 0 4px}
-  #english .fb{min-height:20px;margin-top:4px}
-  #english .hint{margin-top:6px}
-  #english .acts{margin-top:12px}
-  #english .blk{width:clamp(92px,12.5vw,120px);height:clamp(92px,12.5vw,128px);font-size:clamp(58px,8vw,76px);border-radius:24px}
-  /* 123 공사장: 트럭 왼쪽, 문제·답 오른쪽 */
-  #math .card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:18px;align-items:center}
-  #math .card > .beads{grid-column:1;grid-row:1 / span 5;flex-direction:column;margin:0}
-  #math .card > :not(.beads){grid-column:2}
-  #math .grp{grid-template-columns:repeat(5,clamp(40px,6vw,56px))}
-  #math .bead{width:clamp(40px,6vw,56px)}
-  #math .op{line-height:1}
-  #math .q{font-size:22px;margin:0 0 4px}
-  #math .eq{font-size:46px;margin:0 0 4px}
-  #math .choices button{min-height:70px}
-  #math .fb{min-height:30px;margin-top:6px}
+  /* 펼친 화면: 보통 폰처럼 위에서 아래로 쌓되, 넓은 만큼 크게. 너무 퍼지지 않게 최대 폭 680px, 가운데 정렬 */
+  main{max-width:680px}
+  .top .row,.road,.build{max-width:calc(680px - 2 * max(4vw,14px))}
+  .tabs{width:min(calc(680px - 2 * max(4vw,14px)),calc(100% - 2 * max(4vw,14px)))}
+  /* ABC 도로 */
+  #english .pic{font-size:clamp(120px,20vw,170px)}
+  #english .word{font-size:clamp(56px,9vw,76px)}
+  #english .blocks{gap:16px}
+  #english .blk{width:clamp(104px,16vw,132px);height:clamp(112px,17vw,142px);font-size:clamp(66px,10vw,86px);border-radius:26px}
+  #blend,#mic{font-size:clamp(31.5px,5vw,40px);min-height:clamp(90px,14vw,112px)}
+  .wnav .big{min-height:72px;font-size:26px}
+  /* 123 공사장 */
+  .mode button{min-height:58px;font-size:22px}
+  #math .q{font-size:30px}
+  #math .grp{grid-template-columns:repeat(5,clamp(50px,8vw,66px))}
+  #math .bead{width:clamp(50px,8vw,66px)}
+  #math .op{font-size:56px}
+  #math .eq{font-size:clamp(56px,9vw,72px)}
+  #math .choices{gap:16px}
+  #math .choices button{min-height:clamp(96px,15vw,120px);font-size:clamp(54px,8.5vw,68px)}
+  #mnext{min-height:72px;font-size:26px}
+  .lvl button{min-height:50px;font-size:18px}
 }
 </style>
 <svg class="zoom" id="zoom" aria-hidden="true"><use width="100%" height="100%" href="#race"/></svg>
@@ -481,43 +482,113 @@ const say = (text, rate = 0.8, lang = 'en-US') => new Promise(res => {
 });
 
 /* ---------- 사람 목소리 파일 (sounds/, Google Cloud TTS Chirp 3 HD) ----------
-   하나의 Audio로 차례대로 재생해요. 파일을 못 불러오면 그 말만 기본 음성(speechSynthesis)으로 대신해요. */
+   페이지가 열릴 때 소리를 모두 미리 받아 풀어 두고(Web Audio), 앞뒤 무음을 잘라 둬요.
+   그래서 누르는 순간 바로 나고, 숫자 → 칭찬 사이도 거의 쉬지 않아요(0.05초).
+   Web Audio를 못 쓰거나 파일을 못 불러오면 예전처럼 Audio 요소, 그래도 안 되면 기본 음성(speechSynthesis)으로 대신해요. */
+const AC = window.AudioContext || window.webkitAudioContext;
+let ac = null;
+try { if (AC) ac = new AC(); } catch(e) {}
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {} /* 아이폰 무음 스위치를 켜도 들리게 */
+const GAP = 0.05;
+const bufs = new Map();
+const trimSilence = buf => { /* 앞뒤 무음 자르기: -40dB(0.01)보다 작은 부분, 앞 10ms·뒤 30ms는 남겨요 */
+  const n = buf.length, th = 0.01, chs = [...Array(buf.numberOfChannels)].map((_, c) => buf.getChannelData(c));
+  const loud = i => chs.some(d => Math.abs(d[i]) > th);
+  let a = 0, b = n - 1;
+  while (a < n && !loud(a)) a++;
+  while (b > a && !loud(b)) b--;
+  if (a >= b) return buf;
+  a = Math.max(0, a - Math.round(buf.sampleRate * 0.01)); b = Math.min(n - 1, b + Math.round(buf.sampleRate * 0.03));
+  const out = ac.createBuffer(buf.numberOfChannels, b - a + 1, buf.sampleRate);
+  chs.forEach((d, c) => out.getChannelData(c).set(d.subarray(a, b + 1)));
+  out.trimmed = { head: a / buf.sampleRate, tail: (n - 1 - b) / buf.sampleRate };
+  return out;
+};
+const load = src => {
+  if (!ac) return Promise.resolve(null);
+  if (!bufs.has(src)) bufs.set(src, fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    .then(ab => new Promise((res, rej) => ac.decodeAudioData(ab, res, rej))).then(trimSilence).catch(() => null));
+  return bufs.get(src);
+};
+const wake = () => { if (ac && ac.state !== 'running') { try { ac.resume(); } catch(e) {} } };
+let nodes = [], gen = 0, chain = Promise.resolve();
+/* 미리 풀어 둔 소리 하나를 지금(또는 at 시각에) 재생 */
+const playBuf = (buf, at = 0) => {
+  const s = ac.createBufferSource(); s.buffer = buf; s.connect(ac.destination);
+  s.start(at || 0); nodes.push(s);
+  return new Promise(res => { s.onended = () => { nodes = nodes.filter(x => x !== s); res(); }; });
+};
+/* 예비: Audio 요소 → 기본 음성 */
 const vo = new Audio(); vo.preload = 'auto';
-let curFin = null, gen = 0, chain = Promise.resolve();
-const playOne = (src, text, lang) => new Promise(res => {
-  let over = false, fell = false;
-  const fin = () => { if (over) return; over = true; if (curFin === fin) curFin = null; res(); };
-  curFin = fin;
-  const fallback = () => { if (over || fell || curFin !== fin) return; fell = true; say(text, lang === 'en-US' ? 0.75 : 1, lang).then(fin); };
-  vo.onended = fin; vo.onerror = fallback;
-  vo.muted = false; vo.src = src;
+const playEl = (src, text, lang) => new Promise(res => {
+  let over = false; const fin = () => { if (!over) { over = true; res(); } };
+  const fallback = () => { if (over) return; say(text, lang === 'en-US' ? 0.75 : 1, lang).then(fin); };
+  vo.onended = fin; vo.onerror = fallback; vo.src = src;
   try { const p = vo.play(); if (p) p.catch(fallback); } catch(e) { fallback(); }
   setTimeout(fin, 6000);
 });
-const stopVoice = () => { gen++; try { vo.pause(); } catch(e) {} try { speechSynthesis.cancel(); } catch(e) {} if (curFin) curFin(); };
-/* items: [[파일, 대신 읽을 말, 언어], ...]  after: 지금 말이 끝난 뒤에 이어서 */
+const stopVoice = () => {
+  gen++;
+  nodes.forEach(s => { try { s.onended && s.onended(); s.stop(); } catch(e) {} }); nodes = [];
+  try { vo.pause(); } catch(e) {} try { speechSynthesis.cancel(); } catch(e) {}
+};
+/* items: [[파일, 대신 읽을 말, 언어], ...]  after: 지금 말이 끝난 뒤에 이어서
+   미리 불러 둔 소리끼리는 한꺼번에 시간표를 짜서 빈틈없이 이어 재생해요. */
 const speak = (items, after = false) => {
+  wake();
   if (!after) stopVoice();
   const g = gen;
-  chain = (after ? chain : Promise.resolve()).then(async () => { for (const [src, text, lang] of items) { if (g !== gen) return; await playOne(src, text, lang); } });
+  const run = async () => {
+    let i = 0;
+    while (i < items.length) {
+      if (g !== gen) return;
+      const ready = [];
+      for (; i < items.length; i++) { const b = await load(items[i][0]); if (!b || (ac && ac.state !== 'running')) break; ready.push(b); }
+      if (ready.length) {
+        let t = ac.currentTime, last;
+        for (const b of ready) { last = playBuf(b, t); t += b.duration + GAP; }
+        await last;
+        continue;
+      }
+      if (g !== gen) return;
+      const [src, text, lang] = items[i++];
+      await playEl(src, text, lang);
+    }
+  };
+  chain = after ? chain.then(run) : run();
   return chain;
 };
 const KO = (id, text) => [`sounds/ko/${id}.mp3`, text, 'ko-KR'];
 const EN = w => [`sounds/en/${w}.mp3`, w, 'en-US'];
-/* 아이폰은 첫 터치 때 소리를 한 번 열어 둬야 나중에(음성 인식 뒤 등) 재생돼요 */
-document.addEventListener('pointerdown', function unlock() {
-  document.removeEventListener('pointerdown', unlock, true);
-  if (vo.src) return;
-  const g = gen; vo.muted = true; vo.src = 'sounds/ko/maja.mp3';
-  try { vo.play().then(() => { if (g === gen && !curFin) vo.pause(); vo.muted = false; }).catch(() => { vo.muted = false; }); } catch(e) { vo.muted = false; }
-}, true);
+/* 아이폰: 첫 터치 때 소리를 깨워 둬요 (아주 짧은 무음을 한 번 재생) */
+const unlock = () => {
+  if (!ac) return;
+  wake();
+  try { const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0); } catch(e) {}
+  if (ac.state === 'running') ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.removeEventListener(ev, unlock, true));
+};
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
 const PRAISE = [['jalhaesseo', '잘했어!', '🎉'], ['choegoya', '최고야!', '🌟'], ['dingdongdaeng', '딩동댕!', '👏'], ['meotjida', '멋지다!', '💪'], ['wa-daedanhae', '와, 대단해!', '🤩'], ['jeongdabiya', '정답이야!', '⭕']];
 let lastPraise = -1;
 const pickPraise = () => { let i; do { i = Math.floor(Math.random() * PRAISE.length); } while (i === lastPraise); lastPraise = i; return PRAISE[i]; };
 const EN_CHEER = [['jalhaesseo', '잘했어!', '🎉'], ['majasseo', '맞았어!', '🌟'], ['maja', '맞아!', '👏'], ['geureochi', '그렇지!', '💪']];
 let enCheer = 0;
+/* 페이지가 열릴 때 모두 미리 불러 둬요 */
+[...PRAISE, ...EN_CHEER].forEach(p => load(KO(p[0])[0]));
+for (let n = 0; n <= 29; n++) load(KO('num-' + n)[0]);
+['retry-count', 'retry-again', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
+WORDS.forEach(w => load(EN(w.w)[0]));
+Object.values(SOUNDS).forEach(load);
 const playLetter = ch => {
-  if (SOUNDS[ch]) return new Promise(res => { const a = new Audio(SOUNDS[ch]); a.onended = a.onerror = res; a.play().catch(res); setTimeout(res, 3000); });
+  if (SOUNDS[ch]) {
+    wake();
+    const b = bufs.get(SOUNDS[ch]);
+    return Promise.resolve(b).then(buf => {
+      if (buf && ac.state === 'running') return playBuf(buf);
+      return new Promise(res => { const a = new Audio(SOUNDS[ch]); a.onended = a.onerror = res; a.play().catch(res); setTimeout(res, 3000); });
+    });
+  }
   return say(APPROX[ch] || ch, 0.7);
 };
 if (Object.keys(SOUNDS).length) $('soundNote').hidden = true;
