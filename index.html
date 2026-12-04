@@ -152,10 +152,10 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
     <div class="pic" id="pic" aria-hidden="true"></div>
     <button class="word en" id="word" aria-label="단어 전체 듣기"></button>
     <div class="blocks en" id="blocks"></div>
-    <p class="hint">노란 블록, 빨간 블록을 하나씩 눌러 소리를 들어봐요</p>
+    <p class="hint">블록을 하나씩 눌러 글자 소리를 들어봐요</p>
     <div class="acts">
-      <button class="big" id="blend">이어서 듣기</button>
-      <button class="big mic" id="mic">내가 말하기 🎤</button>
+      <button class="big" id="blend">듣기 🔊</button>
+      <button class="big mic" id="mic">말하기 🎤</button>
     </div>
     <div class="fb" id="fb" aria-live="polite"></div>
   </div>
@@ -341,9 +341,7 @@ $('blocks').addEventListener('click', e => {
 });
 $('word').addEventListener('click', () => { const w = $('word'); w.classList.add('on'); say(WORDS[wi].w, 0.75).then(() => w.classList.remove('on')); });
 $('blend').addEventListener('click', async () => {
-  const bs = [...document.querySelectorAll('.blk')], w = WORDS[wi].w;
-  for (let i = 0; i < bs.length; i++) { flash(bs[i]); await playLetter(w[i]); await new Promise(r => setTimeout(r, 150)); }
-  const wd = $('word'); wd.classList.add('on'); await say(w, 0.75); wd.classList.remove('on');
+  const wd = $('word'); wd.classList.add('on'); await say(WORDS[wi].w, 0.75); wd.classList.remove('on');
 });
 $('prev').addEventListener('click', () => { wi = (wi + WORDS.length - 1) % WORDS.length; renderWord(); });
 $('next').addEventListener('click', () => { wi = (wi + 1) % WORDS.length; renderWord(); });
@@ -366,7 +364,7 @@ const judge = heard => {
 const renderDotsOnly = () => { $('dots').innerHTML = WORDS.map((_, i) => `<i class="${i === wi ? 'now' : done.has(i) ? 'done' : ''}"></i>`).join(''); };
 const micBtn = $('mic');
 let dict = null, live = false, got = '';
-const setLive = on => { live = on; micBtn.classList.toggle('live', on); micBtn.textContent = on ? '듣고 있어요…' : '내가 말하기 🎤'; };
+const setLive = on => { live = on; micBtn.classList.toggle('live', on); micBtn.textContent = on ? '듣고 있어요…' : '말하기 🎤'; };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const noMic = () => { micBtn.disabled = true; micBtn.textContent = '말하기: 이 화면에선 안 돼요'; };
 if (window.claude && claude.use) {
