@@ -290,7 +290,7 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 .credit{margin-top:22px;font-size:13px;line-height:1.6;color:var(--soft);text-align:center}
 .credit a{color:inherit}
 </style>
-<p class="credit">글자 소리: <a href="https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=189893">“Teaching with Phonics Audio A1”</a> © The Open University, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a> (일부 편집)<br>일부 글자: Google Cloud TTS로 생성</p>
+<p class="credit">글자 소리: <a href="https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=189893">“Teaching with Phonics Audio A1”</a> © The Open University, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a> (일부 편집)<br>일부 글자: Google Cloud TTS로 생성<br>일부 음성: Google Cloud TTS로 생성</p>
 </main>
 <svg class="zoom" id="zoom" aria-hidden="true"><use width="100%" height="100%" href="#race"/></svg>
 
@@ -364,7 +364,7 @@ const addStar = n => {
   try { localStorage.setItem('jiho-stars', stars); } catch(e) {}
   const fresh = GARAGE.find(g => before < g.need && stars >= g.need);
   renderGarage(fresh && fresh.id); renderRoad(); zoomCar();
-  if (fresh) setTimeout(() => sayKo(`${fresh.name}가 차고에 들어왔어요!`), 1200);
+  if (fresh) speak([KO(`garage-${fresh.id}`, `${fresh.name}${ga(fresh.name)} 차고에 들어왔어요!`)], true);
 };
 $('starCount').textContent = stars;
 renderGarage(); renderRoad();
@@ -389,7 +389,43 @@ const say = (text, rate = 0.8, lang = 'en-US') => new Promise(res => {
     setTimeout(res, 3500);
   } catch(e) { res(); }
 });
-const sayKo = t => say(t, 1, 'ko-KR');
+
+/* ---------- 사람 목소리 파일 (sounds/, Google Cloud TTS Chirp 3 HD) ----------
+   하나의 Audio로 차례대로 재생해요. 파일을 못 불러오면 그 말만 기본 음성(speechSynthesis)으로 대신해요. */
+const vo = new Audio(); vo.preload = 'auto';
+let curFin = null, gen = 0, chain = Promise.resolve();
+const playOne = (src, text, lang) => new Promise(res => {
+  let over = false, fell = false;
+  const fin = () => { if (over) return; over = true; if (curFin === fin) curFin = null; res(); };
+  curFin = fin;
+  const fallback = () => { if (over || fell || curFin !== fin) return; fell = true; say(text, lang === 'en-US' ? 0.75 : 1, lang).then(fin); };
+  vo.onended = fin; vo.onerror = fallback;
+  vo.muted = false; vo.src = src;
+  try { const p = vo.play(); if (p) p.catch(fallback); } catch(e) { fallback(); }
+  setTimeout(fin, 6000);
+});
+const stopVoice = () => { gen++; try { vo.pause(); } catch(e) {} try { speechSynthesis.cancel(); } catch(e) {} if (curFin) curFin(); };
+/* items: [[파일, 대신 읽을 말, 언어], ...]  after: 지금 말이 끝난 뒤에 이어서 */
+const speak = (items, after = false) => {
+  if (!after) stopVoice();
+  const g = gen;
+  chain = (after ? chain : Promise.resolve()).then(async () => { for (const [src, text, lang] of items) { if (g !== gen) return; await playOne(src, text, lang); } });
+  return chain;
+};
+const KO = (id, text) => [`sounds/ko/${id}.mp3`, text, 'ko-KR'];
+const EN = w => [`sounds/en/${w}.mp3`, w, 'en-US'];
+/* 아이폰은 첫 터치 때 소리를 한 번 열어 둬야 나중에(음성 인식 뒤 등) 재생돼요 */
+document.addEventListener('pointerdown', function unlock() {
+  document.removeEventListener('pointerdown', unlock, true);
+  if (vo.src) return;
+  const g = gen; vo.muted = true; vo.src = 'sounds/ko/maja.mp3';
+  try { vo.play().then(() => { if (g === gen && !curFin) vo.pause(); vo.muted = false; }).catch(() => { vo.muted = false; }); } catch(e) { vo.muted = false; }
+}, true);
+const PRAISE = [['jalhaesseo', '잘했어!', '🎉'], ['choegoya', '최고야!', '🌟'], ['dingdongdaeng', '딩동댕!', '👏'], ['meotjida', '멋지다!', '💪'], ['wa-daedanhae', '와, 대단해!', '🤩'], ['jeongdabiya', '정답이야!', '⭕']];
+let lastPraise = -1;
+const pickPraise = () => { let i; do { i = Math.floor(Math.random() * PRAISE.length); } while (i === lastPraise); lastPraise = i; return PRAISE[i]; };
+const EN_CHEER = [['jalhaesseo', '잘했어!', '🎉'], ['majasseo', '맞았어!', '🌟'], ['maja', '맞아!', '👏'], ['geureochi', '그렇지!', '💪']];
+let enCheer = 0;
 const playLetter = ch => {
   if (SOUNDS[ch]) return new Promise(res => { const a = new Audio(SOUNDS[ch]); a.onended = a.onerror = res; a.play().catch(res); setTimeout(res, 3000); });
   return say(APPROX[ch] || ch, 0.7);
@@ -411,26 +447,28 @@ $('blocks').addEventListener('click', e => {
   const b = e.target.closest('.blk'); if (!b) return;
   flash(b); playLetter(WORDS[wi].w[+b.dataset.i]);
 });
-$('word').addEventListener('click', () => { const w = $('word'); w.classList.add('on'); say(WORDS[wi].w, 0.75).then(() => w.classList.remove('on')); });
+$('word').addEventListener('click', () => { const w = $('word'); w.classList.add('on'); speak([EN(WORDS[wi].w)]).then(() => w.classList.remove('on')); });
 $('blend').addEventListener('click', async () => {
-  const wd = $('word'); wd.classList.add('on'); await say(WORDS[wi].w, 0.75); wd.classList.remove('on');
+  const wd = $('word'); wd.classList.add('on'); await speak([EN(WORDS[wi].w)]); wd.classList.remove('on');
 });
 $('prev').addEventListener('click', () => { wi = (wi + WORDS.length - 1) % WORDS.length; renderWord(); });
 $('next').addEventListener('click', () => { wi = (wi + 1) % WORDS.length; renderWord(); });
 
 /* ---------- 말하기 (Claude 받아쓰기 → 브라우저 음성인식 순서로 시도) ---------- */
-const CHEER = ['잘했어! 🎉', '최고야! 🌟', '딩동댕! 👏', '멋지다! 💪'];
 const judge = heard => {
   const it = WORDS[wi];
   const words = heard.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
   const ok = words.some(x => it.alt.includes(x));
   const safe = heard.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   if (ok) {
-    $('fb').innerHTML = `${CHEER[Math.floor(Math.random() * CHEER.length)]}<span class="heard">들은 말: ${safe}</span>`;
+    const c = EN_CHEER[enCheer++ % EN_CHEER.length];
+    $('fb').innerHTML = `${c[1]} ${c[2]}<span class="heard">들은 말: ${safe}</span>`;
+    speak([KO(c[0], c[1])]);
     if (!done.has(wi)) { done.add(wi); addStar(1); }
-    renderDotsOnly(); sayKo('잘했어!');
+    renderDotsOnly();
   } else {
-    $('fb').innerHTML = `한 번 더 해볼까? 🙂<span class="heard">들은 말: ${safe || '(잘 안 들렸어요)'}</span>`;
+    speak([KO('retry-again', '한 번 더 해보자!')]);
+    $('fb').innerHTML = `한 번 더 해보자! 🙂<span class="heard">들은 말: ${safe || '(잘 안 들렸어요)'}</span>`;
   }
 };
 const renderDotsOnly = () => { $('dots').innerHTML = WORDS.map((_, i) => `<i class="${i === wi ? 'now' : done.has(i) ? 'done' : ''}"></i>`).join(''); };
@@ -458,7 +496,7 @@ micBtn.addEventListener('click', () => {
     return;
   }
   if (!SR) return;
-  try { speechSynthesis.cancel(); } catch(e) {}
+  stopVoice();
   const r = new SR(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
   r.onstart = () => setLive(true);
   r.onresult = e => { const alts = [...e.results[0]].map(a => a.transcript); const hit = alts.find(t => t.toLowerCase().split(/\s+/).some(x => WORDS[wi].alt.includes(x.replace(/[^a-z]/g, '')))); judge(hit || alts[0] || ''); };
@@ -469,7 +507,7 @@ micBtn.addEventListener('click', () => {
 renderWord();
 
 /* ---------- 수학 ---------- */
-let mode = 'add', lvl = 1, ans = 0, solved = false;
+let mode = 'add', lvl = 1, ans = 0, solved = false, retry = 0;
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 /* 문제마다 차가 바뀌어요 (바로 앞 문제와 같은 차는 피해요) */
 const VEH = [
@@ -522,11 +560,14 @@ $('choices').addEventListener('click', e => {
   const n = +b.dataset.n;
   if (n === ans) {
     solved = true; b.classList.add('ok');
-    $('mfb').textContent = CHEER[Math.floor(Math.random() * CHEER.length)];
+    const p = pickPraise();
+    $('mfb').textContent = `${p[1]} ${p[2]}`;
     if (mode !== 'count') $('eq').textContent = $('eq').textContent.replace('?', ans);
-    addStar(1); sayKo(`${ans}! 잘했어!`);
+    speak([KO(`num-${ans}`, `${ans}!`), KO(p[0], p[1])]);
+    addStar(1);
   } else {
     b.classList.add('no');
+    speak([retry++ % 2 ? KO('retry-again', '한 번 더 해보자!') : KO('retry-count', '다시 세어볼까?')]);
     $('mfb').textContent = mode === 'count' ? '하나씩 손가락으로 세어볼까? ☝️' : mode === 'add' ? `${veh.name}${ga(veh.name) === '이' ? '을' : '를'} 모두 세어볼까? ☝️` : '떠난 차는 빼고 남은 차만 세어볼까? ☝️';
   }
 });
@@ -549,7 +590,7 @@ document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () =>
   document.documentElement.dataset.tab = t.dataset.view === 'math' ? 'ma' : 'en';
   $('english').hidden = t.dataset.view !== 'english';
   $('math').hidden = t.dataset.view !== 'math';
-  try { speechSynthesis.cancel(); } catch(e) {}
+  stopVoice();
 }));
 }
 </script>
