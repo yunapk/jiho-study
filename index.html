@@ -500,7 +500,6 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .mksteps i.done{background:#f3cfc3;color:#b9654f}
 .mksteps i.now{background:#d9826b;color:#fff}
 .choices.hide{visibility:hidden}
-.eq.long{font-size:clamp(28px,8vw,40px)}
 .ghost{position:fixed;z-index:30;width:58px;pointer-events:none;transform:translate(-50%,-50%)}
 .op{font-family:"Baloo 2",sans-serif;font-size:32px;line-height:.8;margin:0;font-weight:800;color:#d9826b;text-align:center}
 .eq{font-family:"Baloo 2",sans-serif;font-size:clamp(38px,10.5vw,52px);line-height:1.15;font-weight:800;margin:0;white-space:nowrap}
@@ -866,7 +865,7 @@ let enCheer = 0;
 /* 페이지가 열릴 때 모두 미리 불러 둬요 */
 [...PRAISE, ...EN_CHEER].forEach(p => load(KO(p[0])[0]));
 for (let n = 0; n <= 29; n++) load(KO('num-' + n)[0]);
-['retry-count', 'retry-again', 'retry-try', 'house-done', 'mk-1', 'mk-2', 'mk-3', ...[1, 2, 3, 4, 5, 6, 7, 8].map(n => 'mk-4-' + n), ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
+['retry-count', 'retry-again', 'retry-try', 'house-done', 'mk-1', 'mk-2', 'mk-3', 'mk-4', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
 [...WORDS, ...MATCH].forEach(w => load(EN(w.w)[0]));
 Object.values(SOUNDS).forEach(load);
 const playLetter = ch => {
@@ -1276,19 +1275,16 @@ const newQ = () => {
   if (mode === 'make') mkStep(1);
 };
 /* ---------- 10 만들기: ① 빈칸 몇 개? → ② 빈칸 채우기 → ③ 남은 차 몇 대? → ④ 10이랑 합치기 ----------
-   단계마다 질문을 한국어 목소리로 읽어 줘요(mk-1 ~ mk-4-n). 틀리면 그 단계에서 다시, 맞으면 다음 단계로.
+   단계마다 질문을 한국어 목소리로 읽어 줘요(mk-1 ~ mk-4). 틀리면 그 단계에서 다시, 맞으면 다음 단계로.
    별·집 짓기는 ④를 맞혔을 때 한 번만(아래 #choices 처리의 보통 정답 길). */
-const NUM_KO = ['', '하나를', '둘을', '셋을', '넷을', '다섯을', '여섯을', '일곱을', '여덟을', '아홉을'];
-const eul = n => [1, 3, 6, 7, 8].includes(n) ? '을' : '를';   /* 화면 숫자는 일·이·삼… 으로 읽어서 */
 const mkStep = (n, pre = []) => {
   const g = mk; if (!g) return;
   g.step = n; g.busy = false;
   $('mksteps').innerHTML = [1, 2, 3, 4].map(i => `<i class="${i < n ? 'done' : i === n ? 'now' : ''}">${i}</i>`).join('');
   const ch = $('choices'), eq = $('eq');
-  const Q = { 1: '주차장에 빈칸이 몇 개 있을까?', 2: '빈칸에 차를 넣어서 주차장을 꽉 채워 볼까?', 3: '꽉 찼다! 10대! 남은 차는 몇 대일까?', 4: `10이랑 ${g.rest}${eul(g.rest)} 합치면?` };
+  const Q = { 1: '주차장에 빈칸이 몇 개 있을까?', 2: '빈칸에 차를 넣어서 주차장을 꽉 채워 볼까?', 3: '꽉 찼다! 10대! 남은 차는 몇 대일까?', 4: '모두 몇 대일까?' };
   $('mq').textContent = Q[n];
-  eq.classList.toggle('long', n === 4);
-  eq.innerHTML = n === 4 ? `${g.a} + ${g.b} = <em>10</em> + ${g.rest} = ?` : `${g.a} + ${g.b}`;
+  eq.innerHTML = n === 4 ? `${g.a} + ${g.b} = ?` : `${g.a} + ${g.b}`;
   g.ans = n === 1 ? g.need : n === 3 ? g.rest : n === 4 ? g.a + g.b : null;
   ch.classList.toggle('hide', n === 2);   /* ② 에서는 답이 나오지 않아요 (자리는 그대로) */
   ch.innerHTML = g.ans == null ? ch.innerHTML : makeChoices(g.ans).map(v => `<button data-n="${v}">${v}</button>`).join('');
@@ -1298,8 +1294,8 @@ const mkStep = (n, pre = []) => {
     $('incLabel').textContent = '남은 차'; $('inc').classList.add('st3');
     $('inc').insertAdjacentHTML('beforeend', `<div class="bond" aria-label="${g.b}는 ${g.need}와 ?"><b>${g.b}</b><svg viewBox="0 0 50 12" preserveAspectRatio="none" aria-hidden="true"><path d="M25 0L12 12M25 0L38 12"/></svg><div><b class="put">${g.need}</b><b class="q" id="bondQ">?</b></div></div>`);
   }
-  if (n === 4) $('inc').outerHTML = `<div class="lots slide" id="lotB">${lotHTML(g.cars.filter(p => !p.parked))}</div>`;
-  speak([...pre, KO(n === 4 ? `mk-4-${g.rest}` : `mk-${n}`, n === 4 ? `열이랑 ${NUM_KO[g.rest]} 합치면?` : n === 3 ? '꽉 찼다! 남은 차는 몇 대일까?' : Q[n])]);
+  if (n === 4) { const bd = $('inc').querySelector('.bond'); if (bd) bd.remove(); }   /* 남은 차는 주차장에 넣지 않고 그대로 */
+  speak([...pre, KO(`mk-${n}`, n === 3 ? '꽉 찼다! 남은 차는 몇 대일까?' : Q[n])]);
 };
 /* 이어 세기: 밖의 차를 누를 때마다 위에 다음 숫자 */
 const countOn = b => {
@@ -1659,8 +1655,7 @@ $('sayPlay').addEventListener('click', playSay);
 $('sayMine').addEventListener('click', async () => {
   if (!myVoice) return;
   const v = myVoice;
-  if (!(await playSay()) || myVoice !== v) return;
-  const g = sayGen;
+  stopVoice(); karaokeOff(); const g = ++sayGen;   /* 내 목소리만 틀어요 (2026-12-05: 원어민 문장은 빼달라고 함) */
   try {
     if (!myBuf) { const ab = await v.arrayBuffer(); myBuf = await new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)); }
     if (g !== sayGen || myVoice !== v) return;
