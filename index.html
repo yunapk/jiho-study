@@ -419,6 +419,8 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .srow #sayNext{flex:.7}
 .srow:has(#sayNext:not([hidden])) #sayMine{font-size:16px}
 .srow .big[hidden]{display:none}
+.srec{margin:6px 0 0;min-height:0;font-size:13px;color:var(--soft)}
+.srec:empty{display:none}
 .big.out{background:#fff;color:#2f7fd8;border:2px solid #b9d6f5;box-shadow:0 3px 0 #b9d6f5}
 #sayMine::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.35em;vertical-align:-.1em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4l13 8-13 8z' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* 짝 맞추기: 왼쪽 단어 3개, 오른쪽 그림 3개, 가운데에 선 */
@@ -475,6 +477,7 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
       <button class="big out" id="sayMine" disabled>내 목소리 들어보기</button>
       <button class="big out" id="sayNext" hidden>다음 ▶</button>
     </div>
+    <p class="srec" id="sayRec" aria-live="polite"></p>
   </div>
   <div class="card" id="match" hidden>
     <div class="mtop"><span class="mset" id="mset">1 / 3</span></div>
@@ -894,8 +897,13 @@ const micOff = () => {
   if (!s) return;
   s.over = true; clearTimeout(s.timer); clearTimeout(s.soonT);
   try { s.kill(); } catch(e) {}
-  try { if (s.rec && s.rec.state !== 'inactive') s.rec.stop(); } catch(e) {}
-  s.streams.forEach(st => { try { st.getTracks().forEach(t => t.stop()); } catch(e) {} });
+  const offTracks = () => s.streams.forEach(st => { try { st.getTracks().forEach(t => t.stop()); } catch(e) {} });
+  if (s.rec && s.rec.state !== 'inactive') {
+    /* 녹음은 마지막 조각까지 받은 뒤(onstop) 마이크를 놓아요. 늦어도 1초 뒤에는 무조건 놓아요 */
+    s.rec.addEventListener('stop', offTracks); setTimeout(offTracks, 1000);
+    try { s.rec.stop(); } catch(e) { offTracks(); }
+  } else offTracks();
+  s.recWait = false;
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}  // 녹음용 오디오 세션을 놓아요
 };
 /* 들린 말 후보들(texts)이 들어올 때마다: 정답이 있으면 바로 끄고 칭찬 */
@@ -937,18 +945,24 @@ if (window.claude && claude.use) {
     d.onState(({state}) => { if (state === 'listening') { fin = ''; if (sess && sess.dict) setLive(true); } else if (sess && sess.dict && live) endSess(sess); });
   }).catch(() => { if (!SR) noMic(); });
 } else if (!SR) noMic();
-/* 따라 말하기: 듣는 동안 녹음도 같이 해요. 녹음은 이 폰의 메모리에만 두고 저장하거나 올리지 않아요. */
+/* 따라 말하기: 듣는 동안 녹음도 같이 해요. 녹음은 이 폰의 메모리에만 두고 저장하거나 올리지 않아요.
+   음성 인식보다 먼저(같은 터치 안에서) 마이크를 요청해서, 빨리 맞혀도 녹음이 시작돼 있게 해요. */
 const startRec = s => {
-  if (!s.job.record || !recOK || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return;
+  if (!s.job.record) return;
+  const why = msg => { if (s.job.noRec) s.job.noRec(msg); };
+  if (!recOK) return why('이 폰에서는 듣기와 녹음을 같이 할 수 없어요');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return why('이 브라우저에서는 녹음을 할 수 없어요');
+  s.recWait = true;
   navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
-    if (sess !== s || s.over) { st.getTracks().forEach(t => t.stop()); return; }  // 그새 끝났으면 바로 놓아요
+    s.recWait = false;
+    if (sess !== s || s.over) { st.getTracks().forEach(t => t.stop()); why('녹음이 시작되기 전에 끝났어요. 한 번 더 하면 들을 수 있어요'); return; }  // 그새 끝났으면 바로 놓아요
     s.streams.push(st);
     const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
     const rec = new MediaRecorder(st, type ? { mimeType: type } : undefined), chunks = [];
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-    rec.onstop = () => { if (chunks.length && s.job.recorded) s.job.recorded(new Blob(chunks, { type: rec.mimeType || type || 'audio/mp4' })); };
-    rec.start(); s.rec = rec;
-  }).catch(() => { recOK = false; });
+    rec.onstop = () => { if (chunks.length && s.job.recorded) s.job.recorded(new Blob(chunks, { type: rec.mimeType || type || 'audio/mp4' })); else why('녹음이 비어 있어요. 다시 해볼까?'); };
+    rec.start(250); s.rec = rec;   /* 0.25초마다 조각을 모아 둬요 */
+  }).catch(err => { s.recWait = false; why(err && err.name === 'NotAllowedError' ? '마이크 녹음을 허용하면 내 목소리를 들을 수 있어요' : '녹음을 시작하지 못했어요'); });
 };
 /* 브라우저 음성 인식. interim 이 안 되는 환경이면 예전처럼 최종 결과만 받아요(srInterim=false). */
 const startSR = interim => {
@@ -966,7 +980,7 @@ const startSR = interim => {
   };
   r.onerror = e => {
     if (sess !== s) return;
-    if (e.error === 'audio-capture' && s.rec) recOK = false;  // 녹음과 같이 쓸 수 없는 폰이면 다음부터는 녹음 없이
+    if (e.error === 'audio-capture' && (s.rec || s.recWait)) recOK = false;  // 녹음과 같이 쓸 수 없는 폰이면 다음부터는 녹음 없이
     if (interim && !gotAny && !['not-allowed', 'service-not-allowed', 'no-speech', 'aborted', 'audio-capture'].includes(e.error)) {
       micOff(); setTimeout(() => { if (!sess) { srInterim = false; startSR(false); } }, 0); return;  // 다른 방식으로 바로 다시
     }
@@ -974,7 +988,8 @@ const startSR = interim => {
     endSess(s);
   };
   r.onend = () => endSess(s);
-  try { r.start(); startRec(s); }
+  startRec(s);   /* 녹음용 마이크 요청을 먼저 */
+  try { r.start(); }
   catch(err) {
     micOff();
     if (interim) { srInterim = false; startSR(false); }
@@ -987,6 +1002,7 @@ const listen = j => {
   job = j;
   if (dict) {
     const s = newSess(() => dict.stop().catch(() => {}), () => { (dict.abort || dict.cancel || dict.stop).call(dict).catch?.(() => {}); }); s.dict = true;
+    if (j.record && j.noRec) j.noRec('Claude 받아쓰기에서는 녹음을 할 수 없어요');
     dict.start().catch(() => { if (sess === s) { micOff(); s.job.fb.textContent = '마이크를 쓸 수 없어요'; } });
     return;
   }
@@ -1299,7 +1315,7 @@ const pickSay = () => {
   sayRound = fresh.concat(shuffle(all.filter(t => sayLastRound.includes(t)))).slice(0, 5); sayLastRound = sayRound; sayI = 0;
 };
 const saveSay = () => saveState({ sayLv, sayRound, sayI, slow });
-const forgetVoice = () => { myVoice = null; myBuf = null; $('sayMine').disabled = true; };  // 녹음은 문장이 바뀌면 바로 버려요
+const forgetVoice = () => { myVoice = null; myBuf = null; $('sayMine').disabled = true; $('sayRec').textContent = ''; };  // 녹음은 문장이 바뀌면 바로 버려요
 const renderSay = () => {
   sayGen++; sayOk = false; forgetVoice();
   const it = curSay(), ks = it.k.split(' ');
@@ -1373,7 +1389,8 @@ const SAY_JOB = {
     sayTokens().forEach((s, i) => { if (!got[i]) { s.classList.remove('miss'); void s.offsetWidth; s.classList.add('miss'); } });  /* 빠진 단어만 살짝 흔들기 */
   },
   none: () => { $('sayFb').textContent = UNHEARD; },
-  recorded: blob => { myVoice = blob; myBuf = null; $('sayMine').disabled = false; },
+  recorded: blob => { myVoice = blob; myBuf = null; $('sayMine').disabled = false; $('sayRec').textContent = ''; },
+  noRec: msg => { $('sayRec').textContent = msg; },   /* 내 목소리를 못 들을 때 이유를 작게 */
 };
 SAY_JOB.btn = $('sayMic'); SAY_JOB.fb = $('sayFb');
 $('sayMic').addEventListener('click', () => { if (!sess) { sayGen++; karaokeOff(); sayTokens().forEach(s => s.classList.remove('miss')); } listen(SAY_JOB); });
