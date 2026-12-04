@@ -10,7 +10,7 @@
 /* VOICE: 6살 아이에게 다정하고 신나는 놀이방. 글자는 적게, 그림과 버튼은 크게.
    IDEA: 손에 쥐는 나무 글자 블록과 색깔 구슬 — 누르면 소리가 나는 장난감.
    PICTURE: 큰 단어 그림 + 글자 블록 한 줄 / 수학은 철판 위의 자동차 줄.
-   COLOUR and TYPE: ABC 도로 = 하늘 #2f7fd8 머리·도로, 자음 블록 #E4E7EC(그림자 #B8BFCB), 모음 블록 #FFC9D6(그림자 #E79AAE), 블록 글자 #2B3445.
+   COLOUR and TYPE: ABC 도로 = 하늘 #2f7fd8 머리·도로, 자음 블록 #CFE8FF(그림자 #9CC7EE), 모음 블록 #FFDCE5(그림자 #F0AFC0), 블록 글자 #2B3445, 듣기 중 단어 뒤 연한 무지개.
      123 공사장 = 검정 #1f1e1b 머리·노란 제목, 검정·노랑 줄무늬, 볼트 박힌 노란 철판 버튼, 베이지 바탕. Baloo 2(영어) + Jua(한글).
    LAYOUT: 위에 탭 두 개(ABC 도로·123 공사장), 탭에 따라 머리 부분(html[data-tab=en|ma])이 바뀜, 아래로 한 칼럼, 휴대폰 기준. */
 :root{color-scheme:light dark;--bg:light-dark(#eaf4ff,#0f1b2d);--panel:light-dark(#ffffff,#18283f);--ink:light-dark(#17263b,#eef4ff);--soft:light-dark(#5b6b80,#a9b8cc);--sky:#2f7fd8;--sun:#ffc93c;--sunD:#e0a412;--tom:#ff6b4a;--leaf:#2fae6a;--line:light-dark(#d6e3f2,#2a3d58)}
@@ -175,12 +175,16 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 .card{background:var(--panel);border-radius:28px;padding:22px 18px 24px;box-shadow:0 6px 0 var(--line);text-align:center}
 .pic{font-size:clamp(84px,24vw,140px);line-height:1;margin:4px 0 6px;user-select:none}
 .word{background:none;font-size:clamp(44px,12vw,64px);font-weight:800;letter-spacing:2px;padding:4px 18px;border-radius:16px;color:var(--ink)}
-.word.on{background:var(--sun);color:#3a2a00}
+/* 듣기 중에만 단어 뒤에 연한 무지개 (단어 길이에 맞춰 늘어나요) */
+.word{position:relative;isolation:isolate}
+.word::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:16px;background:linear-gradient(90deg,#FFD6D6,#FFE6C7,#FFF6C2,#D9F5D3,#D3ECFF,#E3DBFF);opacity:0;transition:opacity .2s}
+.word.on{color:#2B3445}
+.word.on::before{opacity:1}
 .blocks{display:flex;justify-content:center;gap:12px;margin:14px 0 6px;flex-wrap:wrap}
-.blk{width:clamp(70px,20vw,92px);height:clamp(78px,22vw,100px);border-radius:20px;background:#E4E7EC;color:#2B3445;font-size:clamp(44px,12vw,58px);font-weight:800;box-shadow:0 7px 0 #B8BFCB;transition:transform .12s}
-.blk.v{background:#FFC9D6;color:#2B3445;box-shadow:0 7px 0 #E79AAE}
-.blk.on{transform:translateY(5px);box-shadow:0 2px 0 #B8BFCB}
-.blk.v.on{box-shadow:0 2px 0 #E79AAE}
+.blk{width:clamp(70px,20vw,92px);height:clamp(78px,22vw,100px);border-radius:20px;background:#CFE8FF;color:#2B3445;font-size:clamp(44px,12vw,58px);font-weight:800;box-shadow:0 7px 0 #9CC7EE;transition:transform .12s}
+.blk.v{background:#FFDCE5;color:#2B3445;box-shadow:0 7px 0 #F0AFC0}
+.blk.on{transform:translateY(5px);box-shadow:0 2px 0 #9CC7EE}
+.blk.v.on{box-shadow:0 2px 0 #F0AFC0}
 .blk small{display:none}
 .hint{color:var(--soft);font-size:15px;margin:14px 0 0}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -188,7 +192,9 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 .big.mic{background:var(--leaf);box-shadow:0 5px 0 #1f7c4b}
 .big.mic.live{background:var(--tom);box-shadow:0 5px 0 #c9472b;animation:pulse 1s infinite}
 .big:disabled{opacity:.45}
-#blend::before,#mic::before{content:"";display:inline-block;width:22px;height:22px;margin-right:8px;vertical-align:-4px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+/* 듣기·말하기: 글씨·아이콘·높이 1.5배 */
+#blend,#mic{font-size:31.5px;min-height:90px;padding:8px 6px;line-height:1.15}
+#blend::before,#mic::before{content:"";display:inline-block;width:33px;height:33px;margin-right:10px;vertical-align:-6px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
 #blend{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 #mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 @keyframes pulse{50%{transform:scale(1.04)}}
@@ -321,8 +327,9 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 }
 @media (min-aspect-ratio: 5/8) and (min-height: 450px) and (max-height: 800px) and (max-width: 599px) {
   .card{padding:12px 14px 14px;border-radius:24px}
-  .pic{font-size:58px;margin:0}
-  .word{font-size:38px;padding:0 14px}
+  .pic{font-size:50px;margin:0}
+  .word{font-size:36px;padding:0 14px}
+  #english .fb{min-height:24px;margin-top:4px}
   .blocks{margin:6px 0 4px;gap:10px}
   .blk{width:66px;height:68px;font-size:40px;border-radius:16px}
   .hint{margin-top:6px;font-size:13px}
@@ -356,10 +363,12 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
   #english .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:18px;align-items:center}
   #english .card > .pic{grid-column:1;grid-row:1 / span 6;font-size:clamp(120px,19vw,190px);margin:0}
   #english .card > :not(.pic){grid-column:2}
-  #english .word{font-size:52px}
+  #english .word{font-size:46px;justify-self:center}
   #english .blocks{gap:14px;margin:8px 0 4px}
-  #english .fb{min-height:30px;margin-top:6px}
-  #english .blk{width:clamp(96px,13vw,120px);height:clamp(104px,14vw,128px);font-size:clamp(60px,8vw,76px);border-radius:24px}
+  #english .fb{min-height:20px;margin-top:4px}
+  #english .hint{margin-top:6px}
+  #english .acts{margin-top:12px}
+  #english .blk{width:clamp(92px,12.5vw,120px);height:clamp(92px,12.5vw,128px);font-size:clamp(58px,8vw,76px);border-radius:24px}
   /* 123 공사장: 트럭 왼쪽, 문제·답 오른쪽 */
   #math .card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:18px;align-items:center}
   #math .card > .beads{grid-column:1;grid-row:1 / span 5;flex-direction:column;margin:0}
