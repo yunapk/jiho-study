@@ -49,7 +49,7 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 
 ## 글자 소리를 Google Cloud TTS로 바꾸는 방법
 이상하게 들리는 글자만 Google Cloud Text-to-Speech로 새로 만들어 바꿔요.
-0. `tools/` 스크립트는 지금 이 컴퓨터에만 있어요(깃허브에는 없음).
+0. `tools/` 스크립트는 깃허브에도 올라가 있어요(키는 들어 있지 않아요). 키는 각 컴퓨터의 `.env`에만 둬요.
 1. API 키는 `.env` 파일에 `GOOGLE_TTS_API_KEY=키` 형태로만 둬요. `.env`, `*.key`, `tts-candidates/`는 `.gitignore`에 들어 있어서 깃허브에 올라가지 않아요. 키를 코드나 index.html, 커밋 메시지에 절대 넣지 마세요. 커밋 전에 `git status`로 `.env`가 빠져 있는지 확인하세요.
 2. `tools/tts-make.mjs`의 `LETTERS`에 글자와 IPA 발음기호를 추가해요. 예: `c: { ph: 'k' }`, `o: { ph: 'ɑ' }`.
    - 목소리는 미국 영어(`VOICES`: Neural2-F, Neural2-D, Wavenet-H)이고, SSML `<phoneme alphabet="ipa">`를 써요. Chirp 목소리는 SSML을 지원하지 않아서 쓰지 않아요.
