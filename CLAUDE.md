@@ -49,8 +49,9 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 - 저장: `jiho-state`의 `sayLv`, `sayRound`(5문장), `sayI`(몇 번째), `slow`(천천히/보통).
 - 문장 목록(`SAY`, `{lv, t, k}` — k는 그림 단어):
   - 1단계 · 짧은 말: a red hen / a big pig / a hot pot / a red bug / a big rug / a hot cup / ten pens / a big wig / a red van / a fan and a bat / a cat and a rat / a man and a dog / a nut and a fig / a mug of jam / a hen in a hut
-  - 2단계 · 소리 친구(라임): cat, hat, bat, rat / fan, man, van / hen, pen, ten / pin, bin, win / hot, pot, dot / hug, mug, rug, bug / hut, nut, cut / big, pig, wig, fig / map, nap / jam, ram / net, vet / bed, red / top, cop / sun, run, fun / tub, rub
-  - 3단계 · 짧은 문장: The cat is on the bed. / A bug is in the cup. / The hen is red. / The pig is big. / The pot is hot. / The dog is on the rug. / A rat is in the hut. / The fox can run. / I can hug the dog. / The nut is in the pot. / The wig is on the man. / Ten pens are in the tub. / The bat is on the mat. / The sun is hot. / I can nap on the bed.
+  - **bed가 들어간 문장(bed, red / The cat is on the bed. / I can nap on the bed.)은 발음이 어려워서 뺐어요(2026-12-04, 부모 요청).** CVC·짝 맞추기의 bed는 그대로예요.
+  - 2단계 · 소리 친구(라임): cat, hat, bat, rat / fan, man, van / hen, pen, ten / pin, bin, win / hot, pot, dot / hug, mug, rug, bug / hut, nut, cut / big, pig, wig, fig / map, nap / jam, ram / net, vet / top, cop / sun, run, fun / tub, rub
+  - 3단계 · 짧은 문장: A bug is in the cup. / The hen is red. / The pig is big. / The pot is hot. / The dog is on the rug. / A rat is in the hut. / The fox can run. / I can hug the dog. / The nut is in the pot. / The wig is on the man. / Ten pens are in the tub. / The bat is on the mat. / The sun is hot.
 - 소리: `sounds/say/<id>.mp3`(보통, 속도 0.85)와 `<id>-slow.mp3`(천천히, 0.85 × 0.75), Sulafat 목소리. id는 문장을 소문자로 바꾸고 글자 아닌 것을 `-`로(예: `the-cat-is-on-the-bed`). 문장을 더하면 `node tools/tts-build.mjs`를 돌려요.
 - 머리: 게임 이름이 길어져서(따라 말하기) 380 폭에서도 제목과 버튼이 겹치지 않게 제목 `clamp(18px,4.9vw,26px)`, 게임 버튼 15px, 별 17px로 줄였어요(380×680에서 제목과 버튼 사이 16px).
 
@@ -150,8 +151,8 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 3. `node tools/tts-make.mjs c o`를 실행하면 글자마다 후보 mp3가 `tts-candidates/`에 생겨요. 부모가 들어 보고 하나를 골라요.
 4. `node tools/tts-apply.mjs c tts-candidates/c-1-en-US-Neural2-F.mp3`로 index.html의 `SOUNDS`에서 그 글자만 바꿔요.
 5. 출처 문구에 "일부 글자: Google Cloud TTS로 생성"이 있는지 확인하고, 커밋한 뒤 main에 push해요.
-- `tools/tts-make.mjs`의 `ph`는 여러 개(배열)도 돼요. 발음기호마다 `l-a1-…`, `l-b1-…`처럼 후보가 생겨요. 2026-12-04 l(지금 소리가 "어~"처럼 들림)의 후보 lə/lʌ/lɪ × 목소리 3개를 만들었고 부모가 `tts-candidates/listen-l.html`로 고르는 중이에요.
-- 바꾼 글자 (2026-12-04): c = `c-B1-en-US-Neural2-F.wav` (cat에서 /k/만 잘라 냄, WAV), i = `i-1-en-US-Neural2-F.mp3` (/ɪ/), o = `o-3-en-US-Wavenet-H.mp3` (/ɑ/). 나머지 글자는 Open University 원본이에요.
+- `tools/tts-make.mjs`의 `ph`는 여러 개(배열)도 돼요. 발음기호마다 `l-a1-…`, `l-b1-…`처럼 후보가 생겨요. 2026-12-04 l의 후보 lə/lʌ/lɪ × 목소리 3개를 만들어 부모가 b3을 골랐어요.
+- 바꾼 글자 (2026-12-04): l = `l-b3-en-US-Wavenet-H.mp3` (lʌ, 원래 소리가 "어~"처럼 들려서 부모가 고름), c = `c-B1-en-US-Neural2-F.wav` (cat에서 /k/만 잘라 냄, WAV), i = `i-1-en-US-Neural2-F.mp3` (/ɪ/), o = `o-3-en-US-Wavenet-H.mp3` (/ɑ/). 나머지 글자는 Open University 원본이에요.
 
 ## 사람 같은 목소리 (Google Cloud TTS, 2026-12-04)
 - 고른 목소리: 한국어 **ko-KR-Chirp3-HD-Zephyr**(밝은 여자), 영어 **en-US-Chirp3-HD-Sulafat**(따뜻한 여자, 속도 0.85, "Bus."처럼 마침표를 붙여 또박또박). 9개 후보 중 부모가 골랐어요(`node tools/tts-voices.mjs` → `tts-candidates/voices/listen.html`).
