@@ -170,8 +170,8 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 3. `node tools/tts-make.mjs c o`를 실행하면 글자마다 후보 mp3가 `tts-candidates/`에 생겨요. 부모가 들어 보고 하나를 골라요.
 4. `node tools/tts-apply.mjs c tts-candidates/c-1-en-US-Neural2-F.mp3`로 index.html의 `SOUNDS`에서 그 글자만 바꿔요.
 5. 출처 문구에 "일부 글자: Google Cloud TTS로 생성"이 있는지 확인하고, 커밋한 뒤 main에 push해요.
-- `tools/tts-make.mjs`의 `ph`는 여러 개(배열)도 돼요. 발음기호마다 `l-a1-…`, `l-b1-…`처럼 후보가 생겨요. 2026-12-04 l의 후보 lə/lʌ/lɪ × 목소리 3개를 만들어 부모가 b3을 골랐어요. 2026-12-05 p 후보를 만들었어요(`tts-cut.mjs`의 p: pʰə/pig에서 자른 것 + `tts-make.mjs`의 pʰə/pʌ 전체, `tts-candidates/listen-p.html`), 부모가 고르는 중이에요.
-- 바꾼 글자 (2026-12-04): l = `l-b3-en-US-Wavenet-H.mp3` (lʌ, 원래 소리가 "어~"처럼 들려서 부모가 고름), c = `c-B1-en-US-Neural2-F.wav` (cat에서 /k/만 잘라 냄, WAV), i = `i-1-en-US-Neural2-F.mp3` (/ɪ/), o = `o-3-en-US-Wavenet-H.mp3` (/ɑ/). 나머지 글자는 Open University 원본이에요.
+- `tools/tts-make.mjs`의 `ph`는 여러 개(배열)도 돼요. 발음기호마다 `l-a1-…`, `l-b1-…`처럼 후보가 생겨요. 2026-12-04 l의 후보 lə/lʌ/lɪ × 목소리 3개를 만들어 부모가 b3을 골랐어요. 2026-12-05 p는 "퍼/프/피"처럼 모음이 들리는 후보는 모두 싫다고 해서, 단어(pot, pie, puff, pen)에서 모음이 시작되기 5ms 전까지만 잘라 파열음(버스트 + 숨)만 남긴 후보 중 부모가 `p-pot-D.wav`(pot, en-US-Neural2-D, 속도 0.8, 파열음 52ms)를 골랐어요. 한국어 목소리로 "프"를 읽게 하면 "피"처럼 들렸어요.
+- 바꾼 글자: p = `p-pot-D.wav` (2026-12-05, pot에서 파열음만 잘라 냄, WAV), l = `l-b3-en-US-Wavenet-H.mp3` (lʌ, 원래 소리가 "어~"처럼 들려서 부모가 고름), c = `c-B1-en-US-Neural2-F.wav` (cat에서 /k/만 잘라 냄, WAV), i = `i-1-en-US-Neural2-F.mp3` (/ɪ/), o = `o-3-en-US-Wavenet-H.mp3` (/ɑ/). 나머지 글자는 Open University 원본이에요.
 
 ## 사람 같은 목소리 (Google Cloud TTS, 2026-12-04)
 - 고른 목소리: 한국어 **ko-KR-Chirp3-HD-Zephyr**(밝은 여자), 영어 **en-US-Chirp3-HD-Sulafat**(따뜻한 여자, 속도 0.85, "Bus."처럼 마침표를 붙여 또박또박). 9개 후보 중 부모가 골랐어요(`node tools/tts-voices.mjs` → `tts-candidates/voices/listen.html`).
