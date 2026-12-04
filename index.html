@@ -124,12 +124,20 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .stars{background:#fff;color:#17263b;border-radius:999px;padding:5px 14px;font-size:18px;white-space:nowrap;box-shadow:0 3px 0 #0002}
 .build,.hazard{display:none}
 [data-tab=ma] .top{background:var(--bg)}
-[data-tab=ma] .sky{background:#1f1e1b;padding-top:14px;padding-bottom:4px}
+[data-tab=ma] .sky{background:#1f1e1b}
 [data-tab=ma] .top h1{color:var(--sun)}
 [data-tab=ma] .stars{background:transparent;color:var(--sun);border:2px solid var(--sun);box-shadow:none;padding:3px 12px}
 [data-tab=ma] .road{display:none}
-[data-tab=ma] .build{display:flex;max-width:760px;margin:8px auto 0;align-items:flex-end;gap:10px;font-size:13px;color:#ffe9a8;white-space:nowrap}
-.house{flex:1;min-width:0;height:58px;overflow:visible}
+/* 공사장 머리: 왼쪽 = 제목 / 별 개수·1단계2단계 / "집까지 별 ○개", 오른쪽 = 집 짓기 그림 칸 */
+[data-tab=ma] .sky{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"t t h" "s l h" "m m h";column-gap:8px;row-gap:6px;align-items:center;justify-items:start;padding:14px max(5vw,18px) 10px}
+[data-tab=ma] .top .row,[data-tab=ma] .build{display:contents}
+[data-tab=ma] .top h1{grid-area:t;font-size:23px}
+[data-tab=ma] .stars{grid-area:s;font-size:16px;padding:2px 10px}
+[data-tab=ma] .lvl{grid-area:l}
+.hmsg{display:none}
+[data-tab=ma] .hmsg{display:block;grid-area:m;font-size:13px;color:#ffe9a8;white-space:nowrap}
+[data-tab=ma] .house{display:block;grid-area:h;justify-self:stretch;align-self:stretch;width:100%;height:100%;min-height:72px;max-height:96px;margin-left:4px;border-radius:12px;background:#2a2823}
+.house{display:none;overflow:visible}
 .house.done .wall{fill:#ffc9d6} /* 완성: 벽 분홍 */
 .house .drop{animation:drop .55s cubic-bezier(.3,1.3,.5,1)} /* 새 부분이 크레인에서 내려오듯 */
 @keyframes drop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
@@ -166,7 +174,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
   </div>
   <div class="build">
     <!-- 집 짓기: 공사장 정답 1개마다 1단계 (data-from 단계부터 보이고, data-to 단계까지 보여요) -->
-    <svg class="house" id="house" viewBox="0 -10 220 90" role="img" aria-label="집 짓기">
+    <svg class="house" id="house" viewBox="-4 -12 228 96" preserveAspectRatio="xMidYMax meet" role="img" aria-label="집 짓기">
       <rect x="0" y="68" width="220" height="12" rx="3" fill="#5b4a33"/><rect x="0" y="68" width="220" height="3" fill="#7d6646"/>
       <g data-from="0" data-to="9" class="crane">
         <rect x="14" y="8" width="7" height="60" fill="#ffd34d"/>
@@ -189,6 +197,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
       <g data-from="10"><path d="M130 6V-9" stroke="#e9e4d8" stroke-width="1.4"/><path d="M130 -9l11 3.5-11 3.5z" fill="#ffd34d"/></g>
       <g data-from="10" class="spark" fill="#ffe28a"><path d="M58 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M196 12l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M190 48l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/></g>
     </svg>
+    <span class="hmsg" id="houseMsg"></span>
     <div class="lvl" id="lvl" role="group" aria-label="난이도">
       <button data-lvl="1" aria-pressed="true" aria-label="1단계, 한 자리 수">1단계</button>
       <button data-lvl="2" aria-pressed="false" aria-label="2단계, 20까지 두 자리 수">2단계</button>
@@ -275,7 +284,7 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .bead.gone{opacity:.22;filter:grayscale(1);transform:translateX(6px)}
 .op{font-family:"Baloo 2",sans-serif;font-size:44px;line-height:1;margin:2px 0;font-weight:800;color:#ff8a1e;text-align:center}
 .eq{font-family:"Baloo 2",sans-serif;font-size:clamp(38px,10.5vw,56px);line-height:1.2;font-weight:800;margin:4px 0 4px}
-.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px} /* 식 아래 여백 4px + 36px = 약 40px */
 /* 볼트 박힌 철판 버튼: 네 귀퉁이에 볼트 */
 .choices button{--bolt:#9a7210;min-height:58px;border-radius:14px;font-family:"Baloo 2",sans-serif;font-size:40px;font-weight:800;background-color:#ffd34d;color:#1f1e1b;border:0;box-shadow:0 4px 0 #d9a300;
   background-image:radial-gradient(circle at 10px 10px,var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 10px) 10px,var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at 10px calc(100% - 10px),var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),var(--bolt) 3.5px,transparent 4.5px),var(--under,none)}
@@ -288,7 +297,7 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 /* 난이도 스위치: 머리 부분(진행 막대 줄) 오른쪽, 작게 */
 .lvl{display:flex;flex:none;gap:2px;padding:2px;border-radius:999px;background:#3a3832}
 [data-tab=en] .lvl{display:none}
-.lvl button{min-height:30px;padding:0 10px;border-radius:999px;background:transparent;color:#cfc8b6;font-size:13px}
+.lvl button{min-height:28px;padding:0 9px;border-radius:999px;background:transparent;color:#cfc8b6;font-size:13px}
 .lvl button[aria-pressed=true]{background:#ffd34d;color:#1f1e1b}
 </style>
 <section id="math" aria-labelledby="tab-ma" hidden>
@@ -347,6 +356,8 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   main{max-width:680px}
   .top .row,.road,.build{max-width:calc(680px - 2 * max(4vw,14px))}
   .tabs{width:min(calc(680px - 2 * max(4vw,14px)),calc(100% - 2 * max(4vw,14px)))}
+  [data-tab=ma] .sky{padding-inline:max(5vw,calc((100% - 680px) / 2 + max(4vw,14px)))} /* 공사장 머리도 680px 안에 */
+  [data-tab=ma] .house{max-height:110px}
   #english .pic{font-size:clamp(110px,18vw,160px)}
   #english .word{font-size:clamp(64px,11vw,96px)}
   #english .blocks{gap:14px}
@@ -656,6 +667,7 @@ const renderHouse = (grow = false) => {
   const svg = $('house');
   svg.classList.toggle('done', house >= 10);
   svg.setAttribute('aria-label', `집 짓기 ${house}/10단계: ${HOUSE_NAMES[house]}`);
+  $('houseMsg').textContent = house >= 10 ? '집 완성! 🎉' : `집까지 ⭐ ${10 - house}개`;
   svg.querySelectorAll('[data-from]').forEach(el => {
     const from = +el.dataset.from, to = el.dataset.to ? +el.dataset.to : 99;
     el.style.display = house >= from && house <= to ? '' : 'none';
