@@ -58,7 +58,7 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 - 왼쪽 단어 3개, 오른쪽 그림 3개(순서 섞기), 위에 세트 표시 "1 / 3". 한 판 = 3세트, 세트마다 3쌍. 한 판 안에 같은 단어는 안 나오고, 바로 앞 세트 단어도 피해요(`pickRound`).
 - 단어(또는 그림)에서 손가락으로 그으면 파란 선(#2f7fd8)이 따라와요. 시작과 끝 칸으로만 판정하고, 거꾸로(그림 → 단어) 그어도 돼요. 빈 곳에서 놓으면 선만 사라져요. 단어 톡 → 그림 톡(또는 반대)으로도 이어요(선택된 칸은 파란 테두리).
 - 맞으면 단어·그림 칸이 연한 무지개 바탕으로, 선은 연보라 바탕선(#d9cdee) 위 무지개 선으로 고정되고 단어 소리가 나요. 틀리면 선이 살짝 흔들리고(0.45초) 사라져요.
-- 칸(`.mi`)에 `touch-action:none`이 있어서 선을 긋는 동안 화면이 스크롤되지 않아요(칸 밖에서는 스크롤돼요).
+- 짝 맞추기 판 전체(`.mboard`, 칸 사이 빈 곳 포함)에 `touch-action:none`이 있고, 아이폰 사파리용으로 판 안의 `touchmove`와 선을 긋는 동안의 `touchmove`를 `preventDefault`해서 화면이 움직이지 않아요(2026-12-04, 가끔 화면이 움직인다고 해서 고침). 판 밖(머리·세트 표시·카드 아래)에서는 스크롤돼서 차고를 볼 수 있어요.
 - 3쌍을 다 이으면 단어 소리 → 칭찬(`EN_CHEER` 순서대로), 별 1개, 말이 끝나고(최소 1.6초) 0.6초 뒤 다음 세트. 다른 게임·탭으로 가면 기다리던 다음 세트는 취소되고 돌아오면 이어서 해요.
 - 단어 35개(`MATCH`, 컴온파닉스 38개에서 vet·fun·rub을 뺀 것, 모두 CVC 단어이기도 해요. 매 세트 랜덤 3개): fan, bat, rat, man, ram, nap, jam, red, net, bed, leg, hen, ten, pen, pin, big, bin, fig, wig, win, hot, cop, pot, dot, top, mug, rug, hug, cut, hut, nut, cup, bug, run, tub. **vet·fun·rub은 그림으로 그리기 어려워 뺐어요(부모 확인).**
 - 그림은 모두 직접 그린 SVG(`#m-<단어>`, viewBox 100×100, 선 #2B3445 3px)예요. 책 그림은 쓰지 않아요. 동작·성질 단어는 장면으로: big(큰 코끼리와 작은 쥐), hot(김 나는 빨간 컵), red(붓과 빨간 물감), ten(숫자 10과 점 10개), run(달리는 아이), win(트로피), hug(안은 두 사람과 하트), cut(가위와 종이), nap(베개 베고 자는 얼굴과 z), dot(종이 위 점 하나).
@@ -150,6 +150,7 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 3. `node tools/tts-make.mjs c o`를 실행하면 글자마다 후보 mp3가 `tts-candidates/`에 생겨요. 부모가 들어 보고 하나를 골라요.
 4. `node tools/tts-apply.mjs c tts-candidates/c-1-en-US-Neural2-F.mp3`로 index.html의 `SOUNDS`에서 그 글자만 바꿔요.
 5. 출처 문구에 "일부 글자: Google Cloud TTS로 생성"이 있는지 확인하고, 커밋한 뒤 main에 push해요.
+- `tools/tts-make.mjs`의 `ph`는 여러 개(배열)도 돼요. 발음기호마다 `l-a1-…`, `l-b1-…`처럼 후보가 생겨요. 2026-12-04 l(지금 소리가 "어~"처럼 들림)의 후보 lə/lʌ/lɪ × 목소리 3개를 만들었고 부모가 `tts-candidates/listen-l.html`로 고르는 중이에요.
 - 바꾼 글자 (2026-12-04): c = `c-B1-en-US-Neural2-F.wav` (cat에서 /k/만 잘라 냄, WAV), i = `i-1-en-US-Neural2-F.mp3` (/ɪ/), o = `o-3-en-US-Wavenet-H.mp3` (/ɑ/). 나머지 글자는 Open University 원본이에요.
 
 ## 사람 같은 목소리 (Google Cloud TTS, 2026-12-04)

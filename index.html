@@ -427,7 +427,7 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .mtop{display:flex;justify-content:center}
 .mset{font-size:16px;color:#2f7fd8;background:light-dark(#e3f0ff,#1f3553);border-radius:999px;padding:2px 14px}
 .mhint{margin:6px 0 0;color:var(--soft);font-size:14px}
-.mboard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(56px,.8fr) minmax(0,1fr);row-gap:clamp(12px,3svh,24px);margin:auto 0;padding:14px 0}
+.mboard{position:relative;touch-action:none;overscroll-behavior:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(56px,.8fr) minmax(0,1fr);row-gap:clamp(12px,3svh,24px);margin:auto 0;padding:14px 0}
 .mi{position:relative;height:clamp(78px,11.5svh,100px);border-radius:20px;background:light-dark(#f2f7fd,#14233a);border:2px solid light-dark(#d6e3f2,#2a3d58);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none} /* 선 긋는 동안 화면이 스크롤되지 않게 */
 .mw{grid-column:1;font-size:clamp(32px,9vw,46px);font-weight:800;line-height:1;color:light-dark(#2B3445,#eef4ff)}
 .mp{grid-column:3;padding:6px}
@@ -1284,6 +1284,10 @@ mBoard.addEventListener('pointerup', e => {
   else d.line.remove();                         /* 빈 곳에서 놓으면 선만 사라져요 */
 });
 mBoard.addEventListener('pointercancel', endDrag);
+/* 아이폰 사파리는 touch-action 만으로는 가끔 화면이 움직여요: 판 안에서 손가락을 움직이거나 선을 긋는 동안에는 스크롤을 막아요 */
+const noScroll = e => { if (mDrag || mBoard.contains(e.target)) e.preventDefault(); };
+document.addEventListener('touchmove', noScroll, { passive: false });
+mBoard.addEventListener('touchstart', e => { if (e.target.closest('.mi')) e.preventDefault(); }, { passive: false });
 /* 키보드(Enter·Space)로 누를 때 */
 mBoard.addEventListener('click', e => { const it = e.target.closest('.mi'); if (it && e.detail === 0 && !mBusy) tapItem(it); });
 if (window.ResizeObserver) new ResizeObserver(() => mPairs.forEach(placePair)).observe(mBoard);

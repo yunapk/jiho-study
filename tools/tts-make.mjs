@@ -14,6 +14,8 @@ const LETTERS = {
   c: { ph: 'k', label: '/k/ (cat의 c)' },
   o: { ph: 'ɑ', label: '짧은 o /ɑ/ (dog의 o)' },
   i: { ph: 'ɪ', label: '짧은 i /ɪ/ (pig의 i)' },
+  // ph 를 여러 개 주면 발음기호마다 후보를 만들어요(파일 이름: l-a1-…, l-b1-…)
+  l: { ph: ['lə', 'lʌ', 'lɪ'], label: '/l/ (lip의 l, "르"에 가까운 소리)' },
 };
 
 // 후보 목소리 (모두 미국 영어, SSML phoneme 지원). Chirp 목소리는 SSML을 지원하지 않아 빼요.
@@ -54,15 +56,18 @@ mkdirSync(OUT, { recursive: true });
 for (const ch of letters) {
   const spec = LETTERS[ch];
   if (!spec) { console.error(`'${ch}'는 LETTERS에 없어요. tools/tts-make.mjs 에 추가해 주세요.`); continue; }
-  const ssml = `<speak><phoneme alphabet="ipa" ph="${spec.ph}">${ch}</phoneme></speak>`;
-  for (const [i, voice] of VOICES.entries()) {
-    try {
-      const mp3 = await synth(key, voice, ssml);
-      const file = join(OUT, `${ch}-${i + 1}-${voice}.mp3`);
-      writeFileSync(file, mp3);
-      console.log(`만듦: tts-candidates/${ch}-${i + 1}-${voice}.mp3  (${spec.label})`);
-    } catch (e) {
-      console.error(`실패: ${ch} / ${voice}: ${e.message}`);
+  const phs = Array.isArray(spec.ph) ? spec.ph : [spec.ph];
+  for (const [k, ph] of phs.entries()) {
+    const ssml = `<speak><phoneme alphabet="ipa" ph="${ph}">${ch}</phoneme></speak>`;
+    const tag = phs.length > 1 ? String.fromCharCode(97 + k) : '';
+    for (const [i, voice] of VOICES.entries()) {
+      const name = `${ch}-${tag}${i + 1}-${voice}.mp3`;
+      try {
+        writeFileSync(join(OUT, name), await synth(key, voice, ssml));
+        console.log(`만듦: tts-candidates/${name}  (${ph}, ${spec.label})`);
+      } catch (e) {
+        console.error(`실패: ${ch} ${ph} / ${voice}: ${e.message}`);
+      }
     }
   }
 }
