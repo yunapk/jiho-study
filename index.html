@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-tab="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,9 +9,10 @@
 <style>
 /* VOICE: 6살 아이에게 다정하고 신나는 놀이방. 글자는 적게, 그림과 버튼은 크게.
    IDEA: 손에 쥐는 나무 글자 블록과 색깔 구슬 — 누르면 소리가 나는 장난감.
-   PICTURE: 큰 단어 그림 + 글자 블록 한 줄 / 수학은 구슬 줄.
-   COLOUR and TYPE: 하늘 #2f7fd8 바탕 띠, 해바라기 #ffc93c 블록, 토마토 #ff6b4a 강조. Baloo 2(영어) + Jua(한글).
-   LAYOUT: 위에 탭 두 개(영어·수학), 아래로 한 칼럼, 휴대폰 기준. */
+   PICTURE: 큰 단어 그림 + 글자 블록 한 줄 / 수학은 철판 위의 자동차 줄.
+   COLOUR and TYPE: ABC 도로 = 하늘 #2f7fd8 머리·도로, 해바라기 #ffc93c 자음 블록, 토마토 #ff6b4a 모음 블록.
+     123 공사장 = 검정 #1f1e1b 머리·노란 제목, 검정·노랑 줄무늬, 볼트 박힌 노란 철판 버튼, 베이지 바탕. Baloo 2(영어) + Jua(한글).
+   LAYOUT: 위에 탭 두 개(ABC 도로·123 공사장), 탭에 따라 머리 부분(html[data-tab=en|ma])이 바뀜, 아래로 한 칼럼, 휴대폰 기준. */
 :root{color-scheme:light dark;--bg:light-dark(#eaf4ff,#0f1b2d);--panel:light-dark(#ffffff,#18283f);--ink:light-dark(#17263b,#eef4ff);--soft:light-dark(#5b6b80,#a9b8cc);--sky:#2f7fd8;--sun:#ffc93c;--sunD:#e0a412;--tom:#ff6b4a;--leaf:#2fae6a;--line:light-dark(#d6e3f2,#2a3d58)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -82,25 +83,70 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
       <rect x="6" y="46" width="68" height="16" rx="8" fill="#1d2330"/>
       <g fill="#59606d"><circle cx="16" cy="54" r="5"/><circle cx="32" cy="54" r="5"/><circle cx="48" cy="54" r="5"/><circle cx="64" cy="54" r="5"/></g>
     </symbol>
+    <symbol id="dump" viewBox="0 0 120 70">
+      <ellipse cx="60" cy="66" rx="54" ry="4" fill="#0002"/>
+      <path d="M4 14H72L67 44H9Z" fill="currentColor"/>
+      <path d="M4 14H72L71 20H5Z" fill="#0003"/>
+      <g stroke="#0002" stroke-width="3"><path d="M24 22V40M40 22V40M56 22V40"/></g>
+      <rect x="6" y="42" width="106" height="8" rx="2" fill="#3a3f4a"/>
+      <path d="M75 46V22Q75 18 79 18H97Q101 18 104 22L114 37V48Q114 50 112 50H75Z" fill="currentColor"/>
+      <path d="M81 23H97L105 35H81Z" fill="#d8eeff"/>
+      <rect x="108" y="40" width="6" height="4" rx="1.5" fill="#fff3b0"/>
+      <circle cx="22" cy="55" r="10" fill="#1d2330"/><circle cx="22" cy="55" r="4" fill="#c9d2de"/>
+      <circle cx="48" cy="55" r="10" fill="#1d2330"/><circle cx="48" cy="55" r="4" fill="#c9d2de"/>
+      <circle cx="96" cy="55" r="10" fill="#1d2330"/><circle cx="96" cy="55" r="4" fill="#c9d2de"/>
+    </symbol>
+    <symbol id="mixer" viewBox="0 0 120 70">
+      <ellipse cx="60" cy="66" rx="54" ry="4" fill="#0002"/>
+      <rect x="6" y="42" width="106" height="8" rx="2" fill="#3a3f4a"/>
+      <g transform="rotate(-12 40 28)">
+        <ellipse cx="40" cy="28" rx="33" ry="17" fill="currentColor"/>
+        <g stroke="#fff" stroke-width="4" opacity=".7"><path d="M20 15L30 41M36 11L46 45M52 12L60 41"/></g>
+        <ellipse cx="72" cy="28" rx="3" ry="9" fill="#0003"/>
+      </g>
+      <path d="M75 46V22Q75 18 79 18H97Q101 18 104 22L114 37V48Q114 50 112 50H75Z" fill="currentColor"/>
+      <path d="M81 23H97L105 35H81Z" fill="#d8eeff"/>
+      <rect x="108" y="40" width="6" height="4" rx="1.5" fill="#fff3b0"/>
+      <circle cx="22" cy="55" r="10" fill="#1d2330"/><circle cx="22" cy="55" r="4" fill="#c9d2de"/>
+      <circle cx="48" cy="55" r="10" fill="#1d2330"/><circle cx="48" cy="55" r="4" fill="#c9d2de"/>
+      <circle cx="96" cy="55" r="10" fill="#1d2330"/><circle cx="96" cy="55" r="4" fill="#c9d2de"/>
+    </symbol>
   </defs>
 </svg>
 
 <style>
-.top{background:var(--sky);color:#fff;padding:16px max(4vw,14px) 0}
+/* 탭마다 머리 부분이 바뀌어요: ABC 도로(하늘·도로) ↔ 123 공사장(검정·노랑 줄무늬·진행 막대) */
+:root[data-tab=ma]{--bg:light-dark(#efece5,#16150f);--panel:light-dark(#ffffff,#24221c);--ink:light-dark(#1f1d18,#f3efe4);--soft:light-dark(#6b6558,#b9b2a2);--line:light-dark(#dcd6c8,#3a362b)}
+.top{background:var(--sky);color:#fff}
+.sky{padding:16px max(4vw,14px) 0}
 .top .row{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .top h1{margin:0;font-size:26px;line-height:1.1;font-weight:400}
-.stars{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:18px;white-space:nowrap}
+.stars{background:#fff;color:#17263b;border-radius:999px;padding:5px 14px;font-size:18px;white-space:nowrap;box-shadow:0 3px 0 #0002}
+.build,.hazard{display:none}
+[data-tab=ma] .top{background:var(--bg)}
+[data-tab=ma] .sky{background:#1f1e1b;padding-bottom:14px}
+[data-tab=ma] .top h1{color:var(--sun)}
+[data-tab=ma] .stars{background:transparent;color:var(--sun);border:2px solid var(--sun);box-shadow:none;padding:3px 12px}
+[data-tab=ma] .road{display:none}
+[data-tab=ma] .build{display:flex;max-width:760px;margin:12px auto 0;align-items:center;gap:10px;font-size:14px;color:#ffe9a8;white-space:nowrap}
+.build .bar{flex:1;height:16px;border-radius:999px;background:#3a3832;border:2px solid #55524a;overflow:hidden}
+.build .bar i{display:block;height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--sun) 0 8px,var(--sunD) 8px 16px);transition:width .8s}
+[data-tab=ma] .hazard{display:block;height:18px;background:repeating-linear-gradient(-45deg,var(--sun) 0 12px,#1f1e1b 12px 24px)}
 .road{max-width:760px;margin:12px auto 0;position:relative;height:96px}
 .road .hill{position:absolute;inset:0 0 34px;background:radial-gradient(60% 120% at 18% 110%,#6cc78f 60%,transparent 61%),radial-gradient(50% 110% at 78% 115%,#55b67c 60%,transparent 61%)}
 .road .lane{position:absolute;left:0;right:0;bottom:0;height:36px;background:#3b4252;border-radius:10px;background-image:linear-gradient(90deg,#fff 0 40%,transparent 40%);background-size:34px 4px;background-repeat:repeat-x;background-position:0 16px}
 .road .flag{position:absolute;right:6px;bottom:30px;width:30px;height:44px}
 .road .me{position:absolute;bottom:8px;width:84px;height:50px;color:var(--tom);left:0;transition:left .8s cubic-bezier(.3,1.4,.5,1)}
 .road .msg{position:absolute;left:8px;top:0;font-size:14px;background:#fff3;border-radius:999px;padding:2px 10px}
-.tabs{max-width:760px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs{width:min(760px,calc(100% - 2 * max(4vw,14px)));margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tab{background:rgba(255,255,255,.2);color:#fff;border-radius:18px 18px 0 0;padding:12px 8px;font-size:22px;min-height:54px}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+[data-tab=ma] .tabs{margin-top:16px;padding:5px;gap:5px;border-radius:20px;background:light-dark(#dcd8ce,#2c2a23)}
+[data-tab=ma] .tab{background:transparent;color:var(--soft);border-radius:15px;min-height:50px;border:2px solid transparent}
+[data-tab=ma] .tab[aria-selected=true]{background:var(--sun);color:#1f1e1b;border-color:#1f1e1b;box-shadow:0 3px 0 #1f1e1b}
 </style>
 <header class="top">
+  <div class="sky">
   <div class="row">
     <h1>지호의 놀이 공부방</h1>
     <div class="stars" aria-live="polite">⭐ <span id="starCount">0</span></div>
@@ -112,9 +158,15 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
     <svg class="flag" viewBox="0 0 30 44"><rect x="2" y="0" width="3" height="44" fill="#fff"/><g><rect x="5" y="2" width="22" height="16" fill="#fff"/><g fill="#1d2330"><rect x="5" y="2" width="5.5" height="4"/><rect x="16" y="2" width="5.5" height="4"/><rect x="10.5" y="6" width="5.5" height="4"/><rect x="21.5" y="6" width="5.5" height="4"/><rect x="5" y="10" width="5.5" height="4"/><rect x="16" y="10" width="5.5" height="4"/><rect x="10.5" y="14" width="5.5" height="4"/><rect x="21.5" y="14" width="5.5" height="4"/></g></g></svg>
     <svg class="me" id="myCar"><use width="100%" height="100%" href="#race"/></svg>
   </div>
+  <div class="build" aria-hidden="true">
+    <div class="bar"><i id="buildFill"></i></div>
+    <span id="buildMsg"></span>
+  </div>
+  </div>
+  <div class="hazard" aria-hidden="true"></div>
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="tab-en" aria-selected="true" data-view="english">영어 소리</button>
-    <button class="tab" role="tab" id="tab-ma" aria-selected="false" data-view="math">숫자 놀이</button>
+    <button class="tab" role="tab" id="tab-en" aria-selected="true" data-view="english">ABC 도로</button>
+    <button class="tab" role="tab" id="tab-ma" aria-selected="false" data-view="math">123 공사장</button>
   </div>
 </header>
 
@@ -129,21 +181,24 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 .blk.v{background:var(--tom);color:#fff;box-shadow:0 7px 0 #c9472b}
 .blk.on{transform:translateY(5px);box-shadow:0 2px 0 var(--sunD)}
 .blk.v.on{box-shadow:0 2px 0 #c9472b}
-.blk small{display:block;font-size:15px;font-weight:600;margin-top:-10px;opacity:.85}
-.hint{color:var(--soft);font-size:15px;margin:6px 0 0}
+.blk small{display:none}
+.hint{color:var(--soft);font-size:15px;margin:14px 0 0}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .big{min-height:60px;border-radius:20px;font-size:21px;padding:10px;background:var(--sky);color:#fff;box-shadow:0 5px 0 #1d5ea8}
 .big.mic{background:var(--leaf);box-shadow:0 5px 0 #1f7c4b}
 .big.mic.live{background:var(--tom);box-shadow:0 5px 0 #c9472b;animation:pulse 1s infinite}
 .big:disabled{opacity:.45}
+#blend::before,#mic::before{content:"";display:inline-block;width:22px;height:22px;margin-right:8px;vertical-align:-4px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#blend{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+#mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 @keyframes pulse{50%{transform:scale(1.04)}}
 .fb{min-height:64px;margin-top:14px;font-size:24px}
 .fb .heard{display:block;font-size:15px;color:var(--soft)}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
-.nav button{min-width:64px;min-height:56px;border-radius:18px;background:var(--panel);box-shadow:0 4px 0 var(--line);font-size:26px}
+.nav button{width:60px;height:56px;border-radius:18px;background:var(--panel);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;flex:none}
 .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
-.dots i.now{background:var(--sky)}.dots i.done{background:var(--leaf)}
+.dots i{width:10px;height:10px;border-radius:999px;background:var(--line);transition:width .2s}
+.dots i.now{background:var(--sky);width:26px}.dots i.done{background:var(--leaf)}
 .note{font-size:13px;color:var(--soft);margin-top:18px;line-height:1.5}
 </style>
 <main>
@@ -154,37 +209,41 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
     <div class="blocks en" id="blocks"></div>
     <p class="hint">블록을 하나씩 눌러 글자 소리를 들어봐요</p>
     <div class="acts">
-      <button class="big" id="blend">듣기 🔊</button>
-      <button class="big mic" id="mic">말하기 🎤</button>
+      <button class="big" id="blend">듣기</button>
+      <button class="big mic" id="mic">말하기</button>
     </div>
     <div class="fb" id="fb" aria-live="polite"></div>
   </div>
   <div class="nav">
-    <button id="prev" aria-label="이전 단어">◀</button>
+    <button id="prev" aria-label="이전 단어"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="dots" id="dots"></div>
-    <button id="next" aria-label="다음 단어">▶</button>
+    <button id="next" aria-label="다음 단어"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <p class="note" id="soundNote">지금 글자 소리는 임시 소리예요. 파닉스 음원 파일을 넣으면 /f/ 같은 진짜 소리로 바뀌어요.</p>
 </section>
 
 <style>
 .mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.mode button{min-height:52px;border-radius:16px;background:var(--panel);box-shadow:0 4px 0 var(--line);font-size:19px}
-.mode button[aria-pressed=true]{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 var(--sunD)}
+.mode button{min-height:52px;border-radius:16px;background:var(--panel);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-size:19px}
+.mode button[aria-pressed=true]{background:#1f1e1b;color:var(--sun);border-color:#1f1e1b;box-shadow:0 3px 0 #000}
 .q{font-size:26px;margin:2px 0 10px;text-wrap:balance;word-break:keep-all}
 .beads{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;min-height:120px;margin:6px 0 4px}
-.grp{display:grid;grid-template-columns:repeat(5,clamp(40px,11vw,58px));gap:6px 8px;padding:10px 10px 4px;border-radius:18px;background:light-dark(#f2f7fd,#14233a);border-bottom:6px solid light-dark(#c9d4e2,#2a3d58)}
+.grp{display:grid;grid-template-columns:repeat(5,clamp(40px,11vw,58px));gap:6px 8px;padding:10px 10px 4px;border-radius:16px;background:light-dark(#ecebe6,#2b2923);border:2px solid light-dark(#d6d2c7,#3d3a31);border-bottom-width:6px}
+.grp.b{background:light-dark(#fff3cf,#3a3220);border-color:light-dark(#f0d68a,#5a4a22)}
 .bead{width:clamp(40px,11vw,58px);aspect-ratio:12/7;color:var(--c)}
 .bead.gone{opacity:.22;filter:grayscale(1);transform:translateX(6px)}
-.op{font-family:"Baloo 2",sans-serif;font-size:44px;font-weight:800;color:var(--sky)}
+.op{font-family:"Baloo 2",sans-serif;font-size:44px;font-weight:800;color:#ff8a1e}
 .eq{font-family:"Baloo 2",sans-serif;font-size:clamp(40px,11vw,56px);font-weight:800;margin:4px 0 8px}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
-.choices button{min-height:84px;border-radius:22px;font-family:"Baloo 2",sans-serif;font-size:46px;font-weight:800;background:var(--sky);color:#fff;box-shadow:0 6px 0 #1d5ea8}
-.choices button.ok{background:var(--leaf);box-shadow:0 6px 0 #1f7c4b}
-.choices button.no{background:light-dark(#c9d4e2,#33465f);box-shadow:0 6px 0 var(--line);color:var(--soft)}
+/* 볼트 박힌 철판 버튼: 네 귀퉁이에 볼트 */
+.choices button{--bolt:#9a7210;min-height:84px;border-radius:14px;font-family:"Baloo 2",sans-serif;font-size:46px;font-weight:800;background-color:var(--sun);color:#1f1e1b;border:3px solid #1f1e1b;box-shadow:0 6px 0 #1f1e1b;
+  background-image:radial-gradient(circle at 10px 10px,var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 10px) 10px,var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at 10px calc(100% - 10px),var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),var(--bolt) 3.5px,transparent 4.5px)}
+.choices button.ok{background-color:var(--leaf);color:#fff;--bolt:#1a6b40}
+.choices button.no{background-color:light-dark(#d9d5cb,#3a372f);color:var(--soft);--bolt:light-dark(#b3ad9f,#55514a);border-color:light-dark(#b3ad9f,#55514a);box-shadow:0 6px 0 light-dark(#b3ad9f,#55514a)}
+#math #mnext{background:#1f1e1b;color:var(--sun);box-shadow:0 5px 0 #000}
 .lvl{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
-.lvl button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--panel);box-shadow:0 3px 0 var(--line);font-size:16px}
-.lvl button[aria-pressed=true]{background:var(--sky);color:#fff;box-shadow:0 3px 0 #1d5ea8}
+.lvl button{min-height:44px;padding:0 16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);font-size:16px}
+.lvl button[aria-pressed=true]{background:#1f1e1b;color:var(--sun);border-color:#1f1e1b}
 </style>
 <section id="math" aria-labelledby="tab-ma" hidden>
   <div class="mode">
@@ -213,6 +272,7 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .slot{border-radius:18px;background:light-dark(#f2f7fd,#14233a);padding:10px 6px 8px;text-align:center;border-bottom:6px solid light-dark(#c9d4e2,#2a3d58)}
 .slot svg{width:100%;max-width:120px;aspect-ratio:12/7}
+[data-tab=ma] .slot{background:light-dark(#ecebe6,#2b2923);border-bottom-color:light-dark(#d6d2c7,#3d3a31)}
 .slot.lock svg{color:light-dark(#c3cddb,#34465f)!important;filter:grayscale(1) brightness(.85);opacity:.55}
 .slot b{display:block;font-weight:400;font-size:16px}
 .slot span{font-size:13px;color:var(--soft)}
@@ -290,6 +350,8 @@ const renderRoad = () => {
   const lap = stars % 10, laps = Math.floor(stars / 10);
   $('myCar').style.left = `calc(${lap / 10} * (100% - 120px))`;
   $('roadMsg').textContent = laps ? `결승선 ${laps}번 통과! 다음까지 ⭐ ${10 - lap}개` : `결승선까지 ⭐ ${10 - lap}개`;
+  $('buildFill').style.width = `${lap * 10}%`;
+  $('buildMsg').textContent = laps ? `건물 ${laps}채 완성! 다음까지 ⭐ ${10 - lap}개` : `건물 완성까지 ⭐ ${10 - lap}개`;
 };
 const zoomCar = () => {
   const z = $('zoom'), open = GARAGE.filter(g => stars >= g.need), g = open[Math.floor(Math.random() * open.length)];
@@ -374,7 +436,7 @@ const judge = heard => {
 const renderDotsOnly = () => { $('dots').innerHTML = WORDS.map((_, i) => `<i class="${i === wi ? 'now' : done.has(i) ? 'done' : ''}"></i>`).join(''); };
 const micBtn = $('mic');
 let dict = null, live = false, got = '';
-const setLive = on => { live = on; micBtn.classList.toggle('live', on); micBtn.textContent = on ? '듣고 있어요…' : '말하기 🎤'; };
+const setLive = on => { live = on; micBtn.classList.toggle('live', on); micBtn.textContent = on ? '듣고 있어요…' : '말하기'; };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const noMic = () => { micBtn.disabled = true; micBtn.textContent = '말하기: 이 화면에선 안 돼요'; };
 if (window.claude && claude.use) {
@@ -408,12 +470,24 @@ renderWord();
 
 /* ---------- 수학 ---------- */
 let mode = 'add', lvl = 1, ans = 0, solved = false;
-const COLORS = ['#ff6b4a', '#2f7fd8', '#2fae6a', '#a259e6', '#ffb020'];
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
-const beadGroup = (n, c, gone = 0) => {
+/* 문제마다 차가 바뀌어요 (바로 앞 문제와 같은 차는 피해요) */
+const VEH = [
+  {id:'dump', name:'덤프트럭', c:'#ffb21e'},
+  {id:'mixer', name:'레미콘', c:'#ff8a3d'},
+  {id:'dig', name:'포클레인', c:'#ffc23c'},
+  {id:'bus', name:'버스', c:'#ffc23c'},
+  {id:'fire', name:'소방차', c:'#e8382f'},
+  {id:'police', name:'경찰차', c:'#ffffff'},
+  {id:'race', name:'경주차', c:'#ff5a3c'},
+  {id:'car', name:'자동차', c:'#2f7fd8'},
+];
+let veh = VEH[0];
+const pickVeh = () => { let v; do { v = VEH[rnd(0, VEH.length - 1)]; } while (v === veh); veh = v; };
+const ga = w => (w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '이' : '가';
+const beadGroup = (n, gone = 0, cls = '') => {
   let html = '';
-  const kind = mode === 'count' ? ['car', 'bus', 'race', 'fire'][rnd(0, 3)] : 'car';
-  for (let k = 0; k < n; k += 10) html += `<div class="grp">${Array.from({length: Math.min(10, n - k)}, (_, j) => `<svg class="bead${k + j >= n - gone ? ' gone' : ''}" style="--c:${c}"><use width="100%" height="100%" href="#${kind}"/></svg>`).join('')}</div>`;
+  for (let k = 0; k < n; k += 10) html += `<div class="grp${cls}">${Array.from({length: Math.min(10, n - k)}, (_, j) => `<svg class="bead${k + j >= n - gone ? ' gone' : ''}" style="--c:${veh.c}"><use width="100%" height="100%" href="#${veh.id}"/></svg>`).join('')}</div>`;
   return html;
 };
 const makeChoices = a => {
@@ -423,20 +497,22 @@ const makeChoices = a => {
 };
 const newQ = () => {
   solved = false; $('mfb').innerHTML = '';
+  pickVeh();
+  const nm = veh.name;
   if (mode === 'count') {
     ans = lvl === 1 ? rnd(1, 10) : rnd(11, 20);
-    $('mq').textContent = '자동차가 몇 대일까?';
-    $('beads').innerHTML = beadGroup(ans, COLORS[rnd(0, 4)]);
+    $('mq').textContent = `${nm}${ga(nm)} 몇 대일까?`;
+    $('beads').innerHTML = beadGroup(ans);
     $('eq').textContent = '';
   } else if (mode === 'add') {
     const a = lvl === 1 ? rnd(1, 9) : rnd(10, 20), b = rnd(1, 9); ans = a + b;
-    $('mq').textContent = '모두 몇 대가 될까?';
-    $('beads').innerHTML = beadGroup(a, COLORS[0]) + '<span class="op">+</span>' + beadGroup(b, COLORS[1]);
+    $('mq').textContent = `${nm}${ga(nm)} 모두 몇 대일까?`;
+    $('beads').innerHTML = beadGroup(a) + '<span class="op">+</span>' + beadGroup(b, 0, ' b');
     $('eq').textContent = `${a} + ${b} = ?`;
   } else {
     const a = lvl === 1 ? rnd(2, 9) : rnd(10, 20), b = lvl === 1 ? rnd(1, a - 1) : rnd(1, 9); ans = a - b;
-    $('mq').textContent = `${b}대가 떠났어요. 몇 대 남았을까?`;
-    $('beads').innerHTML = beadGroup(a, COLORS[1], b);
+    $('mq').textContent = `${nm} ${b}대가 떠났어요. 몇 대 남았을까?`;
+    $('beads').innerHTML = beadGroup(a, b);
     $('eq').textContent = `${a} − ${b} = ?`;
   }
   $('choices').innerHTML = makeChoices(ans).map(n => `<button data-n="${n}">${n}</button>`).join('');
@@ -451,7 +527,7 @@ $('choices').addEventListener('click', e => {
     addStar(1); sayKo(`${ans}! 잘했어!`);
   } else {
     b.classList.add('no');
-    $('mfb').textContent = mode === 'count' ? '하나씩 손가락으로 세어볼까? ☝️' : mode === 'add' ? '자동차를 모두 세어볼까? ☝️' : '떠난 차는 빼고 남은 차만 세어볼까? ☝️';
+    $('mfb').textContent = mode === 'count' ? '하나씩 손가락으로 세어볼까? ☝️' : mode === 'add' ? `${veh.name}${ga(veh.name) === '이' ? '을' : '를'} 모두 세어볼까? ☝️` : '떠난 차는 빼고 남은 차만 세어볼까? ☝️';
   }
 });
 $('mnext').addEventListener('click', newQ);
@@ -470,6 +546,7 @@ newQ();
 /* ---------- 탭 ---------- */
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  document.documentElement.dataset.tab = t.dataset.view === 'math' ? 'ma' : 'en';
   $('english').hidden = t.dataset.view !== 'english';
   $('math').hidden = t.dataset.view !== 'math';
   try { speechSynthesis.cancel(); } catch(e) {}
