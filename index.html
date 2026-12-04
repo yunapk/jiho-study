@@ -124,14 +124,20 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .stars{background:#fff;color:#17263b;border-radius:999px;padding:5px 14px;font-size:18px;white-space:nowrap;box-shadow:0 3px 0 #0002}
 .build,.hazard{display:none}
 [data-tab=ma] .top{background:var(--bg)}
-[data-tab=ma] .sky{background:#1f1e1b;padding-bottom:14px}
+[data-tab=ma] .sky{background:#1f1e1b;padding-top:14px;padding-bottom:4px}
 [data-tab=ma] .top h1{color:var(--sun)}
 [data-tab=ma] .stars{background:transparent;color:var(--sun);border:2px solid var(--sun);box-shadow:none;padding:3px 12px}
 [data-tab=ma] .road{display:none}
-[data-tab=ma] .build{display:flex;max-width:760px;margin:14px auto 0;align-items:center;gap:10px;font-size:13px;color:#ffe9a8;white-space:nowrap}
-.build .bar{flex:1;height:6px;border-radius:999px;background:#3a3832;overflow:hidden}
-.build .bar i{display:block;height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--sun) 0 8px,var(--sunD) 8px 16px);transition:width .8s}
-[data-tab=ma] .hazard{display:block;height:14px;background:repeating-linear-gradient(-45deg,var(--sun) 0 12px,#1f1e1b 12px 24px)}
+[data-tab=ma] .build{display:flex;max-width:760px;margin:8px auto 0;align-items:flex-end;gap:10px;font-size:13px;color:#ffe9a8;white-space:nowrap}
+.house{flex:1;min-width:0;height:58px;overflow:visible}
+.house.done .wall{fill:#ffc9d6} /* 완성: 벽 분홍 */
+.house .drop{animation:drop .55s cubic-bezier(.3,1.3,.5,1)} /* 새 부분이 크레인에서 내려오듯 */
+@keyframes drop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+.house .spark path{transform-box:fill-box;transform-origin:center;animation:twinkle 1.1s ease-in-out infinite alternate}
+.house .spark path:nth-child(2){animation-delay:.35s}.house .spark path:nth-child(3){animation-delay:.7s}
+@keyframes twinkle{from{transform:scale(.55);opacity:.5}to{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){.house .drop,.house .spark path{animation:none}}
+[data-tab=ma] .hazard{display:block;height:10px;background:repeating-linear-gradient(-45deg,var(--sun) 0 12px,#1f1e1b 12px 24px)}
 .road{max-width:760px;margin:12px auto 0;position:relative;height:56px}
 .road .hill{position:absolute;inset:14px 0 16px;background:radial-gradient(60% 120% at 18% 110%,#6cc78f 60%,transparent 61%),radial-gradient(50% 110% at 78% 115%,#55b67c 60%,transparent 61%)}
 .road .lane{position:absolute;left:0;right:0;bottom:0;height:22px;background:#3b4252;border-radius:10px;background-image:linear-gradient(90deg,#fff 0 40%,transparent 40%);background-size:28px 3px;background-repeat:repeat-x;background-position:0 9px}
@@ -141,8 +147,8 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .tabs{width:min(760px,calc(100% - 2 * max(4vw,14px)));margin:14px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tab{background:rgba(255,255,255,.2);color:#fff;border-radius:18px 18px 0 0;padding:8px;font-size:21px;min-height:48px}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
-[data-tab=ma] .tabs{margin-top:12px;padding:4px;gap:5px;border-radius:20px;background:light-dark(#dcd8ce,#2c2a23)}
-[data-tab=ma] .tab{background:transparent;color:var(--soft);border-radius:15px;min-height:44px;border:2px solid transparent}
+[data-tab=ma] .tabs{margin-top:10px;padding:4px;gap:5px;border-radius:20px;background:light-dark(#dcd8ce,#2c2a23)}
+[data-tab=ma] .tab{background:transparent;color:var(--soft);border-radius:15px;min-height:40px;border:2px solid transparent}
 [data-tab=ma] .tab[aria-selected=true]{background:light-dark(#fff,#3a372f);color:var(--ink);box-shadow:0 2px 0 #0000001a}
 </style>
 <header class="top">
@@ -159,8 +165,30 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
     <svg class="me" id="myCar"><use width="100%" height="100%" href="#race"/></svg>
   </div>
   <div class="build">
-    <div class="bar" aria-hidden="true"><i id="buildFill"></i></div>
-    <span id="buildMsg"></span>
+    <!-- 집 짓기: 공사장 정답 1개마다 1단계 (data-from 단계부터 보이고, data-to 단계까지 보여요) -->
+    <svg class="house" id="house" viewBox="0 -10 220 90" role="img" aria-label="집 짓기">
+      <rect x="0" y="68" width="220" height="12" rx="3" fill="#5b4a33"/><rect x="0" y="68" width="220" height="3" fill="#7d6646"/>
+      <g data-from="0" data-to="9" class="crane">
+        <rect x="14" y="8" width="7" height="60" fill="#ffd34d"/>
+        <path d="M14 14L21 22M21 22L14 30M14 30L21 38M21 38L14 46M14 46L21 54M21 54L14 62" stroke="#d9a300" stroke-width="1.6"/>
+        <rect x="4" y="4" width="84" height="6" rx="1" fill="#ffd34d"/><rect x="4" y="2" width="10" height="10" rx="1" fill="#d9a300"/>
+        <path d="M76 10V26" stroke="#cfc8b6" stroke-width="1.4"/><path d="M73 26h6l-3 5z" fill="#cfc8b6"/>
+        <rect x="10" y="62" width="15" height="6" rx="1" fill="#d9a300"/>
+      </g>
+      <g data-from="0" data-to="9" class="cone"><path d="M196 68l8-20 8 20z" fill="#ff8a1e"/><path d="M199.5 60h9l1.5 4h-12z" fill="#fff"/><rect x="193" y="66" width="22" height="3" rx="1" fill="#d96f0a"/></g>
+      <g data-from="1" data-to="9"><g fill="#c8a06a"><rect x="90" y="56" width="3" height="12"/><rect x="167" y="56" width="3" height="12"/></g><path d="M91.5 59H168.5M91.5 66H168.5" stroke="#f3ead6" stroke-width="1.2" stroke-dasharray="3 3"/></g>
+      <rect data-from="2" x="88" y="62" width="84" height="6" rx="1" fill="#c9c2b5"/>
+      <rect data-from="3" x="92" y="33" width="5" height="29" fill="#c8a06a"/>
+      <g data-from="4" fill="#c8a06a"><rect x="127.5" y="33" width="5" height="29"/><rect x="163" y="33" width="5" height="29"/></g>
+      <rect data-from="5" x="88" y="29" width="84" height="5" rx="1" fill="#b5884f"/>
+      <rect data-from="6" class="wall" x="93" y="34" width="74" height="28" fill="#fff3d6"/>
+      <g data-from="7"><rect x="100" y="39" width="14" height="11" rx="1" fill="#bfe3ff" stroke="#8a6a44" stroke-width="1.4"/><rect x="146" y="39" width="14" height="11" rx="1" fill="#bfe3ff" stroke="#8a6a44" stroke-width="1.4"/><path d="M107 39v11M100 44.5h14M153 39v11M146 44.5h14" stroke="#8a6a44" stroke-width="1"/></g>
+      <g data-from="8"><rect x="123" y="44" width="14" height="18" rx="1.5" fill="#9a5f38"/><circle cx="134" cy="54" r="1.3" fill="#ffd34d"/></g>
+      <g data-from="10"><rect x="150" y="6" width="8" height="16" fill="#a8493a"/><rect x="148.5" y="4" width="11" height="3" fill="#7f3529"/></g>
+      <path data-from="9" d="M84 31L130 6L176 31Z" fill="#e8463a"/>
+      <g data-from="10"><path d="M130 6V-9" stroke="#e9e4d8" stroke-width="1.4"/><path d="M130 -9l11 3.5-11 3.5z" fill="#ffd34d"/></g>
+      <g data-from="10" class="spark" fill="#ffe28a"><path d="M58 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M196 12l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M190 48l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z"/></g>
+    </svg>
     <div class="lvl" id="lvl" role="group" aria-label="난이도">
       <button data-lvl="1" aria-pressed="true" aria-label="1단계, 한 자리 수">1단계</button>
       <button data-lvl="2" aria-pressed="false" aria-label="2단계, 20까지 두 자리 수">2단계</button>
@@ -236,8 +264,8 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 </section>
 
 <style>
-.mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.mode button{min-height:40px;background:none;border:0;font-size:19px;color:var(--soft)}
+.mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.mode button{min-height:34px;background:none;border:0;font-size:19px;color:var(--soft)}
 .mode button[aria-pressed=true]{color:var(--ink);text-decoration:underline 4px #ffd34d;text-underline-offset:7px}
 .q{font-size:22px;line-height:1.3;margin:0 0 6px;text-wrap:balance;word-break:keep-all}
 .beads{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;margin:0}
@@ -397,8 +425,6 @@ const renderRoad = () => {
   const lap = stars % 10, laps = Math.floor(stars / 10);
   $('myCar').style.left = `calc(${lap / 10} * (100% - 120px))`;
   $('roadMsg').textContent = laps ? `결승선 ${laps}번 통과! 다음까지 ⭐ ${10 - lap}개` : `결승선까지 ⭐ ${10 - lap}개`;
-  $('buildFill').style.width = `${lap * 10}%`;
-  $('buildMsg').textContent = `건물까지 ⭐ ${10 - lap}개`;
 };
 const zoomCar = () => {
   const z = $('zoom'), open = GARAGE.filter(g => stars >= g.need), g = open[Math.floor(Math.random() * open.length)];
@@ -533,7 +559,7 @@ let enCheer = 0;
 /* 페이지가 열릴 때 모두 미리 불러 둬요 */
 [...PRAISE, ...EN_CHEER].forEach(p => load(KO(p[0])[0]));
 for (let n = 0; n <= 29; n++) load(KO('num-' + n)[0]);
-['retry-count', 'retry-again', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
+['retry-count', 'retry-again', 'house-done', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
 WORDS.forEach(w => load(EN(w.w)[0]));
 Object.values(SOUNDS).forEach(load);
 const playLetter = ch => {
@@ -622,6 +648,30 @@ renderWord();
 
 /* ---------- 수학 ---------- */
 let mode = 'add', lvl = 1, ans = 0, solved = false, retry = 0;
+/* ---------- 집 짓기: 공사장 정답 1개마다 1단계, 10단계 완성. localStorage 'jiho-house' 에 저장 ---------- */
+let house = 0;
+try { house = Math.max(0, Math.min(10, +localStorage.getItem('jiho-house') || 0)); } catch(e) {}
+const HOUSE_NAMES = ['빈 땅', '땅 고르기', '바닥', '기둥 하나', '기둥 셋', '지붕 받침', '벽', '창문 둘', '문', '빨간 지붕', '집 완성'];
+const renderHouse = (grow = false) => {
+  const svg = $('house');
+  svg.classList.toggle('done', house >= 10);
+  svg.setAttribute('aria-label', `집 짓기 ${house}/10단계: ${HOUSE_NAMES[house]}`);
+  svg.querySelectorAll('[data-from]').forEach(el => {
+    const from = +el.dataset.from, to = el.dataset.to ? +el.dataset.to : 99;
+    el.style.display = house >= from && house <= to ? '' : 'none';
+    el.classList.remove('drop');
+    if (grow && from === house && from > 0) { void el.getBoundingClientRect(); el.classList.add('drop'); }
+  });
+};
+const saveHouse = () => { try { localStorage.setItem('jiho-house', house); } catch(e) {} };
+const buildStep = () => {
+  if (house >= 10) return false;
+  house++; saveHouse(); renderHouse(true);
+  return house === 10;
+};
+/* 완성된 집은 다음 문제부터 새로 지어요 */
+const nextQ = () => { if (house >= 10) { house = 0; saveHouse(); renderHouse(); } newQ(); };
+renderHouse();
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 /* 문제마다 차가 바뀌어요 (바로 앞 문제와 같은 차는 피해요) */
 const VEH = [
@@ -677,7 +727,9 @@ $('choices').addEventListener('click', e => {
     const p = pickPraise();
     $('mfb').textContent = `${p[1]} ${p[2]}`;
     if (mode !== 'count') $('eq').textContent = $('eq').textContent.replace('?', ans);
-    speak([KO(`num-${ans}`, `${ans}!`), KO(p[0], p[1])]);
+    const finished = buildStep();
+    speak([KO(`num-${ans}`, `${ans}!`), KO(p[0], p[1]), ...(finished ? [KO('house-done', '집 완성!')] : [])]);
+    if (finished) $('mfb').textContent = `${p[1]} 집 완성! 🏠🎉`;
     addStar(1);
   } else {
     b.classList.add('no');
@@ -685,16 +737,16 @@ $('choices').addEventListener('click', e => {
     $('mfb').textContent = mode === 'count' ? '하나씩 손가락으로 세어볼까? ☝️' : mode === 'add' ? `${veh.name}${ga(veh.name) === '이' ? '을' : '를'} 모두 세어볼까? ☝️` : '떠난 차는 빼고 남은 차만 세어볼까? ☝️';
   }
 });
-$('mnext').addEventListener('click', newQ);
+$('mnext').addEventListener('click', nextQ);
 document.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => {
   mode = b.dataset.mode;
   document.querySelectorAll('.mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  newQ();
+  nextQ();
 }));
 document.querySelectorAll('.lvl button').forEach(b => b.addEventListener('click', () => {
   lvl = +b.dataset.lvl;
   document.querySelectorAll('.lvl button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  newQ();
+  nextQ();
 }));
 newQ();
 
