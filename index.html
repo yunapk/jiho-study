@@ -290,6 +290,89 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 </style>
 <p class="credit">글자 소리: <a href="https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=189893">“Teaching with Phonics Audio A1”</a> © The Open University, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko">CC BY-SA 4.0</a> (일부 편집)<br>일부 글자: Google Cloud TTS로 생성<br>일부 음성: Google Cloud TTS로 생성</p>
 </main>
+
+<style>
+/* ---------- 반응형: 기기 이름이 아니라 화면 크기로 바뀌어요 (접고 펴면 바로 적용) ----------
+   보통 폰(세로로 길쭉, 예: 390×844)은 아래 규칙에 걸리지 않아 원래 모습 그대로예요.
+   가로로 돌린 보통 폰(높이 450px 미만)도 그대로예요.
+   [짧은 화면] 보통 폰보다 세로가 짧은 화면(가로:세로가 5:8보다 넓고 높이 450~800px, 예: 접은 아이폰 듀오) → 머리 부분을 낮게
+   [좁고 짧은 화면] 위 조건 + 폭 600px 미만 → 카드까지 줄여 스크롤 없이 한 화면에
+   [넓은 화면] 폭 600px 이상, 높이 450px 이상, 가로:세로가 3:4보다 넓음 (예: 펼친 아이폰 듀오) → 그림 왼쪽, 블록·문제 오른쪽 두 칸 */
+@media (min-aspect-ratio: 5/8) and (min-height: 450px) and (max-height: 800px) {
+  .sky{padding-top:10px}
+  .top h1{font-size:22px}
+  .stars{font-size:16px;padding:3px 12px}
+  .road{height:62px;margin-top:6px}
+  .road .hill{inset:0 0 26px}
+  .road .lane{height:28px;background-position:0 12px}
+  .road .me{width:60px;height:36px;bottom:4px}
+  .road .flag{width:22px;height:32px;bottom:24px}
+  .road .msg{font-size:12px}
+  .build{margin-top:8px}
+  [data-tab=ma] .sky{padding-bottom:10px}
+  [data-tab=ma] .hazard{height:14px}
+  .tabs{margin-top:8px}
+  .tab{min-height:44px;padding:6px 8px;font-size:19px}
+  [data-tab=ma] .tabs{margin-top:10px;padding:4px}
+  [data-tab=ma] .tab{min-height:42px}
+  main{padding-top:10px;padding-bottom:24px}
+  .fb{min-height:40px;margin-top:8px;font-size:21px}
+  .fb .heard{font-size:13px}
+}
+@media (min-aspect-ratio: 5/8) and (min-height: 450px) and (max-height: 800px) and (max-width: 599px) {
+  .card{padding:12px 14px 14px;border-radius:24px}
+  .pic{font-size:58px;margin:0}
+  .word{font-size:38px;padding:0 14px}
+  .blocks{margin:6px 0 4px;gap:10px}
+  .blk{width:66px;height:68px;font-size:40px;border-radius:16px}
+  .hint{margin-top:6px;font-size:13px}
+  .acts{margin-top:10px}
+  .acts .big,.wnav .big,#mnext{min-height:56px}
+  .fb{min-height:32px;margin-top:6px}
+  .wnav{margin-top:4px}
+  [data-tab=ma] .sky{padding-top:8px;padding-bottom:8px}
+  .build{margin-top:6px}
+  .build .bar{height:12px}
+  [data-tab=ma] .hazard{height:12px}
+  [data-tab=ma] .tabs{margin-top:8px}
+  [data-tab=ma] .tab{min-height:38px;font-size:18px}
+  #math .card{padding:10px 12px 12px}
+  .mode{margin-bottom:6px}
+  .mode button{min-height:40px;font-size:17px}
+  .q{font-size:19px;margin:0 0 4px}
+  .beads{min-height:0;gap:4px 6px;margin:0}
+  .grp{grid-template-columns:repeat(10,28px);gap:3px;padding:4px 6px 1px;border-bottom-width:4px}
+  .bead{width:28px}
+  .op{font-size:26px}
+  .eq{font-size:30px;margin:0 0 2px}
+  .choices{gap:10px;margin-top:2px}
+  .choices button{min-height:54px;font-size:32px}
+  #mfb{min-height:26px;margin-top:4px;font-size:19px}
+  .lvl{margin-top:10px}
+  .lvl button{min-height:40px}
+}
+@media (min-width: 600px) and (min-height: 450px) and (min-aspect-ratio: 3/4) {
+  /* ABC 도로: 그림 왼쪽, 단어·블록·버튼 오른쪽 */
+  #english .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:18px;align-items:center}
+  #english .card > .pic{grid-column:1;grid-row:1 / span 6;font-size:clamp(120px,19vw,190px);margin:0}
+  #english .card > :not(.pic){grid-column:2}
+  #english .word{font-size:52px}
+  #english .blocks{gap:14px;margin:8px 0 4px}
+  #english .fb{min-height:30px;margin-top:6px}
+  #english .blk{width:clamp(96px,13vw,120px);height:clamp(104px,14vw,128px);font-size:clamp(60px,8vw,76px);border-radius:24px}
+  /* 123 공사장: 트럭 왼쪽, 문제·답 오른쪽 */
+  #math .card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:18px;align-items:center}
+  #math .card > .beads{grid-column:1;grid-row:1 / span 5;flex-direction:column;margin:0}
+  #math .card > :not(.beads){grid-column:2}
+  #math .grp{grid-template-columns:repeat(5,clamp(40px,6vw,56px))}
+  #math .bead{width:clamp(40px,6vw,56px)}
+  #math .op{line-height:1}
+  #math .q{font-size:22px;margin:0 0 4px}
+  #math .eq{font-size:46px;margin:0 0 4px}
+  #math .choices button{min-height:70px}
+  #math .fb{min-height:30px;margin-top:6px}
+}
+</style>
 <svg class="zoom" id="zoom" aria-hidden="true"><use width="100%" height="100%" href="#race"/></svg>
 
 <script>
