@@ -10,7 +10,7 @@
 /* VOICE: 6살 아이에게 다정하고 신나는 놀이방. 글자는 적게, 그림과 버튼은 크게.
    IDEA: 손에 쥐는 나무 글자 블록과 색깔 구슬 — 누르면 소리가 나는 장난감.
    PICTURE: 큰 단어 그림 + 글자 블록 한 줄 / 수학은 철판 위의 자동차 줄.
-   COLOUR and TYPE: ABC 도로 = 하늘 #2f7fd8 머리·도로, 해바라기 #ffc93c 자음 블록, 토마토 #ff6b4a 모음 블록.
+   COLOUR and TYPE: ABC 도로 = 하늘 #2f7fd8 머리·도로, 자음 블록 #E4E7EC(그림자 #B8BFCB), 모음 블록 #FFC9D6(그림자 #E79AAE), 블록 글자 #2B3445.
      123 공사장 = 검정 #1f1e1b 머리·노란 제목, 검정·노랑 줄무늬, 볼트 박힌 노란 철판 버튼, 베이지 바탕. Baloo 2(영어) + Jua(한글).
    LAYOUT: 위에 탭 두 개(ABC 도로·123 공사장), 탭에 따라 머리 부분(html[data-tab=en|ma])이 바뀜, 아래로 한 칼럼, 휴대폰 기준. */
 :root{color-scheme:light dark;--bg:light-dark(#eaf4ff,#0f1b2d);--panel:light-dark(#ffffff,#18283f);--ink:light-dark(#17263b,#eef4ff);--soft:light-dark(#5b6b80,#a9b8cc);--sky:#2f7fd8;--sun:#ffc93c;--sunD:#e0a412;--tom:#ff6b4a;--leaf:#2fae6a;--line:light-dark(#d6e3f2,#2a3d58)}
@@ -177,10 +177,10 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 .word{background:none;font-size:clamp(44px,12vw,64px);font-weight:800;letter-spacing:2px;padding:4px 18px;border-radius:16px;color:var(--ink)}
 .word.on{background:var(--sun);color:#3a2a00}
 .blocks{display:flex;justify-content:center;gap:12px;margin:14px 0 6px;flex-wrap:wrap}
-.blk{width:clamp(70px,20vw,92px);height:clamp(78px,22vw,100px);border-radius:20px;background:var(--sun);color:#3a2a00;font-size:clamp(44px,12vw,58px);font-weight:800;box-shadow:0 7px 0 var(--sunD);transition:transform .12s}
-.blk.v{background:var(--tom);color:#fff;box-shadow:0 7px 0 #c9472b}
-.blk.on{transform:translateY(5px);box-shadow:0 2px 0 var(--sunD)}
-.blk.v.on{box-shadow:0 2px 0 #c9472b}
+.blk{width:clamp(70px,20vw,92px);height:clamp(78px,22vw,100px);border-radius:20px;background:#E4E7EC;color:#2B3445;font-size:clamp(44px,12vw,58px);font-weight:800;box-shadow:0 7px 0 #B8BFCB;transition:transform .12s}
+.blk.v{background:#FFC9D6;color:#2B3445;box-shadow:0 7px 0 #E79AAE}
+.blk.on{transform:translateY(5px);box-shadow:0 2px 0 #B8BFCB}
+.blk.v.on{box-shadow:0 2px 0 #E79AAE}
 .blk small{display:none}
 .hint{color:var(--soft);font-size:15px;margin:14px 0 0}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
@@ -194,11 +194,10 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
 @keyframes pulse{50%{transform:scale(1.04)}}
 .fb{min-height:64px;margin-top:14px;font-size:24px}
 .fb .heard{display:block;font-size:15px;color:var(--soft)}
-.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
-.nav button{width:60px;height:56px;border-radius:18px;background:var(--panel);box-shadow:0 4px 0 var(--line);display:grid;place-items:center;flex:none}
-.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.dots i{width:10px;height:10px;border-radius:999px;background:var(--line);transition:width .2s}
-.dots i.now{background:var(--sky);width:26px}.dots i.done{background:var(--leaf)}
+.wnav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.wnav .big{min-height:60px;white-space:nowrap}
+#next{background:var(--sky);color:#fff;box-shadow:0 5px 0 #1d5ea8}
+#prev{background:var(--panel);color:var(--sky);border:2px solid light-dark(#b9d3f2,#2f4f78);box-shadow:0 5px 0 light-dark(#b9d3f2,#2f4f78)}
 .note{font-size:13px;color:var(--soft);margin-top:18px;line-height:1.5}
 </style>
 <main>
@@ -213,11 +212,10 @@ main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
       <button class="big mic" id="mic">말하기</button>
     </div>
     <div class="fb" id="fb" aria-live="polite"></div>
-  </div>
-  <div class="nav">
-    <button id="prev" aria-label="이전 단어"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="dots" id="dots"></div>
-    <button id="next" aria-label="다음 단어"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="wnav">
+      <button class="big" id="prev">◀ 이전 단어</button>
+      <button class="big" id="next">다음 단어 ▶</button>
+    </div>
   </div>
   <p class="note" id="soundNote">지금 글자 소리는 임시 소리예요. 파닉스 음원 파일을 넣으면 /f/ 같은 진짜 소리로 바뀌어요.</p>
 </section>
@@ -440,7 +438,6 @@ const renderWord = () => {
   $('word').textContent = it.w;
   $('blocks').innerHTML = [...it.w].map((c, i) => `<button class="blk${VOW.includes(c) ? ' v' : ''}" data-i="${i}" aria-label="${c} 소리">${c}<small>/${c}/</small></button>`).join('');
   $('fb').innerHTML = '';
-  $('dots').innerHTML = WORDS.map((_, i) => `<i class="${i === wi ? 'now' : done.has(i) ? 'done' : ''}"></i>`).join('');
 };
 const flash = el => { el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 380); };
 $('blocks').addEventListener('click', e => {
@@ -465,13 +462,11 @@ const judge = heard => {
     $('fb').innerHTML = `${c[1]} ${c[2]}<span class="heard">들은 말: ${safe}</span>`;
     speak([KO(c[0], c[1])]);
     if (!done.has(wi)) { done.add(wi); addStar(1); }
-    renderDotsOnly();
   } else {
     speak([KO('retry-again', '한 번 더 해보자!')]);
     $('fb').innerHTML = `한 번 더 해보자! 🙂<span class="heard">들은 말: ${safe || '(잘 안 들렸어요)'}</span>`;
   }
 };
-const renderDotsOnly = () => { $('dots').innerHTML = WORDS.map((_, i) => `<i class="${i === wi ? 'now' : done.has(i) ? 'done' : ''}"></i>`).join(''); };
 const micBtn = $('mic');
 let dict = null, live = false, got = '';
 const setLive = on => { live = on; micBtn.classList.toggle('live', on); micBtn.textContent = on ? '듣고 있어요…' : '말하기'; };
