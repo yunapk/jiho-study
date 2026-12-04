@@ -564,7 +564,7 @@ const unlock = () => {
   if (ac.state === 'running') ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.removeEventListener(ev, unlock, true));
 };
 ['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, true));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); else if (ac && ac.state === 'running') try { ac.suspend(); } catch(e) {} });  /* 숨으면 소리도 쉬어요 */
 const PRAISE = [['jalhaesseo', '잘했어!', '🎉'], ['choegoya', '최고야!', '🌟'], ['dingdongdaeng', '딩동댕!', '👏'], ['meotjida', '멋지다!', '💪'], ['wa-daedanhae', '와, 대단해!', '🤩'], ['jeongdabiya', '정답이야!', '⭕']];
 let lastPraise = -1;
 const pickPraise = () => { let i; do { i = Math.floor(Math.random() * PRAISE.length); } while (i === lastPraise); lastPraise = i; return PRAISE[i]; };
@@ -610,12 +610,14 @@ $('word').addEventListener('click', () => { const w = $('word'); w.classList.add
 $('blend').addEventListener('click', async () => {
   const wd = $('word'); wd.classList.add('on'); await speak([EN(WORDS[wi].w)]); wd.classList.remove('on');
 });
-$('prev').addEventListener('click', () => { wi = (wi + WORDS.length - 1) % WORDS.length; saveState({ wi }); renderWord(); });
-$('next').addEventListener('click', () => { wi = (wi + 1) % WORDS.length; saveState({ wi }); renderWord(); });
+$('prev').addEventListener('click', () => { micOff(); wi = (wi + WORDS.length - 1) % WORDS.length; saveState({ wi }); renderWord(); });
+$('next').addEventListener('click', () => { micOff(); wi = (wi + 1) % WORDS.length; saveState({ wi }); renderWord(); });
 
 /* ---------- 말하기 (Claude 받아쓰기 → 브라우저 음성인식 순서로 시도) ----------
    중간 결과(interim/onPartial)에 정답 단어가 들리는 순간 바로 듣기를 멈추고 칭찬해요.
-   틀렸다는 판정은 말이 다 끝난 최종 결과에서만 해요. 4초 동안 아무것도 안 들리면 스스로 멈춰요. */
+   틀렸다는 판정은 말이 다 끝난 최종 결과에서만 해요. 4초 동안 아무것도 안 들리면 스스로 멈춰요.
+   마이크 규칙: 말하기 버튼을 누를 때만 켜요. 결과가 나오면(정답·오답·시간 초과·오류) micOff()로 바로 끄고,
+   화면을 떠날 때(숨김·pagehide)·탭 바꿀 때·단어 바꿀 때도 micOff()로 꺼요. 마이크를 여는 곳은 startSR/dict.start 두 곳뿐이에요. */
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasWord = t => t.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).some(x => WORDS[wi].alt.includes(x));
 const praise = heard => {
@@ -633,34 +635,49 @@ const micBtn = $('mic');
 const SILENCE = 4000, AFTER = 1500;  // 아무 말 없을 때 4초, 말이 멈춘 뒤 1.5초면 끝
 let dict = null, live = false, sess = null, srInterim = true;
 const setLive = on => { live = on; micBtn.classList.toggle('live', on); micBtn.textContent = on ? '듣고 있어요…' : '말하기'; };
-/* 한 번 듣기(세션): stop 은 듣기를 멈추는 함수. hit/over 로 칭찬·판정이 두 번 나오지 않게 해요. */
-const newSess = stop => {
-  const s = { stop, hit: false, over: false, heard: '', timer: 0 };
-  s.quiet = () => { clearTimeout(s.timer); s.timer = setTimeout(() => { if (sess === s && !s.over) { if (!s.heard) { s.over = true; setLive(false); unheard(); } s.stop(); } }, s.heard ? AFTER : SILENCE); };
+/* 한 번 듣기(세션). finish: 마지막 결과를 받으려고 부드럽게 멈추기(stop), kill: 바로 끊기(abort).
+   streams: 혹시 MediaStream 을 쓰게 되면 여기에 넣어 두면 micOff 가 모든 track 을 stop 해요. */
+const newSess = (finish, kill) => {
+  const s = { finish, kill, streams: [], hit: false, over: false, heard: '', timer: 0 };
+  s.quiet = () => { clearTimeout(s.timer); s.timer = setTimeout(() => {
+    if (sess !== s || s.over) return;
+    if (s.heard) s.finish();                       // 말이 멈췄어요 → 최종 결과 받고 판정(endSess)
+    else { micOff(); unheard(); }                  // 4초 동안 아무 말 없음
+  }, s.heard ? AFTER : SILENCE); };
   sess = s; s.quiet(); return s;
 };
-/* 들린 말 후보들(texts)이 들어올 때마다: 정답이 있으면 바로 칭찬 */
+/* 마이크·인식을 바로 꺼요. 판정은 하지 않아요. 몇 번 불러도 괜찮아요. */
+const micOff = () => {
+  const s = sess; sess = null;
+  if (live) setLive(false);
+  if (!s) return;
+  s.over = true; clearTimeout(s.timer);
+  try { s.kill(); } catch(e) {}
+  s.streams.forEach(st => { try { st.getTracks().forEach(t => t.stop()); } catch(e) {} });
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}  // 녹음용 오디오 세션을 놓아요
+};
+/* 들린 말 후보들(texts)이 들어올 때마다: 정답이 있으면 바로 끄고 칭찬 */
 const heardSome = (s, texts) => {
   if (sess !== s || s.over) return;
   texts = texts.map(t => (t || '').trim()).filter(Boolean);
   if (!texts.length) return;
   const hit = texts.find(hasWord);
-  if (hit) { s.hit = s.over = true; clearTimeout(s.timer); setLive(false); s.stop(); praise(hit); return; }
+  if (hit) { s.hit = true; micOff(); praise(hit); return; }
   s.heard = texts[0];
   $('fb').innerHTML = `<span class="heard">${esc(s.heard)}</span>`;
   s.quiet();
 };
-/* 듣기가 끝나면: 아직 판정이 없을 때만 최종 결과로 판정 */
+/* 듣기가 끝나면: 마이크를 확실히 끄고, 아직 판정이 없을 때만 최종 결과로 판정 */
 const endSess = s => {
-  if (sess !== s) return;
-  clearTimeout(s.timer); setLive(false);
-  if (s.over) return;
-  s.over = true;
-  if (s.heard) tryAgain(s.heard); else unheard();
+  if (sess !== s || s.over) return;
+  const heard = s.heard;
+  micOff();
+  if (heard) tryAgain(heard); else unheard();
 };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 const noMic = () => { micBtn.disabled = true; micBtn.textContent = '말하기: 이 화면에선 안 돼요'; };
 if (window.claude && claude.use) {
+  /* Claude 링크 안에서만: 받아쓰기 도구를 받아 두기만 하고, 마이크는 dict.start() 때 켜져요 */
   claude.use('dictation').then(d => {
     dict = d;
     if (!d && !SR) noMic();
@@ -668,45 +685,51 @@ if (window.claude && claude.use) {
     let fin = '';
     d.onPartial(({text}) => { if (sess) heardSome(sess, [(fin + ' ' + text).trim(), text]); });
     d.onFinal(({text}) => { fin = (fin + ' ' + text).trim(); if (sess) heardSome(sess, [fin, text]); });
-    d.onState(({state}) => { if (state === 'listening') { fin = ''; setLive(true); } else if (live && sess && sess.dict) endSess(sess); });
+    d.onState(({state}) => { if (state === 'listening') { fin = ''; if (sess && sess.dict) setLive(true); } else if (sess && sess.dict && live) endSess(sess); });
   }).catch(() => { if (!SR) noMic(); });
 } else if (!SR) noMic();
 /* 브라우저 음성 인식. interim 이 안 되는 환경이면 예전처럼 최종 결과만 받아요(srInterim=false). */
 const startSR = interim => {
   const r = new SR(); r.lang = 'en-US'; r.interimResults = interim; r.maxAlternatives = 5; r.continuous = false;
-  const s = newSess(() => { try { r.stop(); } catch(e) {} });
+  const s = newSess(() => { try { r.stop(); } catch(e) {} }, () => { try { r.abort(); } catch(e) {} });
   let gotAny = false;
-  r.onstart = () => setLive(true);
+  r.onstart = () => { if (sess === s) setLive(true); else try { r.abort(); } catch(e) {} };  // 이미 끈 세션이면 바로 끊기
   r.onresult = e => {
     gotAny = true;
     const texts = [];
     for (let i = 0; i < e.results.length; i++) for (let j = 0; j < e.results[i].length; j++) texts.push(e.results[i][j].transcript);
     texts.unshift([...e.results].map(x => x[0].transcript).join(' '));  // 지금까지 들린 말 전체 (첫 후보)
     heardSome(s, texts);
+    if ([...e.results].every(x => x.isFinal)) endSess(s);  // 최종 결과인데 정답이 없으면 바로 끄고 판정
   };
   r.onerror = e => {
-    if (interim && !gotAny && sess === s && !['not-allowed', 'service-not-allowed', 'no-speech', 'aborted', 'audio-capture'].includes(e.error)) {
-      srInterim = false; s.over = true; sess = null; setTimeout(() => startSR(false), 0); return;  // 다른 방식으로 바로 다시
+    if (sess !== s) return;
+    if (interim && !gotAny && !['not-allowed', 'service-not-allowed', 'no-speech', 'aborted', 'audio-capture'].includes(e.error)) {
+      micOff(); setTimeout(() => { if (!sess) { srInterim = false; startSR(false); } }, 0); return;  // 다른 방식으로 바로 다시
     }
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { s.over = true; clearTimeout(s.timer); setLive(false); $('fb').textContent = '마이크를 쓸 수 없어요'; }
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { micOff(); $('fb').textContent = '마이크를 쓸 수 없어요'; return; }
+    endSess(s);
   };
   r.onend = () => endSess(s);
   try { r.start(); }
   catch(err) {
-    if (interim) { srInterim = false; s.over = true; sess = null; return startSR(false); }
-    s.over = true; clearTimeout(s.timer); setLive(false);
+    micOff();
+    if (interim) { srInterim = false; startSR(false); }
   }
 };
 micBtn.addEventListener('click', () => {
-  if (live && sess) { sess.stop(); return; }   // 듣는 중에 누르면 멈춰요
+  if (sess) { micOff(); return; }   // 듣는 중(켜지는 중 포함)에 누르면 바로 멈춰요. 마이크를 또 열지 않아요
   stopVoice();
   if (dict) {
-    const s = newSess(() => dict.stop().catch(() => {})); s.dict = true;
-    dict.start().catch(() => { s.over = true; clearTimeout(s.timer); setLive(false); $('fb').textContent = '마이크를 쓸 수 없어요'; });
+    const s = newSess(() => dict.stop().catch(() => {}), () => { (dict.abort || dict.cancel || dict.stop).call(dict).catch?.(() => {}); }); s.dict = true;
+    dict.start().catch(() => { if (sess === s) { micOff(); $('fb').textContent = '마이크를 쓸 수 없어요'; } });
     return;
   }
   if (SR) startSR(srInterim);
 });
+/* 화면을 떠나면 무조건 꺼요: 다른 앱·화면 꺼짐(hidden), 다른 페이지·탭 닫기(pagehide) */
+document.addEventListener('visibilitychange', () => { if (document.hidden) micOff(); });
+addEventListener('pagehide', micOff);
 renderWord();
 
 /* ---------- 수학 ---------- */
@@ -859,6 +882,7 @@ const showTab = (view, quiet) => {
   document.documentElement.dataset.tab = view === 'math' ? 'ma' : 'en';
   $('english').hidden = view !== 'english';
   $('math').hidden = view !== 'math';
+  if (view !== 'english') micOff();  /* 123 공사장으로 가면 마이크를 꺼요 */
   if (!quiet) stopVoice();
   if (auto) goNext(); /* 기다리던 문제는 바로 넘겨 둬요 */
   saveState({ tab: view });
