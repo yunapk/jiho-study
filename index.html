@@ -135,7 +135,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 [data-tab=ma] .stars{grid-area:s;font-size:16px;padding:2px 10px}
 [data-tab=ma] .lvl{grid-area:l}
 .hmsg{display:none}
-[data-tab=ma] .hmsg{display:block;grid-area:m;font-size:13px;color:#ffe9a8;white-space:nowrap}
+[data-tab=ma] .hmsg{display:block;grid-area:m;font-size:12.5px;line-height:1.25;color:#ffe9a8;max-width:100%}
 [data-tab=ma] .house{display:block;grid-area:h;justify-self:stretch;align-self:stretch;width:100%;height:100%;min-height:72px;max-height:96px;margin-left:4px;border-radius:12px;background:#2a2823}
 .house{display:none;overflow:visible}
 .house.done .wall{fill:#ffc9d6} /* 완성: 벽 분홍 */
@@ -291,8 +291,12 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 /* 정답: 노란 철판 → 연한 무지개 (ABC 도로 듣기 때와 같은 색), 볼트는 그대로 */
 .choices button.ok{--under:linear-gradient(90deg,#FFD6D6,#FFE6C7,#FFF6C2,#D9F5D3,#D3ECFF,#E3DBFF);background-color:#FFF6C2;color:#1c1c1c;box-shadow:0 4px 0 #d9c7e8}
 .choices button.no{background-color:light-dark(#e4e0d6,#3a372f);color:var(--soft);--bolt:light-dark(#bdb7a8,#55514a);box-shadow:0 4px 0 light-dark(#cbc5b6,#2c2a23)}
-#math #mnext{background:#ff8a1e;color:#fff;box-shadow:0 4px 0 #d96f0a;min-height:52px;margin-top:2px!important}
-#mnext[hidden]{display:none}
+/* 정답 뒤 자동으로 다음 문제: 나머지 답은 흐리게, 노란 점 3개가 차오름 */
+.choices button.dim{opacity:.35}
+.auto{display:flex;align-items:center;justify-content:center;gap:7px}
+.auto i{width:12px;height:12px;border-radius:50%;background:light-dark(#e4e0d6,#3a372f);transition:background .25s,transform .25s}
+.auto i.on{background:#ffd34d;transform:scale(1.15)}
+.auto span{margin-left:6px;font-size:14px;color:var(--soft)}
 #mfb{min-height:32px;margin-top:4px;font-size:21px}
 /* 난이도 스위치: 머리 부분(진행 막대 줄) 오른쪽, 작게 */
 .lvl{display:flex;flex:none;gap:2px;padding:2px;border-radius:999px;background:#3a3832}
@@ -312,7 +316,6 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
     <div class="eq" id="eq"></div>
     <div class="choices" id="choices"></div>
     <div class="fb" id="mfb" aria-live="polite"></div>
-    <button class="big" id="mnext" style="width:100%;margin-top:4px" hidden>다음 문제 ▶</button>
   </div>
 </section>
 
@@ -370,7 +373,6 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   #math .eq{font-size:clamp(56px,9vw,72px)}
   #math .choices{gap:16px}
   #math .choices button{min-height:clamp(80px,13vw,104px);font-size:clamp(50px,8vw,64px)}
-  #math #mnext{min-height:clamp(52px,8.5vw,68px);font-size:clamp(21px,3.6vw,28px)}
 }
 </style>
 <svg class="zoom" id="zoom" aria-hidden="true"><use width="100%" height="100%" href="#race"/></svg>
@@ -587,7 +589,10 @@ const playLetter = ch => {
 if (Object.keys(SOUNDS).length) $('soundNote').hidden = true;
 
 /* ---------- 영어 ---------- */
-let wi = 0; const done = new Set();
+/* 마지막 상태 기억 (localStorage 'jiho-state'). 저장이 안 되면 기본값(ABC 도로 첫 단어) */
+const STATE = (() => { try { return JSON.parse(localStorage.getItem('jiho-state')) || {}; } catch(e) { return {}; } })();
+const saveState = patch => { Object.assign(STATE, patch); try { localStorage.setItem('jiho-state', JSON.stringify(STATE)); } catch(e) {} };
+let wi = Number.isInteger(STATE.wi) && STATE.wi >= 0 && STATE.wi < WORDS.length ? STATE.wi : 0; const done = new Set();
 const renderWord = () => {
   const it = WORDS[wi];
   $('pic').textContent = it.p;
@@ -604,8 +609,8 @@ $('word').addEventListener('click', () => { const w = $('word'); w.classList.add
 $('blend').addEventListener('click', async () => {
   const wd = $('word'); wd.classList.add('on'); await speak([EN(WORDS[wi].w)]); wd.classList.remove('on');
 });
-$('prev').addEventListener('click', () => { wi = (wi + WORDS.length - 1) % WORDS.length; renderWord(); });
-$('next').addEventListener('click', () => { wi = (wi + 1) % WORDS.length; renderWord(); });
+$('prev').addEventListener('click', () => { wi = (wi + WORDS.length - 1) % WORDS.length; saveState({ wi }); renderWord(); });
+$('next').addEventListener('click', () => { wi = (wi + 1) % WORDS.length; saveState({ wi }); renderWord(); });
 
 /* ---------- 말하기 (Claude 받아쓰기 → 브라우저 음성인식 순서로 시도) ---------- */
 const judge = heard => {
@@ -663,11 +668,12 @@ let mode = 'add', lvl = 1, ans = 0, solved = false, retry = 0;
 let house = 0;
 try { house = Math.max(0, Math.min(10, +localStorage.getItem('jiho-house') || 0)); } catch(e) {}
 const HOUSE_NAMES = ['빈 땅', '땅 고르기', '바닥', '기둥 하나', '기둥 셋', '지붕 받침', '벽', '창문 둘', '문', '빨간 지붕', '집 완성'];
+const HOUSE_NEWS = ['', '땅을 골랐어요!', '바닥을 깔았어요!', '기둥이 섰어요!', '기둥이 셋!', '지붕 받침을 올렸어요!', '벽이 생겼어요!', '창문이 생겼어요!', '문을 달았어요!', '빨간 지붕을 올렸어요!', ''];
 const renderHouse = (grow = false) => {
   const svg = $('house');
   svg.classList.toggle('done', house >= 10);
   svg.setAttribute('aria-label', `집 짓기 ${house}/10단계: ${HOUSE_NAMES[house]}`);
-  $('houseMsg').textContent = house >= 10 ? '집 완성! 🎉' : `집까지 ⭐ ${10 - house}개`;
+  $('houseMsg').textContent = house >= 10 ? '집 완성! 🎉' : `${HOUSE_NEWS[house]} 집까지 ⭐ ${10 - house}개`.trim();
   svg.querySelectorAll('[data-from]').forEach(el => {
     const from = +el.dataset.from, to = el.dataset.to ? +el.dataset.to : 99;
     el.style.display = house >= from && house <= to ? '' : 'none';
@@ -683,6 +689,45 @@ const buildStep = () => {
 };
 /* 완성된 집은 다음 문제부터 새로 지어요 */
 const nextQ = () => { if (house >= 10) { house = 0; saveHouse(); renderHouse(); } newQ(); };
+/* 자동 넘어가기: 칭찬 목소리가 끝나고 약 1초 뒤(집 완성 때는 더 길게). 기다리는 동안 화면을 톡 누르면 바로 */
+let auto = null;
+const cancelAuto = () => {
+  if (!auto) return;
+  auto.timers.forEach(clearTimeout);
+  document.removeEventListener('pointerdown', auto.skip, true);
+  document.removeEventListener('keydown', auto.skip, true);
+  auto = null;
+};
+const goNext = () => { cancelAuto(); nextQ(); };
+/* 미리 풀어 둔 소리면 길이를 알 수 있어요. 모르면 한 마디에 1.2초로 어림 */
+const estimate = async items => {
+  let t = 0;
+  for (const it of items) { const b = await load(it[0]); t += b ? b.duration + GAP : 1.2; }
+  return t * 1000;
+};
+const startAuto = async (items, spoken, finished) => {
+  cancelAuto();
+  const me = auto = { timers: [], skip: null };
+  $('mfb').innerHTML = '<div class="auto"><i></i><i></i><i></i><span>톡 누르면 바로 다음 문제</span></div>';
+  me.skip = e => {
+    /* 메뉴·단계 버튼은 스스로 새 문제를 내요 */
+    if (e.target.closest && e.target.closest('.mode button, .lvl button')) { cancelAuto(); return; }
+    goNext();
+  };
+  /* 정답을 누른 그 손가락이 바로 건너뛰지 않도록 다음 틱부터 들어요 */
+  me.timers.push(setTimeout(() => { if (auto === me) { document.addEventListener('pointerdown', me.skip, true); document.addEventListener('keydown', me.skip, true); } }, 250));
+  const talk = await estimate(items);
+  if (auto !== me) return;
+  const total = finished ? Math.max(talk + 1500, 3500) : talk + 1000;
+  const dots = [...$('mfb').querySelectorAll('.auto i')];
+  dots.forEach((d, i) => me.timers.push(setTimeout(() => d.classList.add('on'), total * (i + 1) / 3 - 120)));
+  /* 목소리가 어림보다 길면 끝날 때까지 기다려요 */
+  let talked = false; spoken.then(() => { talked = true; });
+  me.timers.push(setTimeout(function wait() {
+    if (auto !== me) return;
+    if (talked) goNext(); else me.timers.push(setTimeout(wait, 150));
+  }, total));
+};
 renderHouse();
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 /* 문제마다 차가 바뀌어요 (바로 앞 문제와 같은 차는 피해요) */
@@ -710,7 +755,7 @@ const makeChoices = a => {
   return [...s].sort(() => Math.random() - .5);
 };
 const newQ = () => {
-  solved = false; $('mfb').innerHTML = ''; $('mnext').hidden = true;
+  cancelAuto(); solved = false; $('mfb').innerHTML = '';
   pickVeh();
   const nm = veh.name;
   if (mode === 'count') {
@@ -735,41 +780,47 @@ $('choices').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || solved || b.classList.contains('no')) return;
   const n = +b.dataset.n;
   if (n === ans) {
-    solved = true; b.classList.add('ok'); $('mnext').hidden = false;
-    const p = pickPraise();
-    $('mfb').textContent = `${p[1]} ${p[2]}`;
+    solved = true; b.classList.add('ok');
+    $('choices').querySelectorAll('button').forEach(x => { if (x !== b) x.classList.add('dim'); });
     if (mode !== 'count') $('eq').textContent = $('eq').textContent.replace('?', ans);
+    const p = pickPraise(); /* 칭찬은 목소리로만 */
     const finished = buildStep();
-    speak([KO(`num-${ans}`, `${ans}!`), KO(p[0], p[1]), ...(finished ? [KO('house-done', '집 완성!')] : [])]);
-    if (finished) $('mfb').textContent = `${p[1]} 집 완성! 🏠🎉`;
-    addStar(1);
+    const items = [KO(`num-${ans}`, `${ans}!`), KO(p[0], p[1]), ...(finished ? [KO('house-done', '집 완성!')] : [])];
+    speak(items);
+    addStar(1); /* 차고 알림이 있으면 이어서 말해요 → chain 이 그것까지 기다려요 */
+    startAuto(items, chain, finished);
   } else {
     b.classList.add('no');
     speak([retry++ % 2 ? KO('retry-again', '한 번 더 해보자!') : KO('retry-count', '다시 세어볼까?')]);
     $('mfb').textContent = mode === 'count' ? '하나씩 손가락으로 세어볼까? ☝️' : mode === 'add' ? `${veh.name}${ga(veh.name) === '이' ? '을' : '를'} 모두 세어볼까? ☝️` : '떠난 차는 빼고 남은 차만 세어볼까? ☝️';
   }
 });
-$('mnext').addEventListener('click', nextQ);
-document.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => {
-  mode = b.dataset.mode;
-  document.querySelectorAll('.mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  nextQ();
-}));
-document.querySelectorAll('.lvl button').forEach(b => b.addEventListener('click', () => {
-  lvl = +b.dataset.lvl;
-  document.querySelectorAll('.lvl button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  nextQ();
-}));
+const setMode = m => { mode = m; document.querySelectorAll('.mode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.mode === m)); };
+const setLvl = l => { lvl = l; document.querySelectorAll('.lvl button').forEach(x => x.setAttribute('aria-pressed', +x.dataset.lvl === l)); };
+if (['count', 'add', 'sub'].includes(STATE.mode)) setMode(STATE.mode);
+if ([1, 2].includes(STATE.lvl)) setLvl(STATE.lvl);
+document.querySelectorAll('.mode button').forEach(b => b.addEventListener('click', () => { setMode(b.dataset.mode); saveState({ mode }); goNext(); }));
+document.querySelectorAll('.lvl button').forEach(b => b.addEventListener('click', () => { setLvl(+b.dataset.lvl); saveState({ lvl }); goNext(); }));
 newQ();
 
 /* ---------- 탭 ---------- */
-document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+/* 주소 끝 #abc = ABC 도로, #123 = 123 공사장. 탭을 바꾸면 주소 끝도 바뀌고, 마지막 탭을 기억해요 */
+const HASH = { english: '#abc', math: '#123' };
+const showTab = (view, quiet) => {
+  const t = document.querySelector(`.tab[data-view="${view}"]`);
   document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
-  document.documentElement.dataset.tab = t.dataset.view === 'math' ? 'ma' : 'en';
-  $('english').hidden = t.dataset.view !== 'english';
-  $('math').hidden = t.dataset.view !== 'math';
-  stopVoice();
-}));
+  document.documentElement.dataset.tab = view === 'math' ? 'ma' : 'en';
+  $('english').hidden = view !== 'english';
+  $('math').hidden = view !== 'math';
+  if (!quiet) stopVoice();
+  if (auto) goNext(); /* 기다리던 문제는 바로 넘겨 둬요 */
+  saveState({ tab: view });
+  if (location.hash !== HASH[view]) try { history.replaceState(null, '', HASH[view]); } catch(e) {}
+};
+const viewFromHash = () => location.hash === '#123' ? 'math' : location.hash === '#abc' ? 'english' : null;
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.view)));
+addEventListener('hashchange', () => { const v = viewFromHash(); if (v) showTab(v); });
+showTab(viewFromHash() || (STATE.tab === 'math' ? 'math' : 'english'), true);
 }
 </script>
 </body>
