@@ -128,8 +128,8 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 [data-tab=ma] .top h1{color:var(--sun)}
 [data-tab=ma] .stars{background:transparent;color:var(--sun);border:2px solid var(--sun);box-shadow:none;padding:3px 12px}
 [data-tab=ma] .road{display:none}
-[data-tab=ma] .build{display:flex;max-width:760px;margin:14px auto 0;align-items:center;gap:10px;font-size:14px;color:#ffe9a8;white-space:nowrap}
-.build .bar{flex:1;height:12px;border-radius:999px;background:#3a3832;border:2px solid #55524a;overflow:hidden}
+[data-tab=ma] .build{display:flex;max-width:760px;margin:14px auto 0;align-items:center;gap:10px;font-size:13px;color:#ffe9a8;white-space:nowrap}
+.build .bar{flex:1;height:6px;border-radius:999px;background:#3a3832;overflow:hidden}
 .build .bar i{display:block;height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--sun) 0 8px,var(--sunD) 8px 16px);transition:width .8s}
 [data-tab=ma] .hazard{display:block;height:14px;background:repeating-linear-gradient(-45deg,var(--sun) 0 12px,#1f1e1b 12px 24px)}
 .road{max-width:760px;margin:12px auto 0;position:relative;height:56px}
@@ -143,7 +143,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
 [data-tab=ma] .tabs{margin-top:12px;padding:4px;gap:5px;border-radius:20px;background:light-dark(#dcd8ce,#2c2a23)}
 [data-tab=ma] .tab{background:transparent;color:var(--soft);border-radius:15px;min-height:44px;border:2px solid transparent}
-[data-tab=ma] .tab[aria-selected=true]{background:var(--sun);color:#1f1e1b;border-color:#1f1e1b;box-shadow:0 3px 0 #1f1e1b}
+[data-tab=ma] .tab[aria-selected=true]{background:light-dark(#fff,#3a372f);color:var(--ink);box-shadow:0 2px 0 #0000001a}
 </style>
 <header class="top">
   <div class="sky">
@@ -158,9 +158,13 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
     <svg class="flag" viewBox="0 0 30 44"><rect x="2" y="0" width="3" height="44" fill="#fff"/><g><rect x="5" y="2" width="22" height="16" fill="#fff"/><g fill="#1d2330"><rect x="5" y="2" width="5.5" height="4"/><rect x="16" y="2" width="5.5" height="4"/><rect x="10.5" y="6" width="5.5" height="4"/><rect x="21.5" y="6" width="5.5" height="4"/><rect x="5" y="10" width="5.5" height="4"/><rect x="16" y="10" width="5.5" height="4"/><rect x="10.5" y="14" width="5.5" height="4"/><rect x="21.5" y="14" width="5.5" height="4"/></g></g></svg>
     <svg class="me" id="myCar"><use width="100%" height="100%" href="#race"/></svg>
   </div>
-  <div class="build" aria-hidden="true">
-    <div class="bar"><i id="buildFill"></i></div>
+  <div class="build">
+    <div class="bar" aria-hidden="true"><i id="buildFill"></i></div>
     <span id="buildMsg"></span>
+    <div class="lvl" id="lvl" role="group" aria-label="난이도">
+      <button data-lvl="1" aria-pressed="true" aria-label="1단계, 한 자리 수">1단계</button>
+      <button data-lvl="2" aria-pressed="false" aria-label="2단계, 20까지 두 자리 수">2단계</button>
+    </div>
   </div>
   </div>
   <div class="hazard" aria-hidden="true"></div>
@@ -233,29 +237,31 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 
 <style>
 .mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.mode button{min-height:44px;border-radius:16px;background:var(--panel);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-size:19px}
-.mode button[aria-pressed=true]{background:#1f1e1b;color:var(--sun);border-color:#1f1e1b;box-shadow:0 3px 0 #000}
+.mode button{min-height:40px;background:none;border:0;font-size:19px;color:var(--soft)}
+.mode button[aria-pressed=true]{color:var(--ink);text-decoration:underline 4px #ffd34d;text-underline-offset:7px}
 .q{font-size:22px;line-height:1.3;margin:0 0 6px;text-wrap:balance;word-break:keep-all}
-.beads{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:4px;margin:0}
-.grp{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding:5px 6px 2px;border-radius:16px;background:light-dark(#ecebe6,#2b2923);border:2px solid light-dark(#d6d2c7,#3d3a31);border-bottom-width:6px}
-.grp.b{background:light-dark(#fff3cf,#3a3220);border-color:light-dark(#f0d68a,#5a4a22)}
-.bead{width:100%;aspect-ratio:12/7;color:var(--c)} /* 한 묶음(10대)을 한 줄로, 카드 폭에 맞춰 */
+.beads{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:6px;margin:0}
+.grp{display:flex;flex-wrap:wrap;justify-content:center;gap:3px} /* 칸(배경·테두리) 없이 차만, 가운데 정렬 */
+
+.bead{width:calc((100% - 27px) / 10);aspect-ratio:12/7;color:var(--c)} /* 한 묶음(10대)을 한 줄로, 카드 폭에 맞춰 */
 .bead.gone{opacity:.22;filter:grayscale(1);transform:translateX(6px)}
-.op{font-family:"Baloo 2",sans-serif;font-size:30px;line-height:1;margin:-6px 0;font-weight:800;color:#ff8a1e}
+.op{font-family:"Baloo 2",sans-serif;font-size:44px;line-height:1;margin:2px 0;font-weight:800;color:#ff8a1e;text-align:center}
 .eq{font-family:"Baloo 2",sans-serif;font-size:clamp(38px,10.5vw,56px);line-height:1.2;font-weight:800;margin:4px 0 4px}
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
 /* 볼트 박힌 철판 버튼: 네 귀퉁이에 볼트 */
-.choices button{--bolt:#9a7210;min-height:58px;border-radius:14px;font-family:"Baloo 2",sans-serif;font-size:40px;font-weight:800;background-color:var(--sun);color:#1f1e1b;border:3px solid #1f1e1b;box-shadow:0 6px 0 #1f1e1b;
+.choices button{--bolt:#9a7210;min-height:58px;border-radius:14px;font-family:"Baloo 2",sans-serif;font-size:40px;font-weight:800;background-color:#ffd34d;color:#1f1e1b;border:0;box-shadow:0 4px 0 #d9a300;
   background-image:radial-gradient(circle at 10px 10px,var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 10px) 10px,var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at 10px calc(100% - 10px),var(--bolt) 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),var(--bolt) 3.5px,transparent 4.5px),var(--under,none)}
-/* 정답: 노란 철판 → 연한 무지개 (ABC 도로 듣기 때와 같은 색). 검은 테두리·볼트·아래 그림자는 그대로 */
-.choices button.ok{--under:linear-gradient(90deg,#FFD6D6,#FFE6C7,#FFF6C2,#D9F5D3,#D3ECFF,#E3DBFF);background-color:#FFF6C2;color:#1c1c1c}
-.choices button.no{background-color:light-dark(#d9d5cb,#3a372f);color:var(--soft);--bolt:light-dark(#b3ad9f,#55514a);border-color:light-dark(#b3ad9f,#55514a);box-shadow:0 6px 0 light-dark(#b3ad9f,#55514a)}
-#math #mnext{background:#1f1e1b;color:var(--sun);box-shadow:0 5px 0 #000;min-height:52px;margin-top:2px!important}
+/* 정답: 노란 철판 → 연한 무지개 (ABC 도로 듣기 때와 같은 색), 볼트는 그대로 */
+.choices button.ok{--under:linear-gradient(90deg,#FFD6D6,#FFE6C7,#FFF6C2,#D9F5D3,#D3ECFF,#E3DBFF);background-color:#FFF6C2;color:#1c1c1c;box-shadow:0 4px 0 #d9c7e8}
+.choices button.no{background-color:light-dark(#e4e0d6,#3a372f);color:var(--soft);--bolt:light-dark(#bdb7a8,#55514a);box-shadow:0 4px 0 light-dark(#cbc5b6,#2c2a23)}
+#math #mnext{background:#ff8a1e;color:#fff;box-shadow:0 4px 0 #d96f0a;min-height:52px;margin-top:2px!important}
+#mnext[hidden]{display:none}
 #mfb{min-height:32px;margin-top:4px;font-size:21px}
-.lvl{display:flex;justify-content:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+/* 난이도 스위치: 머리 부분(진행 막대 줄) 오른쪽, 작게 */
+.lvl{display:flex;flex:none;gap:2px;padding:2px;border-radius:999px;background:#3a3832}
 [data-tab=en] .lvl{display:none}
-.lvl button{min-height:40px;padding:0 16px;border-radius:999px;background:var(--panel);border:2px solid var(--line);font-size:16px}
-.lvl button[aria-pressed=true]{background:#1f1e1b;color:var(--sun);border-color:#1f1e1b}
+.lvl button{min-height:30px;padding:0 10px;border-radius:999px;background:transparent;color:#cfc8b6;font-size:13px}
+.lvl button[aria-pressed=true]{background:#ffd34d;color:#1f1e1b}
 </style>
 <section id="math" aria-labelledby="tab-ma" hidden>
   <div class="mode">
@@ -269,14 +275,9 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
     <div class="eq" id="eq"></div>
     <div class="choices" id="choices"></div>
     <div class="fb" id="mfb" aria-live="polite"></div>
-    <button class="big" id="mnext" style="width:100%;margin-top:4px">다음 문제 ▶</button>
+    <button class="big" id="mnext" style="width:100%;margin-top:4px" hidden>다음 문제 ▶</button>
   </div>
 </section>
-<!-- 난이도: 첫 화면(문제와 답) 아래, 공사장 탭에서만 보여요 -->
-  <div class="lvl" id="lvl" role="group" aria-label="난이도">
-    <button data-lvl="1" aria-pressed="true">1단계 · 한 자리 수</button>
-    <button data-lvl="2" aria-pressed="false">2단계 · 20까지 두 자리 수</button>
-  </div>
 
 <style>
 .garage{margin-top:26px;background:var(--panel);border-radius:28px;padding:18px 16px 20px;box-shadow:0 6px 0 var(--line)}
@@ -331,7 +332,6 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   #math .choices{gap:16px}
   #math .choices button{min-height:clamp(80px,13vw,104px);font-size:clamp(50px,8vw,64px)}
   #math #mnext{min-height:clamp(52px,8.5vw,68px);font-size:clamp(21px,3.6vw,28px)}
-  .lvl button{min-height:48px;font-size:18px}
 }
 </style>
 <svg class="zoom" id="zoom" aria-hidden="true"><use width="100%" height="100%" href="#race"/></svg>
@@ -398,7 +398,7 @@ const renderRoad = () => {
   $('myCar').style.left = `calc(${lap / 10} * (100% - 120px))`;
   $('roadMsg').textContent = laps ? `결승선 ${laps}번 통과! 다음까지 ⭐ ${10 - lap}개` : `결승선까지 ⭐ ${10 - lap}개`;
   $('buildFill').style.width = `${lap * 10}%`;
-  $('buildMsg').textContent = laps ? `건물 ${laps}채 완성! 다음까지 ⭐ ${10 - lap}개` : `건물 완성까지 ⭐ ${10 - lap}개`;
+  $('buildMsg').textContent = `건물까지 ⭐ ${10 - lap}개`;
 };
 const zoomCar = () => {
   const z = $('zoom'), open = GARAGE.filter(g => stars >= g.need), g = open[Math.floor(Math.random() * open.length)];
@@ -648,7 +648,7 @@ const makeChoices = a => {
   return [...s].sort(() => Math.random() - .5);
 };
 const newQ = () => {
-  solved = false; $('mfb').innerHTML = '';
+  solved = false; $('mfb').innerHTML = ''; $('mnext').hidden = true;
   pickVeh();
   const nm = veh.name;
   if (mode === 'count') {
@@ -673,7 +673,7 @@ $('choices').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || solved || b.classList.contains('no')) return;
   const n = +b.dataset.n;
   if (n === ans) {
-    solved = true; b.classList.add('ok');
+    solved = true; b.classList.add('ok'); $('mnext').hidden = false;
     const p = pickPraise();
     $('mfb').textContent = `${p[1]} ${p[2]}`;
     if (mode !== 'count') $('eq').textContent = $('eq').textContent.replace('?', ans);
