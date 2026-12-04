@@ -24,6 +24,25 @@ const KO = {
   // 차고 알림
   'garage-race': '경주차가 차고에 들어왔어요!', 'garage-bus': '노란 버스가 차고에 들어왔어요!', 'garage-police': '경찰차가 차고에 들어왔어요!',
   'garage-fire': '소방차가 차고에 들어왔어요!', 'garage-dig': '포클레인이 차고에 들어왔어요!', 'garage-car': '파란 자동차가 차고에 들어왔어요!',
+  // 차고 2층·3층 (2026-12-05)
+  'garage-taxi': '택시가 차고에 들어왔어요!',
+  'garage-amb': '구급차가 차고에 들어왔어요!',
+  'garage-mixer': '레미콘이 차고에 들어왔어요!',
+  'garage-tow': '견인차가 차고에 들어왔어요!',
+  'garage-garbage': '쓰레기차가 차고에 들어왔어요!',
+  'garage-camper': '캠핑카가 차고에 들어왔어요!',
+  'garage-ice': '아이스크림 트럭이 차고에 들어왔어요!',
+  'garage-double': '이층버스가 차고에 들어왔어요!',
+  'garage-excav': '굴착기가 차고에 들어왔어요!',
+  'garage-sports': '스포츠카가 차고에 들어왔어요!',
+  'garage-monster': '몬스터 트럭이 차고에 들어왔어요!',
+  'garage-train': '꼬마 기차가 차고에 들어왔어요!',
+  'garage-dozer': '불도저가 차고에 들어왔어요!',
+  'garage-crane': '크레인차가 차고에 들어왔어요!',
+  'garage-mail': '우편 배달차가 차고에 들어왔어요!',
+  'garage-ladder': '사다리 소방차가 차고에 들어왔어요!',
+  'garage-pizza': '피자 배달 오토바이가 차고에 들어왔어요!',
+  'garage-rover': '우주 탐사차가 차고에 들어왔어요!',
   // 집 짓기 완성
   'house-done': '집 완성!',
 };
