@@ -15,6 +15,7 @@ const LETTERS = {
   o: { ph: 'ɑ', label: '짧은 o /ɑ/ (dog의 o)' },
   i: { ph: 'ɪ', label: '짧은 i /ɪ/ (pig의 i)' },
   // ph 를 여러 개 주면 발음기호마다 후보를 만들어요(파일 이름: l-a1-…, l-b1-…)
+  p: { ph: ['pʰə', 'pʌ'], label: '/p/ (pig의 p, "프"에 가까운 소리)' },
   l: { ph: ['lə', 'lʌ', 'lɪ'], label: '/l/ (lip의 l, "르"에 가까운 소리)' },
 };
 

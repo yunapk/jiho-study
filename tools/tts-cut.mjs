@@ -16,6 +16,7 @@ const SR = 24000;
 // 새 자음을 바꾸고 싶으면 여기에 추가하세요. A: 자음+모음 발음기호, B: 그 자음으로 시작하는 단어.
 const CONSONANTS = {
   c: { A: 'kʰə', B: 'cat' },
+  p: { A: 'pʰə', B: 'pig' },
 };
 const VOICES = ['en-US-Neural2-F', 'en-US-Neural2-D', 'en-US-Wavenet-H'];
 

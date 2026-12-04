@@ -100,6 +100,8 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
     - 아이폰에서 사파리를 나가도 주황색 점(마이크)이 남는 문제가 있어서 정했어요.
     - 마이크를 여는 곳은 `startSR()`(브라우저 음성 인식 `r.start()`, 따라 말하기는 녹음용 `getUserMedia`도 같이: `startRec`)과 `dict.start()`(Claude 받아쓰기)뿐이고, 모두 말하기 버튼을 눌렀을 때만 불려요(`listen(job)`). 소리 크기 측정용으로 마이크를 따로 열지 않아요. 페이지 열기·소리 미리 불러오기·첫 터치 깨우기(`unlock`)는 스피커(AudioContext)만 써요.
     - 끄는 곳은 `micOff()` 하나예요: 인식을 `abort()`하고, 세션의 MediaStream(`streams`)이 있으면 모든 track을 stop하고, `navigator.audioSession.type`을 다시 `'playback'`으로 돌려요. 판정은 하지 않고, 몇 번 불러도 괜찮아요.
+    - **아이폰 오디오 세션(2026-12-05)**: 페이지는 무음 스위치용으로 `navigator.audioSession.type = 'playback'`이에요. 이 상태에서 마이크를 요청하면 사파리가 `InvalidStateError`로 거절해서(따라 말하기 녹음 실패 원인), 녹음용 마이크를 요청하기 직전에 `'play-and-record'`로 바꾸고(`recSession()`) `micOff()`가 다시 `'playback'`으로 돌려요. 마이크 허용 창이 떠 있는 동안은 최대 10초 기다린 뒤 음성 인식을 켜요. 실패 안내에는 어디서 실패했는지(마이크 · 녹음기)와 그때의 세션 종류를 붙여요.
+    - 사파리가 페이지를 열 때마다 마이크 허용을 묻는 건 사파리 설정이에요: 주소창 왼쪽 메뉴 → 웹 사이트 설정 → 마이크 → 허용으로 바꾸면 더 묻지 않아요.
     - `micOff()`를 부르는 때: 정답(들리는 즉시), 오답(최종 결과), 4초 무음, 오류, 듣는 중 말하기 버튼 다시 누르기, `visibilitychange`로 숨겨질 때(다른 앱·화면 꺼짐, 이때 AudioContext도 suspend), `pagehide`(다른 페이지·탭 닫기), 123 공사장 탭으로 바꿀 때(`showTab`), 이전·다음 단어.
     - 세션(`sess`)이 있는 동안(켜지는 중 포함) 말하기 버튼을 누르면 멈추기만 하고 마이크를 또 열지 않아요. 이미 끈 세션의 인식이 늦게 시작되면(`onstart`) 바로 abort해요.
     - 마이크를 쓰는 기능(예: 부모 목소리 녹음)을 더하면 반드시 이 규칙과 `micOff()`를 따라요.
@@ -168,7 +170,7 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 3. `node tools/tts-make.mjs c o`를 실행하면 글자마다 후보 mp3가 `tts-candidates/`에 생겨요. 부모가 들어 보고 하나를 골라요.
 4. `node tools/tts-apply.mjs c tts-candidates/c-1-en-US-Neural2-F.mp3`로 index.html의 `SOUNDS`에서 그 글자만 바꿔요.
 5. 출처 문구에 "일부 글자: Google Cloud TTS로 생성"이 있는지 확인하고, 커밋한 뒤 main에 push해요.
-- `tools/tts-make.mjs`의 `ph`는 여러 개(배열)도 돼요. 발음기호마다 `l-a1-…`, `l-b1-…`처럼 후보가 생겨요. 2026-12-04 l의 후보 lə/lʌ/lɪ × 목소리 3개를 만들어 부모가 b3을 골랐어요.
+- `tools/tts-make.mjs`의 `ph`는 여러 개(배열)도 돼요. 발음기호마다 `l-a1-…`, `l-b1-…`처럼 후보가 생겨요. 2026-12-04 l의 후보 lə/lʌ/lɪ × 목소리 3개를 만들어 부모가 b3을 골랐어요. 2026-12-05 p 후보를 만들었어요(`tts-cut.mjs`의 p: pʰə/pig에서 자른 것 + `tts-make.mjs`의 pʰə/pʌ 전체, `tts-candidates/listen-p.html`), 부모가 고르는 중이에요.
 - 바꾼 글자 (2026-12-04): l = `l-b3-en-US-Wavenet-H.mp3` (lʌ, 원래 소리가 "어~"처럼 들려서 부모가 고름), c = `c-B1-en-US-Neural2-F.wav` (cat에서 /k/만 잘라 냄, WAV), i = `i-1-en-US-Neural2-F.mp3` (/ɪ/), o = `o-3-en-US-Wavenet-H.mp3` (/ɑ/). 나머지 글자는 Open University 원본이에요.
 
 ## 사람 같은 목소리 (Google Cloud TTS, 2026-12-04)

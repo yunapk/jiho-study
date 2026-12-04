@@ -1002,13 +1002,18 @@ if (window.claude && claude.use) {
    아이폰에서 녹음이 시작되지 않았어요("녹음을 시작하지 못했어요"). 녹음이 준비되면(또는 실패하거나 3초가 지나면) true/false 로 끝나요.
    실패하면 이유와 에러 이름을 버튼 아래 작게 보여 줘요(원인 확인용). */
 let recFirst = true;   /* 녹음을 먼저 켜고 음성 인식을 나중에 켰더니 음성 인식이 거부되면 false: 다음부터는 음성 인식만 */
+const recSession = () => { try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch(e) {} };
 const startRec = s => new Promise(done => {
   if (!s.job.record) return done(false);
   const why = msg => { if (s.job.noRec) s.job.noRec(msg); };
   if (!recOK || !recFirst) { why('이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요'); return done(false); }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { why('이 브라우저에서는 녹음을 할 수 없어요'); return done(false); }
   s.recWait = true;
-  const late = setTimeout(() => done(false), 3000);   /* 마이크가 3초 안에 안 오면 녹음 없이 음성 인식부터 */
+  /* 마이크를 받기 전에 아이폰 오디오 세션을 '재생+녹음'으로 바꿔요. 'playback'(무음 스위치용) 그대로면
+     사파리가 마이크 요청을 InvalidStateError 로 거절해요 (2026-12-05). 끌 때는 micOff 가 다시 'playback' 으로 */
+  recSession();
+  /* 마이크 허용 창이 떠 있는 동안은 기다려요. 10초가 지나도 안 오면 녹음 없이 음성 인식부터 */
+  const late = setTimeout(() => done(false), 10000);
   navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
     s.recWait = false;
     if (sess !== s || s.over) { st.getTracks().forEach(t => t.stop()); why('녹음이 시작되기 전에 끝났어요. 한 번 더 하면 들을 수 있어요'); clearTimeout(late); return done(false); }
@@ -1019,11 +1024,11 @@ const startRec = s => new Promise(done => {
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = () => { if (chunks.length && s.job.recorded) s.job.recorded(new Blob(chunks, { type: rec.mimeType || type || 'audio/mp4' })); else why('녹음이 비어 있어요. 다시 해볼까?'); };
     rec.onerror = e => why(`녹음 중 문제가 생겼어요 (${(e.error && e.error.name) || 'error'})`);
-    try { rec.start(250); s.rec = rec; } catch(err) { why(`녹음을 시작하지 못했어요 (${err.name || err})`); }   /* 0.25초마다 조각을 모아 둬요 */
+    try { rec.start(250); s.rec = rec; } catch(err) { why(`녹음을 시작하지 못했어요 (녹음기 · ${err.name || err} · 마이크 ${st.active ? '켜짐' : '꺼짐'})`); }   /* 0.25초마다 조각을 모아 둬요 */
     clearTimeout(late); done(!!s.rec);
   }).catch(err => {
     s.recWait = false; clearTimeout(late);
-    why(err && err.name === 'NotAllowedError' ? '마이크 녹음을 허용하면 내 목소리를 들을 수 있어요' : `녹음을 시작하지 못했어요 (${(err && err.name) || err})`);
+    why(err && err.name === 'NotAllowedError' ? '마이크 녹음을 허용하면 내 목소리를 들을 수 있어요' : `녹음을 시작하지 못했어요 (마이크 · ${(err && err.name) || err} · ${navigator.audioSession ? navigator.audioSession.type : '-'})`);
     done(false);
   });
 });
