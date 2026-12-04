@@ -20,7 +20,7 @@ const KO = {
   // 영어 말하기 정답 (순서대로)
   majasseo: '맞았어!', maja: '맞아!', geureochi: '그렇지!',
   // 틀렸을 때
-  'retry-count': '다시 세어볼까?', 'retry-again': '한 번 더 해보자!',
+  'retry-count': '다시 세어볼까?', 'retry-again': '한 번 더 해보자!', 'retry-try': '한 번 더 해볼까?',
   // 차고 알림
   'garage-race': '경주차가 차고에 들어왔어요!', 'garage-bus': '노란 버스가 차고에 들어왔어요!', 'garage-police': '경찰차가 차고에 들어왔어요!',
   'garage-fire': '소방차가 차고에 들어왔어요!', 'garage-dig': '포클레인이 차고에 들어왔어요!', 'garage-car': '파란 자동차가 차고에 들어왔어요!',
@@ -53,13 +53,23 @@ async function synth(key, name, text, rate) {
 const force = process.argv.includes('--force');
 const key = loadKey();
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
-const words = [...html.matchAll(/\{w:'([a-z]+)'/g)].map(m => m[1]);
+const words = [...new Set([...html.matchAll(/\{w:'([a-z]+)'/g)].map(m => m[1]))];
+// 따라 말하기 문장: {lv:1, t:'a red hen'} → sounds/say/a-red-hen.mp3 (보통) + a-red-hen-slow.mp3 (천천히, 보통의 0.75배)
+const SAY_RATE = 0.85, SAY_SLOW = 0.85 * 0.75;
+const sayId = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const sentences = [...html.matchAll(/\{lv:\d, t:'([^']+)'/g)].map(m => m[1]);
+const sayText = t => t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.');
 const jobs = [
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...words.map(w => ({ file: `sounds/en/${w}.mp3`, voice: EN_VOICE, text: w[0].toUpperCase() + w.slice(1) + '.', rate: EN_RATE })),
+  ...sentences.flatMap(t => [
+    { file: `sounds/say/${sayId(t)}.mp3`, voice: EN_VOICE, text: sayText(t), rate: SAY_RATE },
+    { file: `sounds/say/${sayId(t)}-slow.mp3`, voice: EN_VOICE, text: sayText(t), rate: SAY_SLOW },
+  ]),
 ];
 mkdirSync(join(ROOT, 'sounds', 'ko'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'en'), { recursive: true });
+mkdirSync(join(ROOT, 'sounds', 'say'), { recursive: true });
 let made = 0, skipped = 0, failed = 0;
 for (const j of jobs) {
   const out = join(ROOT, j.file);
@@ -67,4 +77,4 @@ for (const j of jobs) {
   try { writeFileSync(out, await synth(key, j.voice, j.text, j.rate)); made++; console.log('만듦:', j.file, j.text); }
   catch (e) { failed++; console.error('실패:', j.file, e.message); }
 }
-console.log(`새로 만듦 ${made}, 이미 있음 ${skipped}, 실패 ${failed} (영어 단어 ${words.length}개)`);
+console.log(`새로 만듦 ${made}, 이미 있음 ${skipped}, 실패 ${failed} (영어 단어 ${words.length}개, 문장 ${sentences.length}개)`);

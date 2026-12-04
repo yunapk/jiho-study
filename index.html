@@ -193,6 +193,15 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 <path d="M52 34L66 46L76 38M50 36L36 40L30 30" stroke-width="5"/><path d="M46 56L62 66L58 86M46 56L32 72L18 72" stroke-width="6"/>
 <path d="M56 30L46 56" stroke="#5AA9D6" stroke-width="13"/><circle cx="60" cy="18" r="10" fill="#FFD9B8"/></g></symbol>
     <!-- CVC 에만 있는 단어 그림 -->
+    <symbol id="m-fun" viewBox="0 0 100 100"><g fill="none" stroke="#2B3445" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M30 54Q26 72 36 92M50 50V92M70 54Q74 72 64 92" stroke-width="2"/>
+<ellipse cx="29" cy="34" rx="15" ry="19" fill="#E8463A"/><path d="M26 53h6l-3 4z" fill="#E8463A" stroke-width="2"/>
+<ellipse cx="71" cy="34" rx="15" ry="19" fill="#5AA9D6"/><path d="M68 53h6l-3 4z" fill="#5AA9D6" stroke-width="2"/>
+<ellipse cx="50" cy="27" rx="16" ry="20" fill="#FFD34D"/><path d="M47 47h6l-3 4z" fill="#FFD34D" stroke-width="2"/>
+<circle cx="45" cy="24" r="2" fill="#2B3445" stroke="none"/><circle cx="55" cy="24" r="2" fill="#2B3445" stroke="none"/><path d="M44 31q6 6 12 0"/>
+<path d="M22 28q1-6 5-8M64 28q1-6 5-8" stroke="#fff" stroke-width="3"/>
+<g stroke="none"><rect x="10" y="62" width="6" height="3" rx="1" fill="#43B8A6" transform="rotate(30 13 63)"/><rect x="84" y="66" width="6" height="3" rx="1" fill="#E8463A" transform="rotate(-25 87 67)"/>
+<rect x="16" y="80" width="6" height="3" rx="1" fill="#FFB21E" transform="rotate(-40 19 81)"/><rect x="78" y="84" width="6" height="3" rx="1" fill="#6A7FDB" transform="rotate(40 81 85)"/>
+<circle cx="88" cy="50" r="2.5" fill="#FFB21E"/><circle cx="10" cy="46" r="2.5" fill="#6A7FDB"/></g></g></symbol>
     <symbol id="m-vet" viewBox="0 0 100 100"><g fill="none" stroke="#2B3445" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 94V62Q10 46 30 46Q50 46 50 62V94Z" fill="#8FD3C1"/><path d="M26 54h8M30 50v8" stroke="#fff" stroke-width="3"/>
 <circle cx="30" cy="28" r="12" fill="#FFD9B8"/><path d="M18 26Q18 14 30 14Q42 14 42 26Q36 20 24 22Z" fill="#6B4A2B"/>
 <path d="M60 94Q58 70 70 64Q84 60 88 72Q92 86 90 94Z" fill="#D9A066"/><path d="M62 42Q54 54 60 62Q66 54 66 46Z" fill="#8a5a2b"/><path d="M88 42Q96 54 90 62Q84 54 84 46Z" fill="#8a5a2b"/>
@@ -215,7 +224,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .sky{padding:20px max(5vw,18px) 0}
 .top .row{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .top h1{margin:0;font-size:26px;line-height:1.1;font-weight:400}
-.stars{background:#fff;color:#17263b;border-radius:999px;padding:5px 14px;font-size:18px;white-space:nowrap;box-shadow:0 3px 0 #0002}
+.stars{background:#fff;color:#17263b;border-radius:999px;padding:4px 11px;font-size:17px;white-space:nowrap;box-shadow:0 3px 0 #0002}
 .build,.hazard{display:none}
 [data-tab=ma] .top{background:var(--bg)}
 [data-tab=ma] .sky{background:#1f1e1b}
@@ -253,10 +262,11 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 [data-tab=ma] .tab[aria-selected=true]{background:light-dark(#fff,#3a372f);color:var(--ink);box-shadow:0 2px 0 #0000001a}
 /* 게임 고르기 버튼: 별 옆에 지금 게임 이름 (ABC 도로는 제목 오른쪽, 123 공사장은 별 오른쪽) */
 .top .row{flex-wrap:nowrap}
-.top h1{font-size:clamp(19px,5.4vw,26px);white-space:nowrap}
-.hbtns{display:flex;align-items:center;gap:6px;flex:none}
-.gbtn{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:3px 10px 3px 9px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:16px;line-height:1;white-space:nowrap}
-.gbtn::before,.gbtn::after{content:"";flex:none;width:15px;height:15px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.top h1{font-size:clamp(18px,4.9vw,26px);white-space:nowrap}
+.top .row{gap:8px}
+.hbtns{display:flex;align-items:center;gap:5px;flex:none}
+.gbtn{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:3px 9px 3px 8px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:15px;line-height:1;white-space:nowrap}
+.gbtn::before,.gbtn::after{content:"";flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .gbtn::before{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Crect x='3' y='3' width='7.5' height='7.5' rx='2'/%3E%3Crect x='13.5' y='3' width='7.5' height='7.5' rx='2'/%3E%3Crect x='3' y='13.5' width='7.5' height='7.5' rx='2'/%3E%3Crect x='13.5' y='13.5' width='7.5' height='7.5' rx='2'/%3E%3C/svg%3E")}
 .gbtn::after{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");width:11px;height:11px;transition:transform .2s}
 .gbtn[aria-expanded=true]{background:#fff;color:#17263b}
@@ -282,8 +292,11 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .glv{border-top:2px solid var(--line);margin:8px 6px 0;padding-top:10px}
 .glv h3{margin:0 4px 8px}
 .glv div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.glv.col div{grid-template-columns:1fr;gap:8px}
+.glv.col button{min-height:40px}
+.glv:not(.col) button[aria-pressed=true]{background:#1f1e1b;color:#ffd34d}
+.glv.col button[aria-pressed=true]{background:#2f7fd8;color:#fff}
 .glv button{min-height:44px;border-radius:14px;background:light-dark(#efece5,#2c2a23);font-size:16px}
-.glv button[aria-pressed=true]{background:#1f1e1b;color:#ffd34d}
 </style>
 <header class="top">
   <div class="sky">
@@ -346,7 +359,8 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 #english .pic{margin-top:auto} /* 남는 높이는 그림 위·블록 아래로 나눠요 (버튼 줄은 카드 아래쪽) */
 .card{background:var(--panel);border-radius:28px;padding:18px 16px 18px;box-shadow:0 6px 0 var(--line);text-align:center}
 .pic{font-size:clamp(64px,18vw,120px);line-height:1;margin:0;user-select:none}
-.pic .psvg{display:block;width:1.15em;height:1.15em;margin:0 auto}
+.pic .psvg{display:block;width:1.05em;height:1.05em;margin:0 auto}
+#cvc .fb{min-height:34px}
 .word{background:none;font-size:clamp(50px,14vw,72px);line-height:1.15;align-self:center;font-weight:800;letter-spacing:2px;padding:2px 18px;border-radius:16px;color:var(--ink)}
 /* 듣기 중에만 단어 뒤에 연한 무지개 (단어 길이에 맞춰 늘어나요) */
 .word{position:relative;isolation:isolate}
@@ -367,10 +381,10 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 @media (prefers-reduced-motion:reduce){.big.mic.live{background:var(--tom);box-shadow:0 5px 0 #c9472b}} /* 움직임 대신 색만 */
 .big:disabled{opacity:.45}
 /* 듣기·말하기: 높이 52, 글씨 21 (아이콘은 글씨 크기에 비례) */
-#blend,#mic{font-size:21px;min-height:52px;padding:6px;line-height:1.15}
-#blend::before,#mic::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.32em;vertical-align:-.19em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-#blend{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
-#mic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+#blend,#mic,#sayPlay,#sayMic{font-size:21px;min-height:52px;padding:6px;line-height:1.15}
+#blend::before,#mic::before,#sayPlay::before,#sayMic::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.32em;vertical-align:-.19em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#blend,#sayPlay{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+#mic,#sayMic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 @keyframes listen{50%{transform:scale(1.06)}}
 .fb{min-height:44px;margin-top:6px;font-size:22px}
 .fb .heard{display:block;font-size:15px;color:var(--soft)}
@@ -379,6 +393,34 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 /* 이전·다음 단어: 둘 다 흰 바탕, 하늘색 테두리·글씨 */
 #prev,#next{background:#fff;color:#2f7fd8;border:2px solid #b9d6f5;box-shadow:0 3px 0 #b9d6f5}
 .note{font-size:13px;color:var(--soft);margin-top:18px;line-height:1.5}
+/* 따라 말하기: 단계·진행 → 그림 → 문장 → 빠르기 → 듣기·따라 말하기 → 내 목소리 */
+.stop{display:flex;justify-content:space-between;align-items:center}
+.slv{font-size:15px;color:#2f7fd8;background:light-dark(#e3f0ff,#1f3553);border-radius:999px;padding:3px 12px}
+.sno{font-size:18px;color:var(--soft)}
+.spic{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:6px;font-size:clamp(60px,15vw,96px);line-height:1;min-height:1.15em}
+.spic.two{font-size:clamp(52px,13vw,80px)}
+.spic .psvg{width:1.15em;height:1.15em}
+.sent{margin:6px 0 0;font-size:46px;font-weight:800;line-height:1.25;color:light-dark(#2B3445,#eef4ff);text-wrap:balance}
+.sent.long{font-size:36px}
+.sent span{display:inline-block;padding:0 .06em;border-radius:12px;transition:color .15s}
+.sent.play span{color:light-dark(#b8c2d0,#4a5d78)}                       /* 아직 안 읽은 단어: 흐리게 */
+.sent.play span.done{color:light-dark(#2B3445,#eef4ff)}                  /* 읽은 단어: 진하게 */
+.sent.play span.now{color:#2B3445;background:linear-gradient(90deg,#FFD6D6,#FFE6C7,#FFF6C2,#D9F5D3,#D3ECFF,#E3DBFF)}  /* 지금 읽는 단어 */
+.sent span.miss{animation:wob .5s ease-in-out 2}
+@keyframes wob{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.speed{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.speed button{min-height:36px;padding:0 18px;border-radius:999px;background:light-dark(#eef2f8,#22364f);color:var(--soft);font-size:16px}
+.speed button[aria-pressed=true]{background:#2B3445;color:#fff}
+#sayFb{min-height:30px;font-size:19px;margin-top:2px}
+#say .acts{padding-top:4px}
+.srow{display:flex;gap:10px;margin-top:12px}
+.srow .big{flex:1;min-height:46px;font-size:18px;padding:6px;white-space:nowrap}
+.srow #sayMine{flex:1.3}
+.srow #sayNext{flex:.7}
+.srow:has(#sayNext:not([hidden])) #sayMine{font-size:16px}
+.srow .big[hidden]{display:none}
+.big.out{background:#fff;color:#2f7fd8;border:2px solid #b9d6f5;box-shadow:0 3px 0 #b9d6f5}
+#sayMine::before{content:"";display:inline-block;width:.9em;height:.9em;margin-right:.35em;vertical-align:-.1em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4l13 8-13 8z' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
 /* 짝 맞추기: 왼쪽 단어 3개, 오른쪽 그림 3개, 가운데에 선 */
 .mtop{display:flex;justify-content:center}
 .mset{font-size:16px;color:#2f7fd8;background:light-dark(#e3f0ff,#1f3553);border-radius:999px;padding:2px 14px}
@@ -417,6 +459,21 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
     <div class="wnav">
       <button class="big" id="prev">◀ 이전 단어</button>
       <button class="big" id="next">다음 단어 ▶</button>
+    </div>
+  </div>
+  <div class="card" id="say" hidden>
+    <div class="stop"><span class="slv" id="sayLv"></span><span class="sno en" id="sayNo"></span></div>
+    <div class="spic" id="sayPic" aria-hidden="true"></div>
+    <p class="sent en" id="sayText"></p>
+    <div class="speed" id="speed" role="group" aria-label="빠르기"><button data-sp="slow" aria-pressed="true">천천히</button><button data-sp="norm" aria-pressed="false">보통</button></div>
+    <div class="fb" id="sayFb" aria-live="polite"></div>
+    <div class="acts">
+      <button class="big" id="sayPlay">듣기</button>
+      <button class="big mic" id="sayMic">따라 말하기</button>
+    </div>
+    <div class="srow">
+      <button class="big out" id="sayMine" disabled>내 목소리 들어보기</button>
+      <button class="big out" id="sayNext" hidden>다음 ▶</button>
     </div>
   </div>
   <div class="card" id="match" hidden>
@@ -509,7 +566,10 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   #english .word{font-size:clamp(64px,11vw,96px)}
   #english .blocks{gap:14px}
   #english .blk{width:clamp(90px,13vw,116px);height:clamp(96px,14vw,124px);font-size:clamp(54px,8.5vw,72px);border-radius:24px}
-  #blend,#mic{font-size:clamp(21px,3.6vw,28px);min-height:clamp(52px,8.5vw,68px)}
+  #blend,#mic,#sayPlay,#sayMic{font-size:clamp(21px,3.6vw,28px);min-height:clamp(52px,8.5vw,68px)}
+  .sent{font-size:clamp(46px,8vw,64px)}
+  .sent.long{font-size:clamp(36px,6.4vw,50px)}
+  .srow .big{min-height:clamp(46px,7vw,58px);font-size:clamp(18px,3vw,23px)}
   .wnav .big{min-height:clamp(46px,7vw,58px);font-size:clamp(18px,3vw,23px)}
   #math .grp:not(.ten){--bw:clamp(40px,6vw,56px)}
   #math .q{font-size:28px}
@@ -548,7 +608,7 @@ const WORDS = [
   // 짧은 u
   {w:'sun', p:'☀️', alt:['sun','son']}, {w:'bus', p:'🚌', alt:['bus']}, {w:'cup', alt:['cup']}, {w:'bug', alt:['bug']},
   {w:'mug', alt:['mug','mugs']}, {w:'rug', alt:['rug','rugs']}, {w:'hug', alt:['hug','hugs']}, {w:'cut', alt:['cut']},
-  {w:'hut', alt:['hut']}, {w:'nut', alt:['nut','nuts']}, {w:'run', alt:['run']}, {w:'fun', p:'🎉', alt:['fun']},
+  {w:'hut', alt:['hut']}, {w:'nut', alt:['nut','nuts']}, {w:'run', alt:['run']}, {w:'fun', alt:['fun']},
   {w:'tub', alt:['tub']}, {w:'rub', alt:['rub']},
 ];
 /* 짝 맞추기 단어 (Come On Phonics 단어 중 그림으로 그릴 수 있는 35개, vet·fun·rub 은 뺐어요). 그림은 위 SVG 의 #m-<단어>
@@ -726,7 +786,7 @@ let enCheer = 0;
 /* 페이지가 열릴 때 모두 미리 불러 둬요 */
 [...PRAISE, ...EN_CHEER].forEach(p => load(KO(p[0])[0]));
 for (let n = 0; n <= 29; n++) load(KO('num-' + n)[0]);
-['retry-count', 'retry-again', 'house-done', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
+['retry-count', 'retry-again', 'retry-try', 'house-done', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
 [...WORDS, ...MATCH].forEach(w => load(EN(w.w)[0]));
 Object.values(SOUNDS).forEach(load);
 const playLetter = ch => {
@@ -749,6 +809,8 @@ const saveState = patch => { Object.assign(STATE, patch); try { localStorage.set
 /* CVC 순서: 섞어서 한 바퀴(모든 단어 한 번씩) 보고, 다 나오면 다시 섞어요. 바퀴가 바뀔 때도 바로 앞 단어가 연달아 나오지 않아요.
    seq = 본 순서(바로 앞 바퀴 + 이번 바퀴), di = 지금 위치. 이전 단어 = seq 에서 한 칸 뒤. jiho-state 의 seq·di 로 저장해요 */
 const IDX = Object.fromEntries(WORDS.map((x, i) => [x.w, i])), NW = WORDS.length;
+/* 단어 그림: 이모지(p)가 있으면 이모지, 없으면 직접 그린 SVG(#m-<단어>). CVC·짝 맞추기·따라 말하기가 같이 써요 */
+const picHTML = w => { const it = WORDS[IDX[w]]; return it && it.p ? `<span>${it.p}</span>` : `<svg class="psvg" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-${w}"/></svg>`; };
 const newLap = last => {
   const lap = shuffle(WORDS.map(x => x.w));
   if (lap[0] === last) { const j = 1 + Math.floor(Math.random() * (NW - 1)); [lap[0], lap[j]] = [lap[j], lap[0]]; }
@@ -770,7 +832,7 @@ const goWord = step => {
 };
 const renderWord = () => {
   const it = WORDS[wi];
-  $('pic').innerHTML = it.p || `<svg class="psvg" viewBox="0 0 100 100"><use href="#m-${it.w}"/></svg>`;  /* 그림: 이모지 또는 짝 맞추기와 같은 SVG */
+  $('pic').innerHTML = picHTML(it.w);  /* 그림: 이모지 또는 짝 맞추기와 같은 SVG */
   $('prev').disabled = di === 0;  /* 처음 본 단어에서는 돌아갈 곳이 없어요 */
   $('word').textContent = it.w;
   $('blocks').innerHTML = [...it.w].map((c, i) => `<button class="blk${VOW.includes(c) ? ' v' : ''}" data-i="${i}" aria-label="${c} 소리">${c}<small>/${c}/</small></button>`).join('');
@@ -789,10 +851,13 @@ $('prev').addEventListener('click', () => goWord(-1));
 $('next').addEventListener('click', () => goWord(1));
 
 /* ---------- 말하기 (Claude 받아쓰기 → 브라우저 음성인식 순서로 시도) ----------
-   중간 결과(interim/onPartial)에 정답 단어가 들리는 순간 바로 듣기를 멈추고 칭찬해요.
+   여러 게임이 같이 써요(CVC 말하기, 따라 말하기). 듣기를 시작할 때 job(어느 게임이 듣는지)을 넘겨요:
+   {btn, label, fb, check(texts) → 맞은 말 또는 null, hit(heard), miss(heard), none(), record, recorded(blob)}
+   중간 결과(interim/onPartial)에 정답이 들리는 순간 바로 듣기를 멈추고 칭찬해요.
    틀렸다는 판정은 말이 다 끝난 최종 결과에서만 해요. 4초 동안 아무것도 안 들리면 스스로 멈춰요.
    마이크 규칙: 말하기 버튼을 누를 때만 켜요. 결과가 나오면(정답·오답·시간 초과·오류) micOff()로 바로 끄고,
-   화면을 떠날 때(숨김·pagehide)·탭 바꿀 때·단어 바꿀 때도 micOff()로 꺼요. 마이크를 여는 곳은 startSR/dict.start 두 곳뿐이에요. */
+   화면을 떠날 때(숨김·pagehide)·탭·게임·단어를 바꿀 때도 micOff()로 꺼요.
+   마이크를 여는 곳은 startSR(음성 인식, 따라 말하기는 녹음 getUserMedia 도 같이)과 dict.start 뿐이에요. */
 const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hasWord = t => t.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).some(x => WORDS[wi].alt.includes(x));
 const praise = heard => {
@@ -805,29 +870,31 @@ const tryAgain = heard => {
   speak([KO('retry-again', '한 번 더 해보자!')]);
   $('fb').innerHTML = `한 번 더 해보자! 🙂<span class="heard">들은 말: ${esc(heard)}</span>`;
 };
-const unheard = () => { $('fb').textContent = '잘 안 들렸어요. 다시 눌러볼까?'; };
+const UNHEARD = '잘 안 들렸어요. 다시 눌러볼까?';
 const micBtn = $('mic');
+const CVC_JOB = { btn: micBtn, label: '말하기', fb: $('fb'), check: texts => texts.find(hasWord), hit: praise, miss: tryAgain, none: () => { $('fb').textContent = UNHEARD; } };
 const SILENCE = 4000, AFTER = 1500;  // 아무 말 없을 때 4초, 말이 멈춘 뒤 1.5초면 끝
-let dict = null, live = false, sess = null, srInterim = true;
-const setLive = on => { live = on; micBtn.classList.toggle('live', on); micBtn.textContent = on ? '듣고 있어요…' : '말하기'; };
+let dict = null, live = false, sess = null, srInterim = true, recOK = true, job = CVC_JOB;
+const setLive = on => { live = on; job.btn.classList.toggle('live', on); job.btn.textContent = on ? '듣고 있어요…' : job.label; };
 /* 한 번 듣기(세션). finish: 마지막 결과를 받으려고 부드럽게 멈추기(stop), kill: 바로 끊기(abort).
-   streams: 혹시 MediaStream 을 쓰게 되면 여기에 넣어 두면 micOff 가 모든 track 을 stop 해요. */
+   streams: 녹음용 MediaStream. micOff 가 녹음(rec)을 멈추고 모든 track 을 stop 해요. */
 const newSess = (finish, kill) => {
-  const s = { finish, kill, streams: [], hit: false, over: false, heard: '', timer: 0 };
+  const s = { finish, kill, job, streams: [], rec: null, hit: false, over: false, heard: '', timer: 0 };
   s.quiet = () => { clearTimeout(s.timer); s.timer = setTimeout(() => {
     if (sess !== s || s.over) return;
     if (s.heard) s.finish();                       // 말이 멈췄어요 → 최종 결과 받고 판정(endSess)
-    else { micOff(); unheard(); }                  // 4초 동안 아무 말 없음
+    else { micOff(); s.job.none(); }               // 4초 동안 아무 말 없음
   }, s.heard ? AFTER : SILENCE); };
   sess = s; s.quiet(); return s;
 };
-/* 마이크·인식을 바로 꺼요. 판정은 하지 않아요. 몇 번 불러도 괜찮아요. */
+/* 마이크·인식·녹음을 바로 꺼요. 판정은 하지 않아요. 몇 번 불러도 괜찮아요. */
 const micOff = () => {
   const s = sess; sess = null;
   if (live) setLive(false);
   if (!s) return;
   s.over = true; clearTimeout(s.timer);
   try { s.kill(); } catch(e) {}
+  try { if (s.rec && s.rec.state !== 'inactive') s.rec.stop(); } catch(e) {}
   s.streams.forEach(st => { try { st.getTracks().forEach(t => t.stop()); } catch(e) {} });
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}  // 녹음용 오디오 세션을 놓아요
 };
@@ -836,10 +903,10 @@ const heardSome = (s, texts) => {
   if (sess !== s || s.over) return;
   texts = texts.map(t => (t || '').trim()).filter(Boolean);
   if (!texts.length) return;
-  const hit = texts.find(hasWord);
-  if (hit) { s.hit = true; micOff(); praise(hit); return; }
+  const hit = s.job.check(texts);
+  if (hit) { s.hit = true; micOff(); s.job.hit(hit); return; }
   s.heard = texts[0];
-  $('fb').innerHTML = `<span class="heard">${esc(s.heard)}</span>`;
+  s.job.fb.innerHTML = `<span class="heard">${esc(s.heard)}</span>`;
   s.quiet();
 };
 /* 듣기가 끝나면: 마이크를 확실히 끄고, 아직 판정이 없을 때만 최종 결과로 판정 */
@@ -847,10 +914,10 @@ const endSess = s => {
   if (sess !== s || s.over) return;
   const heard = s.heard;
   micOff();
-  if (heard) tryAgain(heard); else unheard();
+  if (heard) s.job.miss(heard); else s.job.none();
 };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const noMic = () => { micBtn.disabled = true; micBtn.textContent = '말하기: 이 화면에선 안 돼요'; };
+const noMic = () => { document.querySelectorAll('#mic, #sayMic').forEach(b => { b.disabled = true; b.textContent = '이 화면에선 안 돼요'; }); };
 if (window.claude && claude.use) {
   /* Claude 링크 안에서만: 받아쓰기 도구를 받아 두기만 하고, 마이크는 dict.start() 때 켜져요 */
   claude.use('dictation').then(d => {
@@ -863,6 +930,19 @@ if (window.claude && claude.use) {
     d.onState(({state}) => { if (state === 'listening') { fin = ''; if (sess && sess.dict) setLive(true); } else if (sess && sess.dict && live) endSess(sess); });
   }).catch(() => { if (!SR) noMic(); });
 } else if (!SR) noMic();
+/* 따라 말하기: 듣는 동안 녹음도 같이 해요. 녹음은 이 폰의 메모리에만 두고 저장하거나 올리지 않아요. */
+const startRec = s => {
+  if (!s.job.record || !recOK || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return;
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
+    if (sess !== s || s.over) { st.getTracks().forEach(t => t.stop()); return; }  // 그새 끝났으면 바로 놓아요
+    s.streams.push(st);
+    const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+    const rec = new MediaRecorder(st, type ? { mimeType: type } : undefined), chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => { if (chunks.length && s.job.recorded) s.job.recorded(new Blob(chunks, { type: rec.mimeType || type || 'audio/mp4' })); };
+    rec.start(); s.rec = rec;
+  }).catch(() => { recOK = false; });
+};
 /* 브라우저 음성 인식. interim 이 안 되는 환경이면 예전처럼 최종 결과만 받아요(srInterim=false). */
 const startSR = interim => {
   const r = new SR(); r.lang = 'en-US'; r.interimResults = interim; r.maxAlternatives = 5; r.continuous = false;
@@ -879,29 +959,33 @@ const startSR = interim => {
   };
   r.onerror = e => {
     if (sess !== s) return;
+    if (e.error === 'audio-capture' && s.rec) recOK = false;  // 녹음과 같이 쓸 수 없는 폰이면 다음부터는 녹음 없이
     if (interim && !gotAny && !['not-allowed', 'service-not-allowed', 'no-speech', 'aborted', 'audio-capture'].includes(e.error)) {
       micOff(); setTimeout(() => { if (!sess) { srInterim = false; startSR(false); } }, 0); return;  // 다른 방식으로 바로 다시
     }
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { micOff(); $('fb').textContent = '마이크를 쓸 수 없어요'; return; }
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { micOff(); s.job.fb.textContent = '마이크를 쓸 수 없어요'; return; }
     endSess(s);
   };
   r.onend = () => endSess(s);
-  try { r.start(); }
+  try { r.start(); startRec(s); }
   catch(err) {
     micOff();
     if (interim) { srInterim = false; startSR(false); }
   }
 };
-micBtn.addEventListener('click', () => {
-  if (sess) { micOff(); return; }   // 듣는 중(켜지는 중 포함)에 누르면 바로 멈춰요. 마이크를 또 열지 않아요
+/* 듣기 시작/멈추기 (말하기 버튼). 듣는 중(켜지는 중 포함)에 누르면 바로 멈춰요. 마이크를 또 열지 않아요 */
+const listen = j => {
+  if (sess) { micOff(); return; }
   stopVoice();
+  job = j;
   if (dict) {
     const s = newSess(() => dict.stop().catch(() => {}), () => { (dict.abort || dict.cancel || dict.stop).call(dict).catch?.(() => {}); }); s.dict = true;
-    dict.start().catch(() => { if (sess === s) { micOff(); $('fb').textContent = '마이크를 쓸 수 없어요'; } });
+    dict.start().catch(() => { if (sess === s) { micOff(); s.job.fb.textContent = '마이크를 쓸 수 없어요'; } });
     return;
   }
   if (SR) startSR(srInterim);
-});
+};
+micBtn.addEventListener('click', () => listen(CVC_JOB));
 /* 화면을 떠나면 무조건 꺼요: 다른 앱·화면 꺼짐(hidden), 다른 페이지·탭 닫기(pagehide) */
 document.addEventListener('visibilitychange', () => { if (document.hidden) micOff(); });
 addEventListener('pagehide', micOff);
@@ -1167,25 +1251,175 @@ const matchStart = () => {
 };
 const matchStop = () => { mGen++; mBusy = false; endDrag(); clearSel(); };
 
+/* ---------- 따라 말하기 (ABC 도로) ----------
+   그림 → 문장 → 빠르기(천천히/보통) → 듣기·따라 말하기 → 내 목소리 들어보기. 한 판 = 5문장("2 / 5").
+   듣기: 문장 소리 + 노래방처럼 지금 읽는 단어에 무지개, 읽은 단어 진하게, 안 읽은 단어 흐리게.
+   단어 시작 시간은 문장 소리 길이를 단어 길이(글자 수 + 2, 쉼표 뒤 쉼 + 3)로 나눠 어림해요(Chirp 3 HD 는 SSML mark 가 안 돼요).
+   따라 말하기: 문장 단어의 70% 이상이 들리면 바로 칭찬. 부족하면 "한 번 더 해볼까?" + 빠진 단어만 살짝 흔들기.
+   듣는 동안 녹음도 같이 해서 "내 목소리 들어보기"로 원어민 소리 → 지호 목소리를 이어 들어요. 녹음은 메모리에만 있고 저장·전송하지 않아요. */
+const SAY_LV = [null, '1단계 · 짧은 말', '2단계 · 소리 친구', '3단계 · 짧은 문장'];
+/* t: 문장, k: 그림으로 보여 줄 단어(기존 단어 그림). tools/tts-build.mjs 가 {lv:.., t:'...'} 를 읽어 sounds/say/<id>.mp3(보통)·<id>-slow.mp3(천천히)를 만들어요 */
+const SAY = [
+  {lv:1, t:'a red hen', k:'hen'}, {lv:1, t:'a big pig', k:'pig'}, {lv:1, t:'a hot pot', k:'pot'}, {lv:1, t:'a red bug', k:'bug'}, {lv:1, t:'a big rug', k:'rug'},
+  {lv:1, t:'a hot cup', k:'hot'}, {lv:1, t:'ten pens', k:'ten pen'}, {lv:1, t:'a big wig', k:'wig'}, {lv:1, t:'a red van', k:'van'}, {lv:1, t:'a fan and a bat', k:'fan bat'},
+  {lv:1, t:'a cat and a rat', k:'cat rat'}, {lv:1, t:'a man and a dog', k:'man dog'}, {lv:1, t:'a nut and a fig', k:'nut fig'}, {lv:1, t:'a mug of jam', k:'mug jam'}, {lv:1, t:'a hen in a hut', k:'hen hut'},
+  {lv:2, t:'cat, hat, bat, rat', k:'cat hat'}, {lv:2, t:'fan, man, van', k:'fan van'}, {lv:2, t:'hen, pen, ten', k:'hen pen'}, {lv:2, t:'pin, bin, win', k:'pin bin'}, {lv:2, t:'hot, pot, dot', k:'hot pot'},
+  {lv:2, t:'hug, mug, rug, bug', k:'mug bug'}, {lv:2, t:'hut, nut, cut', k:'hut nut'}, {lv:2, t:'big, pig, wig, fig', k:'pig wig'}, {lv:2, t:'map, nap', k:'map nap'}, {lv:2, t:'jam, ram', k:'jam ram'},
+  {lv:2, t:'net, vet', k:'net vet'}, {lv:2, t:'bed, red', k:'bed red'}, {lv:2, t:'top, cop', k:'top cop'}, {lv:2, t:'sun, run, fun', k:'sun run'}, {lv:2, t:'tub, rub', k:'tub rub'},
+  {lv:3, t:'The cat is on the bed.', k:'cat bed'}, {lv:3, t:'A bug is in the cup.', k:'bug cup'}, {lv:3, t:'The hen is red.', k:'hen'}, {lv:3, t:'The pig is big.', k:'pig'}, {lv:3, t:'The pot is hot.', k:'pot'},
+  {lv:3, t:'The dog is on the rug.', k:'dog rug'}, {lv:3, t:'A rat is in the hut.', k:'rat hut'}, {lv:3, t:'The fox can run.', k:'fox run'}, {lv:3, t:'I can hug the dog.', k:'hug'}, {lv:3, t:'The nut is in the pot.', k:'nut pot'},
+  {lv:3, t:'The wig is on the man.', k:'wig man'}, {lv:3, t:'Ten pens are in the tub.', k:'pen tub'}, {lv:3, t:'The bat is on the mat.', k:'bat'}, {lv:3, t:'The sun is hot.', k:'sun'}, {lv:3, t:'I can nap on the bed.', k:'nap'},
+];
+const sayId = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const saySrc = (t, sl) => `sounds/say/${sayId(t)}${sl ? '-slow' : ''}.mp3`;
+const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, '').replace(/'s$/, '');
+/* 단어 하나를 맞게 들은 것으로 칠 말들: 그 단어, 복수/단수, CVC 의 alt(son, 10 …), a ↔ uh/ah, the ↔ a/da */
+const sayAlts = w => {
+  const set = new Set([w, w + 's', w.replace(/s$/, '')]);
+  const it = WORDS.find(x => x.w === w || x.w + 's' === w); if (it) it.alt.forEach(a => set.add(a));
+  ({ a: ['uh', 'ah'], the: ['a', 'da', 'duh'], i: ['eye'], ten: ['10'], pens: ['pins', 'pans'] }[w] || []).forEach(a => set.add(a));
+  return set;
+};
+let sayLv = [1, 2, 3].includes(STATE.sayLv) ? STATE.sayLv : 1, slow = STATE.slow !== false;
+let sayRound = (Array.isArray(STATE.sayRound) && STATE.sayRound.length === 5 && STATE.sayRound.every(t => SAY.some(x => x.t === t && x.lv === sayLv))) ? STATE.sayRound : [];
+let sayI = Number.isInteger(STATE.sayI) && STATE.sayI >= 0 && STATE.sayI < 5 ? STATE.sayI : 0;
+let sayOk = false, sayGen = 0, myVoice = null, myBuf = null, sayLastRound = [];
+const curSay = () => SAY.find(x => x.t === sayRound[sayI]);
+const sayTokens = () => [...$('sayText').children];
+/* 한 판 5문장: 그 단계에서 랜덤, 바로 앞 판 문장은 되도록 피해요 */
+const pickSay = () => {
+  const all = SAY.filter(x => x.lv === sayLv).map(x => x.t), fresh = shuffle(all.filter(t => !sayLastRound.includes(t)));
+  sayRound = fresh.concat(shuffle(all.filter(t => sayLastRound.includes(t)))).slice(0, 5); sayLastRound = sayRound; sayI = 0;
+};
+const saveSay = () => saveState({ sayLv, sayRound, sayI, slow });
+const forgetVoice = () => { myVoice = null; myBuf = null; $('sayMine').disabled = true; };  // 녹음은 문장이 바뀌면 바로 버려요
+const renderSay = () => {
+  sayGen++; sayOk = false; forgetVoice();
+  const it = curSay(), ks = it.k.split(' ');
+  $('sayLv').textContent = SAY_LV[sayLv];
+  $('sayNo').textContent = `${sayI + 1} / 5`;
+  $('sayPic').className = 'spic' + (ks.length > 1 ? ' two' : '');
+  $('sayPic').innerHTML = ks.map(picHTML).join('');
+  $('sayText').className = 'sent en' + (it.t.length > 16 ? ' long' : '');
+  $('sayText').innerHTML = it.t.split(' ').map(w => `<span>${esc(w)}</span>`).join(' ');
+  $('sayFb').innerHTML = '';
+  $('sayNext').hidden = true;
+  [false, true].forEach(sl => load(saySrc(it.t, sl)));
+  const nx = SAY.find(x => x.t === sayRound[sayI + 1]); if (nx) load(saySrc(nx.t, slow));
+};
+/* 노래방 자막: dur 동안 단어마다 차례로 무지개 */
+const karaoke = (dur, g) => {
+  const sp = sayTokens(), wt = sp.map(s => s.textContent.replace(/[^a-z0-9]/gi, '').length + 2 + (/,$/.test(s.textContent) ? 3 : 0));
+  const total = wt.reduce((a, b) => a + b, 0), starts = []; let acc = 0; wt.forEach(w => { starts.push(acc / total * dur); acc += w; });
+  const box = $('sayText'), t0 = performance.now();
+  box.classList.add('play');
+  const tick = () => {
+    if (g !== sayGen || !box.classList.contains('play')) return;
+    const t = (performance.now() - t0) / 1000;
+    sp.forEach((s, i) => { const on = t >= starts[i] && (i === sp.length - 1 ? t < dur : t < starts[i + 1]); s.classList.toggle('now', on); s.classList.toggle('done', t >= (starts[i + 1] ?? dur)); });
+    if (t < dur) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+};
+const karaokeOff = () => { const box = $('sayText'); box.classList.remove('play'); sayTokens().forEach(s => s.classList.remove('now', 'done')); };
+/* 원어민 문장 소리(지금 빠르기) + 노래방 표시 */
+const playSay = async () => {
+  micOff(); stopVoice(); karaokeOff();
+  const g = ++sayGen, it = curSay(), src = saySrc(it.t, slow);
+  wake();
+  const buf = await load(src);
+  if (g !== sayGen) return false;
+  let done, dur;
+  if (buf && ac && ac.state === 'running') { done = playBuf(buf); dur = buf.duration; }
+  else { dur = sayTokens().length * (slow ? 0.7 : 0.5); done = say(it.t, slow ? 0.6 : 0.85); }  /* 소리 파일을 못 쓰면 기본 음성 */
+  karaoke(dur, g);
+  await done;
+  if (g === sayGen) karaokeOff();
+  return g === sayGen;
+};
+/* 들은 말에서 문장 단어가 몇 개 들렸는지 (같은 단어가 두 번이면 두 번 들려야 해요) */
+const sayScore = text => {
+  const target = sayTokens().map(s => norm(s.textContent)), heard = text.toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+  const left = [...heard], got = target.map(w => { const al = sayAlts(w), i = left.findIndex(h => al.has(h)); if (i < 0) return false; left.splice(i, 1); return true; });
+  return { got, ratio: got.filter(Boolean).length / target.length };
+};
+const SAY_JOB = {
+  label: '따라 말하기', record: true,
+  check: texts => texts.find(t => sayScore(t).ratio >= 0.7),
+  hit: heard => {
+    sayOk = true;
+    const c = EN_CHEER[enCheer++ % EN_CHEER.length];
+    speak([KO(c[0], c[1])]);
+    const last = sayI === 4;
+    $('sayFb').innerHTML = `${c[1]} ${c[2]}<span class="heard">들은 말: ${esc(heard)}</span>`;
+    if (last) addStar(1);  /* 5문장을 다 하면 별 1개 */
+    $('sayNext').textContent = last ? '다음 판 ▶' : '다음 ▶';
+    $('sayNext').hidden = false;
+  },
+  miss: heard => {
+    speak([KO('retry-try', '한 번 더 해볼까?')]);
+    $('sayFb').innerHTML = `한 번 더 해볼까? 🙂<span class="heard">들은 말: ${esc(heard)}</span>`;
+    const { got } = sayScore(heard);
+    sayTokens().forEach((s, i) => { if (!got[i]) { s.classList.remove('miss'); void s.offsetWidth; s.classList.add('miss'); } });  /* 빠진 단어만 살짝 흔들기 */
+  },
+  none: () => { $('sayFb').textContent = UNHEARD; },
+  recorded: blob => { myVoice = blob; myBuf = null; $('sayMine').disabled = false; },
+};
+SAY_JOB.btn = $('sayMic'); SAY_JOB.fb = $('sayFb');
+$('sayMic').addEventListener('click', () => { if (!sess) { sayGen++; karaokeOff(); sayTokens().forEach(s => s.classList.remove('miss')); } listen(SAY_JOB); });
+$('sayPlay').addEventListener('click', playSay);
+/* 내 목소리 들어보기: 원어민 소리 → 지호 목소리 */
+$('sayMine').addEventListener('click', async () => {
+  if (!myVoice) return;
+  const v = myVoice;
+  if (!(await playSay()) || myVoice !== v) return;
+  const g = sayGen;
+  try {
+    if (!myBuf) { const ab = await v.arrayBuffer(); myBuf = await new Promise((res, rej) => ac.decodeAudioData(ab, res, rej)); }
+    if (g !== sayGen || myVoice !== v) return;
+    wake(); await playBuf(myBuf);
+  } catch(e) {
+    const url = URL.createObjectURL(v), a = new Audio(url);  /* Web Audio 로 못 풀면 Audio 요소로 */
+    a.onended = a.onerror = () => URL.revokeObjectURL(url);
+    a.play().catch(() => URL.revokeObjectURL(url));
+  }
+});
+$('sayNext').addEventListener('click', () => {
+  micOff(); stopVoice();
+  if (++sayI >= 5) pickSay();
+  saveSay(); renderSay();
+});
+document.querySelectorAll('#speed button').forEach(b => b.addEventListener('click', () => {
+  slow = b.dataset.sp === 'slow';
+  document.querySelectorAll('#speed button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  saveSay(); load(saySrc(curSay().t, slow));
+}));
+document.querySelectorAll('#speed button').forEach(x => x.setAttribute('aria-pressed', (x.dataset.sp === 'slow') === slow));
+const sayStart = () => { if (!sayRound.length) { pickSay(); saveSay(); } if (!$('sayText').children.length) renderSay(); };
+const sayStop = () => { sayGen++; micOff(); karaokeOff(); forgetVoice(); };
+const setSayLv = n => { sayLv = n; sayLastRound = []; pickSay(); saveSay(); renderSay(); };
+
 /* ---------- 게임 목록 (데이터) ----------
    게임 고르기 메뉴는 이 목록으로 만들어져요. 새 게임 추가 방법:
    - ABC 도로: GAMES.english.list 에 {id, name, desc, ico} 를 더하고, #english 안에 <div class="card" id="<id>" hidden> 카드를 만들고,
      EN_PLAY[<id>] 에 {start, stop} 을 넣어요. (start: 보일 때, stop: 다른 게임·탭으로 갈 때)
    - 123 공사장: GAMES.math.list 에 {id, name, desc} 를 더하고 newQ() 에서 mode === <id> 문제를 만들어요. */
 const ICO_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="5" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7 7.5Q12 9 12 12T17 16.5"/></svg>';
+const ICO_SAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-width="3"/></svg>';
 const ICO_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const GAMES = {
   english: { title: 'ABC 도로 게임', more: true, list: [
     { id: 'cvc', name: 'CVC', desc: '글자 소리 듣고 말하기', ico: '<span class="en gcat">cat</span>' },
     { id: 'match', name: '짝 맞추기', desc: '단어와 그림 잇기', ico: ICO_LINK },
-  ] },
+    { id: 'say', name: '따라 말하기', desc: '듣고 따라 말하기', ico: ICO_SAY },
+  ], levelsTitle: '따라 말하기 단계', levels: [{ n: 1, name: SAY_LV[1] }, { n: 2, name: SAY_LV[2] }, { n: 3, name: SAY_LV[3] }] },
   math: { title: '123 공사장 게임', list: [
     { id: 'count', name: '몇 대일까?', desc: '트럭 세기' },
     { id: 'add', name: '더하기', desc: '두 묶음 합치기' },
     { id: 'sub', name: '빼기', desc: '떠난 트럭 빼기' },
   ], levels: [{ n: 1, name: '1단계 · 한 자리' }, { n: 2, name: '2단계 · 20까지' }] },
 };
-const EN_PLAY = { cvc: { start() {}, stop() { micOff(); } }, match: { start: matchStart, stop: matchStop } };
+const EN_PLAY = { cvc: { start() {}, stop() { micOff(); } }, match: { start: matchStart, stop: matchStop }, say: { start: sayStart, stop: sayStop } };
 let eg = GAMES.english.list.some(g => g.id === STATE.eg) ? STATE.eg : 'cvc';
 const curView = () => $('math').hidden ? 'english' : 'math';
 const renderGameBtn = () => {
@@ -1207,7 +1441,7 @@ const openMenu = byKey => {
   gMenu.innerHTML = `<h3>${G.title}</h3>`
     + G.list.map(g => `<button class="gitem" data-g="${g.id}" aria-current="${g.id === cur}">${g.ico ? `<span class="gico">${g.ico}</span>` : ''}<span><b>${g.name}</b><small>${g.desc}</small></span></button>`).join('')
     + (G.more ? `<div class="gitem soon" aria-hidden="true"><span class="gico">${ICO_PLUS}</span><span><b>새 게임 자리</b><small>게임이 늘면 여기에 생겨요</small></span></div>` : '')
-    + (G.levels ? `<div class="glv"><h3>단계</h3><div>${G.levels.map(l => `<button data-lv="${l.n}" aria-pressed="${l.n === lvl}">${l.name}</button>`).join('')}</div></div>` : '');
+    + (G.levels ? `<div class="glv${G.levels.length > 2 ? ' col' : ''}"><h3>${G.levelsTitle || '단계'}</h3><div>${G.levels.map(l => `<button data-lv="${l.n}" aria-pressed="${l.n === (view === 'math' ? lvl : sayLv)}">${l.name}</button>`).join('')}</div></div>` : '');
   /* 버튼 바로 아래부터 어둡게. ABC 도로는 오른쪽(별) 끝에, 123 공사장은 왼쪽(제목) 끝에 맞춰요 */
   const r = gBtn.getBoundingClientRect(), row = gBtn.closest('.sky').querySelector('h1').getBoundingClientRect(), stars = document.querySelector('.stars').getBoundingClientRect();
   document.documentElement.style.setProperty('--gTop', Math.round(r.bottom + 6) + 'px');
@@ -1226,7 +1460,8 @@ gMenu.addEventListener('click', e => {
     if (it) { setMode(it.dataset.g); saveState({ mode }); }
     if (lv) { setLvl(+lv.dataset.lv); saveState({ lvl }); }
     goNext(); renderGameBtn();
-  } else if (it && it.dataset.g !== eg) showEnglishGame(it.dataset.g);
+  } else if (lv) { setSayLv(+lv.dataset.lv); if (eg !== 'say') showEnglishGame('say'); }  /* 따라 말하기 단계 → 그 단계로 새 판 */
+  else if (it && it.dataset.g !== eg) showEnglishGame(it.dataset.g);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !gMenu.hidden) { closeMenu(); gBtn.focus(); } });
 addEventListener('resize', closeMenu);
