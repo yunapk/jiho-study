@@ -947,24 +947,35 @@ if (window.claude && claude.use) {
   }).catch(() => { if (!SR) noMic(); });
 } else if (!SR) noMic();
 /* 따라 말하기: 듣는 동안 녹음도 같이 해요. 녹음은 이 폰의 메모리에만 두고 저장하거나 올리지 않아요.
-   음성 인식보다 먼저(같은 터치 안에서) 마이크를 요청해서, 빨리 맞혀도 녹음이 시작돼 있게 해요. */
-const startRec = s => {
-  if (!s.job.record) return;
+   순서(2026-12-04): 녹음용 마이크를 먼저 받아 녹음을 시작한 뒤에 음성 인식을 켜요. 음성 인식이 마이크를 먼저 잡으면
+   아이폰에서 녹음이 시작되지 않았어요("녹음을 시작하지 못했어요"). 녹음이 준비되면(또는 실패하거나 3초가 지나면) true/false 로 끝나요.
+   실패하면 이유와 에러 이름을 버튼 아래 작게 보여 줘요(원인 확인용). */
+let recFirst = true;   /* 녹음을 먼저 켜고 음성 인식을 나중에 켰더니 음성 인식이 거부되면 false: 다음부터는 음성 인식만 */
+const startRec = s => new Promise(done => {
+  if (!s.job.record) return done(false);
   const why = msg => { if (s.job.noRec) s.job.noRec(msg); };
-  if (!recOK) return why('이 폰에서는 듣기와 녹음을 같이 할 수 없어요');
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) return why('이 브라우저에서는 녹음을 할 수 없어요');
+  if (!recOK || !recFirst) { why('이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요'); return done(false); }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { why('이 브라우저에서는 녹음을 할 수 없어요'); return done(false); }
   s.recWait = true;
+  const late = setTimeout(() => done(false), 3000);   /* 마이크가 3초 안에 안 오면 녹음 없이 음성 인식부터 */
   navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
     s.recWait = false;
-    if (sess !== s || s.over) { st.getTracks().forEach(t => t.stop()); why('녹음이 시작되기 전에 끝났어요. 한 번 더 하면 들을 수 있어요'); return; }  // 그새 끝났으면 바로 놓아요
+    if (sess !== s || s.over) { st.getTracks().forEach(t => t.stop()); why('녹음이 시작되기 전에 끝났어요. 한 번 더 하면 들을 수 있어요'); clearTimeout(late); return done(false); }
     s.streams.push(st);
+    st.getAudioTracks().forEach(t => { t.onmute = () => { if (sess === s) why('음성 인식이 켜지면서 녹음이 멈췄어요 (mute)'); }; });
     const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
     const rec = new MediaRecorder(st, type ? { mimeType: type } : undefined), chunks = [];
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = () => { if (chunks.length && s.job.recorded) s.job.recorded(new Blob(chunks, { type: rec.mimeType || type || 'audio/mp4' })); else why('녹음이 비어 있어요. 다시 해볼까?'); };
-    rec.start(250); s.rec = rec;   /* 0.25초마다 조각을 모아 둬요 */
-  }).catch(err => { s.recWait = false; why(err && err.name === 'NotAllowedError' ? '마이크 녹음을 허용하면 내 목소리를 들을 수 있어요' : '녹음을 시작하지 못했어요'); });
-};
+    rec.onerror = e => why(`녹음 중 문제가 생겼어요 (${(e.error && e.error.name) || 'error'})`);
+    try { rec.start(250); s.rec = rec; } catch(err) { why(`녹음을 시작하지 못했어요 (${err.name || err})`); }   /* 0.25초마다 조각을 모아 둬요 */
+    clearTimeout(late); done(!!s.rec);
+  }).catch(err => {
+    s.recWait = false; clearTimeout(late);
+    why(err && err.name === 'NotAllowedError' ? '마이크 녹음을 허용하면 내 목소리를 들을 수 있어요' : `녹음을 시작하지 못했어요 (${(err && err.name) || err})`);
+    done(false);
+  });
+});
 /* 브라우저 음성 인식. interim 이 안 되는 환경이면 예전처럼 최종 결과만 받아요(srInterim=false). */
 const startSR = interim => {
   const r = new SR(); r.lang = 'en-US'; r.interimResults = interim; r.maxAlternatives = 5; r.continuous = false;
@@ -981,7 +992,11 @@ const startSR = interim => {
   };
   r.onerror = e => {
     if (sess !== s) return;
-    if (e.error === 'audio-capture' && (s.rec || s.recWait)) recOK = false;  // 녹음과 같이 쓸 수 없는 폰이면 다음부터는 녹음 없이
+    if ((s.rec || s.recWait) && ['audio-capture', 'not-allowed', 'service-not-allowed'].includes(e.error)) {
+      /* 녹음을 켠 채로는 음성 인식이 안 되는 폰: 다음부터는 음성 인식만 해요(따라 말하기 판정이 먼저) */
+      recOK = false; if (s.job.noRec) s.job.noRec(`이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요 (${e.error})`);
+      micOff(); s.job.fb.textContent = '한 번 더 눌러볼까?'; return;
+    }
     if (interim && !gotAny && !['not-allowed', 'service-not-allowed', 'no-speech', 'aborted', 'audio-capture'].includes(e.error)) {
       micOff(); setTimeout(() => { if (!sess) { srInterim = false; startSR(false); } }, 0); return;  // 다른 방식으로 바로 다시
     }
@@ -989,12 +1004,17 @@ const startSR = interim => {
     endSess(s);
   };
   r.onend = () => endSess(s);
-  startRec(s);   /* 녹음용 마이크 요청을 먼저 */
-  try { r.start(); }
-  catch(err) {
-    micOff();
-    if (interim) { srInterim = false; startSR(false); }
-  }
+  const go = () => {
+    if (sess !== s || s.over) return;
+    try { r.start(); }
+    catch(err) {
+      micOff();
+      if (s.rec) { recFirst = false; if (s.job.noRec) s.job.noRec(`이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요 (${err.name || err})`); return; }
+      if (interim) { srInterim = false; startSR(false); }
+    }
+  };
+  /* 따라 말하기: 녹음이 시작된 뒤에 음성 인식을 켜요. 다른 게임은 바로 */
+  if (s.job.record) startRec(s).then(go); else go();
 };
 /* 듣기 시작/멈추기 (말하기 버튼). 듣는 중(켜지는 중 포함)에 누르면 바로 멈춰요. 마이크를 또 열지 않아요 */
 const listen = j => {
@@ -1390,11 +1410,11 @@ const SAY_JOB = {
     sayTokens().forEach((s, i) => { if (!got[i]) { s.classList.remove('miss'); void s.offsetWidth; s.classList.add('miss'); } });  /* 빠진 단어만 살짝 흔들기 */
   },
   none: () => { $('sayFb').textContent = UNHEARD; },
-  recorded: blob => { myVoice = blob; myBuf = null; $('sayMine').disabled = false; $('sayRec').textContent = ''; },
+  recorded: blob => { myVoice = blob; myBuf = null; $('sayMine').disabled = false; },
   noRec: msg => { $('sayRec').textContent = msg; },   /* 내 목소리를 못 들을 때 이유를 작게 */
 };
 SAY_JOB.btn = $('sayMic'); SAY_JOB.fb = $('sayFb');
-$('sayMic').addEventListener('click', () => { if (!sess) { sayGen++; karaokeOff(); sayTokens().forEach(s => s.classList.remove('miss')); } listen(SAY_JOB); });
+$('sayMic').addEventListener('click', () => { if (!sess) { sayGen++; karaokeOff(); sayTokens().forEach(s => s.classList.remove('miss')); $('sayRec').textContent = ''; } listen(SAY_JOB); });
 $('sayPlay').addEventListener('click', playSay);
 /* 내 목소리 들어보기: 원어민 소리 → 지호 목소리 */
 $('sayMine').addEventListener('click', async () => {
