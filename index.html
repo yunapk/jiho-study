@@ -474,7 +474,18 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .kcar.bad{animation:eshake .45s ease-in-out}
 #kWord{margin-top:2px}
 #korean .wnav{margin-top:14px}
-#korean .pic{font-size:clamp(62px,16vw,100px)}   /* 단계 토글이 들어가서 그림·간격을 조금 줄였어요 (2026-12-05) */
+#korean .pic{font-size:clamp(98px,26vw,150px)}   /* 2026-12-06 그림·낱말 약 1.7배 */
+#kWord{font-size:clamp(84px,22.5vw,110px);line-height:1;margin-top:0}
+/* 커진 그림·낱말이 접은 화면(380×680)에 들어가도록: 안내 글과 피드백은 같은 자리(피드백이 있으면 안내는 숨김), 간격·블록 조금 줄임 */
+#kFb:empty{display:none}
+#kread:has(#kFb:not(:empty)) #kHint{display:none}
+#kread .klv{margin-bottom:0}
+#kread .klv button{padding:5px 2px 4px}
+#kread .blocks{margin-top:4px}
+#korean #kread .blocks .blk{height:clamp(48px,13vw,70px)}
+#kread #kHint{margin-top:5px}
+#kread .acts{padding-top:4px}
+#kread .wnav{margin-top:6px}   /* 단계 토글이 들어가서 그림·간격을 조금 줄였어요 (2026-12-05) */
 #korean .fb{min-height:24px}
 #korean .blocks .blk{height:clamp(56px,15vw,76px)}
 #korean .wnav{margin-top:10px}
@@ -1098,9 +1109,10 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   #english .blocks{gap:14px}
   #english .blk{width:clamp(90px,13vw,116px);height:clamp(96px,14vw,124px);font-size:clamp(54px,8.5vw,72px);border-radius:24px}
   /* 가나다 기찻길: 펼친 화면은 세로가 짧아서 낱말 읽기는 폰 크기 그대로, 짝 맞추기 칸만 조금 낮게 */
-  #korean .pic{font-size:48px}
+  #korean .pic{font-size:72px}
   #korean .word{font-size:46px}
-  #korean .blocks .blk{height:52px;width:64px;font-size:34px}
+  #korean #kWord{font-size:72px}
+  #korean .blocks .blk,#korean #kread .blocks .blk{height:52px;width:64px;font-size:34px}
   #korean .spk{width:70px;height:70px}
   #korean .ech3{max-width:300px}
   #korean .acts{padding-top:6px}
@@ -3262,7 +3274,8 @@ const K_JOB = { btn: $('kMic'), label: '말하기', fb: $('kFb'), lang: 'ko-KR',
   },
   miss: heard => {
     speak([KO('retry-again', '한 번 더 해보자!')]); $('kFb').innerHTML = `한 번 더 해보자! 🙂<span class="heard">들은 말: ${esc(heard)}</span>`;
-    if (++kMiss === 2) { $('kBlocks').querySelectorAll('.blk').forEach(b => { b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint'); }); $('kHint').textContent = '글자를 눌러 소리를 들어 봐요'; }
+    if (++kMiss >= 2) $('kFb').innerHTML = `글자를 눌러 소리를 들어 봐요 🔊<span class="heard">들은 말: ${esc(heard)}</span>`;
+    if (kMiss === 2) { $('kBlocks').querySelectorAll('.blk').forEach(b => { b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint'); }); $('kHint').textContent = '글자를 눌러 소리를 들어 봐요'; }
   },
   none: () => { $('kFb').textContent = UNHEARD; } };
 $('kMic').addEventListener('click', () => { if (!sess) { $('kRec').textContent = ''; K_JOB.for = kseq[kdi]; } listen(K_JOB); });
