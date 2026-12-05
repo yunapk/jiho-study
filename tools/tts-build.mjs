@@ -92,6 +92,9 @@ const kwords = [...html.matchAll(/\{k:'([가-힣]+)', id:'([a-z]+)'\}/g)].map(m 
 const bare = ch => String.fromCharCode(ch.charCodeAt(0) - (ch.charCodeAt(0) - 0xAC00) % 28);   // 받침 뺀 글자 (낱말 기차 2단계의 헷갈리는 칸)
 const ksets = [...(html.match(/const K_SETS2 = \[([^\]]*)\]/) || ['', ''])[1].matchAll(/'([가-힣]+)'/g)].map(m => m[1]);
 const ksyls = [...new Set([...[...KC].flatMap(c => [...KV].map(v => syl(c, v))), ...kwords.flatMap(w => [...w.k].flatMap(ch => [ch, bare(ch)])), ...ksets.join('')])];
+// 숫자 이야기(2026-12-05): index.html 의 STORY-LINES-BEGIN ~ END 부분을 그대로 실행해서 모든 숫자 조합의 문장을 얻어요 → sounds/ko-story/<id>.mp3
+const STORY = (() => { const h = readFileSync(join(ROOT, 'index.html'), 'utf8'); const m = h.match(/\/\* STORY-LINES-BEGIN[\s\S]*?\*\/([\s\S]*?)\/\* STORY-LINES-END \*\//);
+  return new Function(m[1] + '\nreturn STORY_ALL();')(); })();
 // 123 공사장 빼기(풍선, 2026-12-05): sounds/ko-math/ bal-have-N(2~20) "풍선이 열일곱 개 있는데", bal-fly-N(1~19) "아홉 개가 날아갔어.", bal-left
 const KNUM = n => n === 20 ? '스무' : (n >= 10 ? '열' : '') + ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'][n % 10];
 const KOM = { 'bal-left': '그럼 몇 개가 남았을까?' };
@@ -106,6 +109,7 @@ const jobs = [
   ...ksyls.map(ch => ({ file: `sounds/ko/k-${ch.charCodeAt(0).toString(16)}.mp3`, voice: KO_VOICE, text: K_BANG2.includes(ch) ? ch + '!!' : K_BANG.includes(ch) ? ch + '!' : ch, rate: K_BANG2.includes(ch) ? 1 : KO_RATE })),
   ...kwords.map(w => ({ file: `sounds/ko/kw-${w.id}.mp3`, voice: KO_VOICE, text: w.k, rate: KO_RATE })),
   ...Object.entries(KOM).map(([id, text]) => ({ file: `sounds/ko-math/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
+  ...STORY.map(([id, text]) => ({ file: `sounds/ko-story/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...words.map(w => ({ file: `sounds/en/${w}.mp3`, voice: EN_VOICE, text: w[0].toUpperCase() + w.slice(1) + '.', rate: EN_RATE })),
   ...sentences.flatMap(t => [
@@ -115,6 +119,7 @@ const jobs = [
 ];
 mkdirSync(join(ROOT, 'sounds', 'ko'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'ko-math'), { recursive: true });
+mkdirSync(join(ROOT, 'sounds', 'ko-story'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'en'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'say'), { recursive: true });
 let made = 0, skipped = 0, failed = 0;

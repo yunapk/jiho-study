@@ -692,6 +692,27 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .q{font-size:22px;line-height:1.3;margin:0;text-wrap:balance;word-break:keep-all}
 /* 123 공사장 질문: 약 27px, 긴 질문은 자연스러운 곳에서 두 줄(\n) */
 #math .q{font-size:27px;line-height:1.15;white-space:pre-line}
+/* 숫자 이야기 (2026-12-05): 제목 줄 → 그림 무대(324×262 좌표, 남는 높이) → 자막 → 버튼 2개 */
+#math .card[hidden]{display:none}
+.story{gap:10px;text-align:left}
+.sthead{display:flex;align-items:center;gap:8px;min-width:0}
+.stno{flex:none;font:800 15px/1 "Baloo 2",sans-serif;color:#8f7540;background:#f6efe2;border-radius:999px;padding:6px 10px 4px}
+.sttitle{margin:0;font-size:25px;font-weight:400;color:#3a4250;white-space:nowrap;overflow:hidden;min-width:0}
+.ststage{position:relative;flex:1 1 0;min-height:170px;border-radius:16px;background:#fbf8f2;overflow:hidden}
+.ststage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ststage .sc,.ststage .sp{transition:transform .75s cubic-bezier(.35,.1,.25,1),opacity .35s}
+.ststage .off{opacity:0}
+.ststage .pulse{animation:stpulse .9s ease-in-out 2}
+@keyframes stpulse{50%{opacity:.55}}
+.stcap{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;box-sizing:border-box;border-radius:14px;background:#f6efe2;color:#3a4250;font-size:16px;line-height:1.3}
+.stcap svg{width:20px;height:20px;flex:none;color:#c49a3f}
+.stbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border:0;border-radius:16px;font:inherit;font-size:19px;cursor:pointer}
+.stbtn svg{width:1.05em;height:1.05em}
+.stbtn.re{background:#ece4d4;color:#3a4250;box-shadow:0 4px 0 #d8ceb9}
+.stbtn.next{background:#d9826b;color:#fff;box-shadow:0 4px 0 #b9654f}
+.stbtn:active{transform:translateY(3px);box-shadow:none}
+@media (prefers-reduced-motion:reduce){.ststage .sc,.ststage .sp{transition:none}.ststage .pulse{animation:none}}
 /* 빼기: 풍선 (2026-12-05). 식(34px) → 말풍선(#mq) → 풍선 그림(카드 폭 꽉, 남는 높이) → 답 */
 #math .mstage.bal{justify-content:flex-start;gap:6px}
 #math .mstage.bal .eq{order:-2;font-size:34px;line-height:1.15}
@@ -809,7 +830,14 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 [data-tab=ma][data-mt=iv] .gitem[aria-current=true]{background:#fbf1dc;border-color:#d9826b}
 </style>
 <section id="math" aria-labelledby="tab-ma" hidden>
-  <div class="card">
+  <!-- 숫자 이야기 (2026-12-05): 게임이 아니라 수 개념을 짧은 움직임 + 목소리로 보여 주는 코너 -->
+  <div class="card story" id="story" hidden>
+    <div class="sthead"><span class="stno" id="stNo">1 / 5</span><h3 class="sttitle" id="stTitle"></h3></div>
+    <div class="ststage" id="stStage"></div>
+    <div class="stcap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="stCap" aria-live="polite"></span></div>
+    <div class="stbtns"><button class="stbtn re" id="stAgain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="8.3" cy="8.3" r="1.7"/><circle cx="15.7" cy="8.3" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="8.3" cy="15.7" r="1.7"/><circle cx="15.7" cy="15.7" r="1.7"/></g></svg>다른 숫자로</button><button class="stbtn next" id="stNext">다음 이야기 ›</button></div>
+  </div>
+  <div class="card" id="mcard">
     <div class="mksteps" id="mksteps" hidden aria-label="10 만들기 단계"></div>
     <div class="mstage">
       <p class="q" id="mq"></p>
@@ -1680,8 +1708,233 @@ const flashShow = ms => {
   bar.style.transition = `width ${ms}ms linear`; bar.style.width = '0%';
   later(() => { if (solved) return; L.classList.add('cover'); cap.textContent = '기억나요?'; ready(); }, ms);
 };
+/* ---------- 숫자 이야기 (2026-12-05) ----------
+   게임이 아니라 짧은 움직임 + 목소리로 수 개념을 보여 줘요. 별·보상·마이크 없음. 5편: ① 가르기와 모으기 ② 더하기와 빼기는 한 가족
+   ③ 몇 대 더 많을까? ④ 10 묶음 ⑤ 10을 넘는 더하기. 들어올 때·"다른 숫자로" 때마다 숫자를 새로 뽑아 처음부터 한 번 재생.
+   단계마다 자막을 바꾸고 목소리(sounds/ko-story/)가 끝난 뒤 다음 단계로. 그림 무대는 324×262 좌표의 인라인 SVG. */
+/* STORY-LINES-BEGIN — tools/tts-build.mjs 가 이 부분을 그대로 읽어서 sounds/ko-story/<id>.mp3 를 만들어요 (밖의 이름을 쓰지 않아요).
+   줄 = [파일 id, 목소리로 읽을 말(숫자는 한글로), 자막]. 조사는 숫자 끝자리 받침에 맞춰요(0 1 3 6 7 8 → 은·이·과·을). */
+const SN = n => { const o = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구']; return n === 0 ? '영' : (n >= 20 ? o[Math.floor(n / 10)] : '') + (n >= 10 ? '십' : '') + o[n % 10]; };
+const SD = n => (n === 20 ? '스무' : (n >= 10 ? '열' : '') + ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'][n % 10]) + ' 대';
+const SB = n => [0, 1, 3, 6, 7, 8].includes(n % 10);
+const jEun = n => SB(n) ? '은' : '는', jGwa = n => SB(n) ? '과' : '와', jEul = n => SB(n) ? '을' : '를', jIeyo = n => SB(n) ? '이에요' : '예요';
+const jRo = n => [0, 3, 6].includes(n % 10) ? '으로' : '로';   /* 일·칠·팔(ㄹ 받침)과 받침 없는 수는 '로' */
+const SL = (id, tts, cap = tts) => [id, tts, cap];
+const STORY_LINES = {
+  1: ({ N, a }) => { const b = N - a; return [
+    SL(`s1-car-${N}`, `자동차가 ${SD(N)} 있어요.`, `자동차가 ${N}대 있어요.`),
+    SL('s1-split', '두 무리로 갈라 볼까?'),
+    SL(`s1-ab-${N}-${a}`, `${SD(a)}와 ${SD(b)}! ${SN(N)}${jEun(N)} ${SN(a)}${jGwa(a)} ${SN(b)}${jRo(b)} 가를 수 있어요.`, `${a}대와 ${b}대! ${N}${jEun(N)} ${a}${jGwa(a)} ${b}${jRo(b)} 가를 수 있어요.`),
+    SL(`s1-join-${N}-${a}`, `다시 모으면? ${SN(a)}${jGwa(a)} ${SN(b)}${jEul(b)} 모으면 ${SN(N)}!`, `다시 모으면? ${a}${jGwa(a)} ${b}${jEul(b)} 모으면 ${N}!`)]; },
+  2: ({ a, b }) => { const N = a + b; return [
+    SL(`s2-meet-${a}-${b}`, `파란 차 ${SD(a)}와 초록 차 ${SD(b)}가 모이면 ${SD(N)}!`, `파란 차 ${a}대와 초록 차 ${b}대가 모이면 ${N}대!`),
+    SL(`s2-add-${a}-${b}`, `${SN(a)} 더하기 ${SN(b)}${jEun(b)} ${SN(N)}.`, `${a} 더하기 ${b}${jEun(b)} ${N}.`),
+    SL(`s2-subg-${a}-${b}`, `${SD(N)}에서 초록 차 ${SD(b)}가 떠나면? ${SD(a)}가 남아요.`, `${N}대에서 초록 차 ${b}대가 떠나면? ${a}대가 남아요.`),
+    SL(`s2-subb-${a}-${b}`, `파란 차 ${SD(a)}가 떠나면? ${SD(b)}가 남아요.`, `파란 차 ${a}대가 떠나면? ${b}대가 남아요.`),
+    SL('s2-family', '세 식은 한 가족이에요!')]; },
+  3: ({ X, Y }) => { const D = X - Y; return [
+    SL(`s3-q-${X}-${Y}`, `빨간 차 ${SD(X)}, 파란 차 ${SD(Y)}. 몇 대 더 많을까?`, `빨간 차 ${X}대, 파란 차 ${Y}대. 몇 대 더 많을까?`),
+    SL('s3-pair', '한 대씩 짝을 지어 봐요.'),
+    SL('s3-count', '짝이 없는 빨간 차를 세어 봐요.'),
+    SL(`s3-ans-${X}-${Y}`, `빨간 차가 ${SD(D)} 더 많아요! ${SN(X)} 빼기 ${SN(Y)}${jEun(Y)} ${SN(D)}.`, `빨간 차가 ${D}대 더 많아요! ${X} 빼기 ${Y}${jEun(Y)} ${D}.`)]; },
+  4: ({ N }) => { const r = N - 10; return [
+    SL(`s4-all-${N}`, `자동차가 모두 ${SD(N)} 있어요.`, `자동차가 모두 ${N}대 있어요.`),
+    SL('s4-park', '열 대를 주차장에 한 묶음으로 넣어 볼까?', '10대를 주차장에 한 묶음으로 넣어 볼까?'),
+    SL(`s4-ans-${N}`, `십 묶음 하나와 ${SD(r)}. ${SN(N)}${jEun(N)} 십 더하기 ${SN(r)}${jIeyo(r)}!`, `10 묶음 하나와 ${r}대. ${N}${jEun(N)} 10 더하기 ${r}${jIeyo(r)}!`)]; },
+  5: ({ a, b }) => { const n = 10 - a, r = b - n, t = a + b; return [
+    SL(`s5-q-${a}-${b}`, `${SN(a)} 더하기 ${SN(b)}${jEun(b)} 얼마일까?`, `${a} 더하기 ${b}${jEun(b)} 얼마일까?`),
+    SL(`s5-split-${a}-${b}`, `${SN(b)}${jEul(b)} ${SN(n)}${jGwa(n)} ${SN(r)}${jRo(r)} 갈라요.`, `${b}${jEul(b)} ${n}${jGwa(n)} ${r}${jRo(r)} 갈라요.`),
+    SL(`s5-ten-${a}`, `${SN(a)} 더하기 ${SN(n)}${jEun(n)} 십!`, `${a} 더하기 ${n}${jEun(n)} 10!`),
+    SL(`s5-tr-${r}`, `십 더하기 ${SN(r)}${jEun(r)} ${SN(t)}.`, `10 더하기 ${r}${jEun(r)} ${t}.`),
+    SL(`s5-ans-${a}-${b}`, `그래서 ${SN(a)} 더하기 ${SN(b)}${jEun(b)} ${SN(t)}!`, `그래서 ${a} 더하기 ${b}${jEun(b)} ${t}!`)]; },
+};
+/* 숫자 범위: ① N 5~10, a 1~N-1  ② a·b 2~6, a+b ≤ 10  ③ 큰 수 5~7, 작은 수 2~큰 수-1  ④ N 11~19  ⑤ a 6~9, a+b 11~18 (b ≤ 9) */
+const STORY_SETS = {
+  1: () => { const o = []; for (let N = 5; N <= 10; N++) for (let a = 1; a < N; a++) o.push({ N, a }); return o; },
+  2: () => { const o = []; for (let a = 2; a <= 6; a++) for (let b = 2; b <= 6; b++) if (a + b <= 10) o.push({ a, b }); return o; },
+  3: () => { const o = []; for (let X = 5; X <= 7; X++) for (let Y = 2; Y < X; Y++) o.push({ X, Y }); return o; },
+  4: () => { const o = []; for (let N = 11; N <= 19; N++) o.push({ N }); return o; },
+  5: () => { const o = []; for (let a = 6; a <= 9; a++) for (let b = 11 - a; b <= Math.min(9, 18 - a); b++) o.push({ a, b }); return o; },
+};
+const STORY_ALL = () => { const m = new Map(); for (const k of [1, 2, 3, 4, 5]) for (const p of STORY_SETS[k]()) for (const l of STORY_LINES[k](p)) m.set(l[0], l[1]); return [...m]; };
+/* STORY-LINES-END */
+const STORY_T = ['', '가르기와 모으기', '더하기와 빼기는 한 가족', '몇 대 더 많을까?', '10 묶음', '10을 넘는 더하기'];
+const SC = { navy: '#3a4250', terra: '#d9826b', blue: '#6f9bc4', blueD: '#557ea6', sage: '#8fb79a', sageD: '#6f977c', gold: '#c9952f', lot: '#6b6a66', cell: '#7b7a75', yel: '#e3b75a', dash: '#c49a3f' };
+const st = { ep: [1, 2, 3, 4, 5].includes(STATE.story) ? STATE.story : 1, p: null, gen: 0, on: false, cars: [] };
+const SW = 324, SH = 262, BALOO = '"Baloo 2", sans-serif', JUA = 'Jua, sans-serif';
+/* 그리기 도구 */
+const sE = id => $('stStage').querySelector('#st-' + id);
+const sCar = (id, x, y, w, c, t, off = true) => `<g class="sc${off ? ' off' : ''}" id="st-${id}" style="transform:translate(${x}px,${y}px)"><use href="#p-${CAR_T[t]}" width="${w}" height="${w * 7 / 12}" style="--c:${CAR_C[c][0]};--d:${CAR_C[c][1]}"/></g>`;
+const sTxt = (cx, cy, txt, o = {}) => `<text class="mc"${o.id ? ` id="st-${o.id}"` : ''} x="${cx}" y="${cy}" data-cy="${cy}" text-anchor="middle" dominant-baseline="central" font-family='${o.fam || BALOO}' font-size="${o.size || 24}" font-weight="${o.w || 800}" fill="${o.fill || '#fff'}">${txt}</text>`;
+const sPill = (id, cx, cy, txt, bg, o = {}) => { const h = o.h || 38; return `<g class="sp off" id="st-${id}"><rect x="${cx - 40}" y="${cy - h / 2}" width="80" height="${h}" rx="${h / 2}" fill="${bg}"/>${sTxt(cx, cy, txt, o)}</g>`; };
+const sDot = (id, cx, cy, r, txt, bg, o = {}) => `<g class="sp${o.on ? '' : ' off'}" id="st-${id}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${bg}"/>${sTxt(cx, cy, txt, { size: o.size || r * 1.15, id: id + 't', fill: o.fill || '#fff' })}</g>`;
+/* 글자를 동그라미·알약 정중앙에: 실제 글자 모양의 위·아래(actualBoundingBox)를 재서 가운데로, 알약은 글자 폭에 맞춰요 */
+const sCtx = document.createElement('canvas').getContext('2d');
+const sFix = t => {
+  sCtx.font = `${t.getAttribute('font-weight')} ${t.getAttribute('font-size')}px ${t.getAttribute('font-family')}`;
+  const m = sCtx.measureText(t.textContent); if (!m.actualBoundingBoxAscent && !m.actualBoundingBoxDescent) return;
+  const cy = +t.dataset.cy; t.removeAttribute('dominant-baseline'); t.setAttribute('y', cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+  const g = t.parentNode, rc = g.querySelector && g.querySelector(':scope > rect');
+  if (rc && g.classList.contains('sp')) { const w = Math.max(+rc.getAttribute('height'), m.width + 30), cx = +t.getAttribute('x'); rc.setAttribute('width', w); rc.setAttribute('x', cx - w / 2); }
+};
+const sFixAll = () => $('stStage').querySelectorAll('text.mc').forEach(sFix);
+if (document.fonts) document.fonts.ready.then(() => { if (st.p) sFixAll(); });
+const sSet = (id, html, fill) => { const t = sE(id); if (!t) return; t.innerHTML = html; if (fill) t.setAttribute('fill', fill); sFix(t); };
+const sOn = (...ids) => ids.forEach(id => { const e = sE(id); if (e) e.classList.remove('off'); });
+const sOff = (...ids) => ids.forEach(id => { const e = sE(id); if (e) e.classList.add('off'); });
+const sMv = (id, x, y, ms) => { const e = sE(id); if (!e) return; if (ms) e.style.transitionDuration = `${ms}ms, .35s`; e.style.transform = `translate(${x}px,${y}px)`; };
+const sAt = ms => new Promise(r => setTimeout(r, RM.matches ? 0 : ms));
+const sSay = l => { $('stCap').textContent = l[2]; return speak([[`sounds/ko-story/${l[0]}.mp3`, l[1], 'ko-KR']]); };
+const sp = (t, c) => `<tspan fill="${c}">${t}</tspan>`;
+/* 편마다: draw(p) → SVG, play(p, ok, L) → 단계 진행 (ok() 가 false 면 멈춘 거예요) */
+const STORY = {
+  1: { pick: () => { const N = rnd(5, 10); return { N, a: rnd(1, N - 1) }; },
+    draw({ N, a }) {
+      const b = N - a, w = Math.min(42, (288 - (N - 1) * 4) / N), h = w * 7 / 12, stp = w + 4, x0 = (SW - (N * stp - 4)) / 2, y = 156;
+      st.geo = { x: i => x0 + i * stp, y };
+      const cars = mixCars(N);
+      return `<rect class="sp off" id="st-fa" x="${x0 - 18}" y="${y - 9}" width="${a * stp - 4 + 12}" height="${h + 18}" rx="10" fill="#dbe7f2"/>`
+        + `<rect class="sp off" id="st-fb" x="${x0 + a * stp + 6}" y="${y - 9}" width="${b * stp - 4 + 12}" height="${h + 18}" rx="10" fill="#e2efe0"/>`
+        + `<path class="sp off" id="st-ln" d="M148 58L108 90M176 58L216 90" stroke="${SC.navy}" stroke-width="3" stroke-linecap="round" fill="none"/>`
+        + sDot('n', 162, 40, 22, N, SC.navy) + sDot('a', 102, 106, 19, a, SC.blue) + sDot('b', 222, 106, 19, b, SC.sage)
+        + cars.map((p, i) => sCar('c' + i, x0 + i * stp, y, w, p.c, p.t)).join('')
+        + `<g class="sp off" id="st-lab">${sTxt(162, 226, `${sp('가르기', SC.navy).replace('<tspan', `<tspan font-family='${JUA}' font-weight='400'`)} ${N} → ${a}, ${b}`, { id: 'labt', size: 26, fill: SC.navy })}</g>`;
+    },
+    async play({ N, a }, ok, L) {
+      const b = N - a, g = st.geo;
+      sOn('n');
+      await Promise.all([sSay(L[0]), (async () => { for (let i = 0; i < N && ok(); i++) { sOn('c' + i); await sAt(90); } })()]); if (!ok()) return; await sAt(300);
+      await sSay(L[1]); if (!ok()) return; await sAt(200);
+      for (let i = 0; i < N; i++) sMv('c' + i, g.x(i) + (i < a ? -12 : 12), g.y);
+      sOn('fa', 'fb', 'ln', 'a', 'b', 'lab');
+      await Promise.all([sSay(L[2]), sAt(900)]); if (!ok()) return; await sAt(400);
+      for (let i = 0; i < N; i++) sMv('c' + i, g.x(i), g.y);
+      sOff('fa', 'fb');
+      sSet('labt', `${sp('모으기', SC.terra).replace('<tspan', `<tspan font-family='${JUA}' font-weight='400'`)} ${a}, ${b} → ${N}`, SC.terra);
+      await sSay(L[3]);
+    } },
+  2: { pick: () => { let a, b; do { a = rnd(2, 6); b = rnd(2, 6); } while (a + b > 10); return { a, b }; },
+    draw({ a, b }) {
+      const N = a + b, w = Math.min(42, (304 - (N - 1) * 4) / N), stp = w + 4, x0 = (SW - (N * stp - 4)) / 2, y = 190;
+      st.geo = { x: i => x0 + i * stp, y, a, N };
+      let h = '';
+      for (let i = 0; i < N; i++) h += sCar('c' + i, x0 + i * stp + (i < a ? -340 : 340), y, w, i < a ? 3 : 1, i % 5, false);
+      return `<rect x="8" y="${y + w * 7 / 12 + 3}" width="${SW - 16}" height="4" rx="2" fill="#ece4d4"/>` + h
+        + sPill('p1', 162, 30, `${a} + ${b} = ${N}`, SC.navy) + sPill('p2', 162, 78, `${N} − ${b} = ${a}`, SC.sageD) + sPill('p3', 162, 126, `${N} − ${a} = ${b}`, SC.blueD);
+    },
+    async play({ a, b }, ok, L) {   /* 다른 편보다 천천히 (약 17초) */
+      const g = st.geo, N = a + b, grp = (from, to, dx, ms) => { for (let i = from; i < to; i++) sMv('c' + i, g.x(i) + dx, g.y, ms); };
+      await sAt(200); if (!ok()) return;
+      grp(0, a, 0, 1100); setTimeout(() => ok() && grp(a, N, 0, 1100), RM.matches ? 0 : 300);
+      await Promise.all([sSay(L[0]), sAt(1600)]); if (!ok()) return; await sAt(400);
+      sOn('p1'); await sSay(L[1]); if (!ok()) return; await sAt(700);
+      grp(a, N, 340, 1000); await Promise.all([sSay(L[2]), sAt(1100)]); if (!ok()) return;
+      sOn('p2'); await sAt(600); if (!ok()) return; grp(a, N, 0, 1000); await sAt(1200); if (!ok()) return;
+      grp(0, a, -340, 1000); await Promise.all([sSay(L[3]), sAt(1100)]); if (!ok()) return;
+      sOn('p3'); await sAt(600); if (!ok()) return; grp(0, a, 0, 1000); await sAt(1200); if (!ok()) return;
+      ['p1', 'p2', 'p3'].forEach(id => sE(id).classList.add('pulse'));
+      await sSay(L[4]);
+    } },
+  3: { pick: () => { const X = rnd(5, 7); return { X, Y: rnd(2, X - 1) }; },
+    draw({ X, Y }) {
+      const w = 34, h = w * 7 / 12, stp = 42, x0 = (SW - (X * stp - 8)) / 2, yt = 66, yb = 150, D = X - Y;
+      let s = '';
+      for (let i = 0; i < Y; i++) { const cx = x0 + i * stp + w / 2; s += `<path class="sp off" id="st-l${i}" d="M${cx} ${yt + h + 5}V${yb - 5}" stroke="${SC.dash}" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>`; }
+      for (let i = Y; i < X; i++) { const x = x0 + i * stp; s += `<rect class="sp off" id="st-o${i}" x="${x - 4}" y="${yt - 4}" width="${w + 8}" height="${h + 8}" rx="7" fill="none" stroke="${SC.yel}" stroke-width="3"/>` + sDot('k' + i, x + w / 2, 42, 12, i - Y + 1, SC.yel, { fill: SC.navy, size: 16 }); }
+      for (let i = 0; i < X; i++) s += sCar('t' + i, x0 + i * stp, yt, w, 0, i % 5);
+      for (let i = 0; i < Y; i++) s += sCar('u' + i, x0 + i * stp, yb, w, 3, (i + 2) % 5);
+      return s + sPill('ans', 162, 222, `${D}대 더 많아요! ${X} − ${Y} = ${D}`, SC.terra, { fam: JUA, w: 400, size: 20, h: 40 });
+    },
+    async play({ X, Y }, ok, L) {
+      await Promise.all([sSay(L[0]), (async () => { for (let i = 0; i < X && ok(); i++) { sOn('t' + i); await sAt(110); } for (let i = 0; i < Y && ok(); i++) { sOn('u' + i); await sAt(110); } })()]); if (!ok()) return; await sAt(300);
+      await Promise.all([sSay(L[1]), (async () => { for (let i = 0; i < Y && ok(); i++) { sOn('l' + i); await sAt(380); } })()]); if (!ok()) return; await sAt(300);
+      await sSay(L[2]); if (!ok()) return;
+      const words = ['하나', '둘', '셋', '넷', '다섯'];
+      for (let i = Y; i < X; i++) { const k = i - Y + 1; sOn('o' + i, 'k' + i); $('stCap').textContent = `${L[2][2]} ${words.slice(0, k).join(', ')}`; await speak([KO(`num-${k}`, words[k - 1] + '!')]); if (!ok()) return; await sAt(200); }
+      await sAt(300); if (!ok()) return;
+      sOn('ans'); await sSay(L[3]);
+    } },
+  4: { pick: () => ({ N: rnd(11, 19) }),
+    draw({ N }) {
+      const r = N - 10, w = 26, h = w * 7 / 12, cw = 33.6, chh = 41.5, LX = 30, LY = 58;
+      const cell = j => ({ x: LX + 6 + (j % 5) * (cw + 5) + (cw - w) / 2, y: LY + 6 + Math.floor(j / 5) * (chh + 5) + (chh - h) / 2 });
+      const two = r >= 4, rows = two ? Math.ceil(r / 2) : r, gap = two ? 20 : 26;
+      const rest = k => ({ x: two ? 246 + (k % 2) * 34 : 263, y: 108 - (rows * gap - (gap - h)) / 2 + (two ? Math.floor(k / 2) : k) * gap });
+      st.geo = { cell, rest, r };
+      const cars = mixCars(N);
+      let lot = `<g class="sp off" id="st-lot"><rect x="${LX}" y="${LY}" width="200" height="100" rx="10" fill="${SC.lot}"/>`;
+      for (let j = 0; j < 10; j++) lot += `<rect x="${LX + 6 + (j % 5) * (cw + 5)}" y="${LY + 6 + Math.floor(j / 5) * (chh + 5)}" width="${cw}" height="${chh}" rx="5" fill="${SC.cell}"/>`;
+      lot += '</g>';
+      return lot + cars.map((p, i) => sCar('c' + i, 14 + (i % 10) * 30, i < 10 ? 196 : 226, w, p.c, p.t)).join('')
+        + sPill('n', 162, 26, N, SC.navy, { h: 36 })
+        + `<g class="sp off" id="st-ten">${sTxt(130, 196, '10', { size: 30, fill: SC.gold })}</g>`
+        + `<g class="sp off" id="st-plus">${sTxt(279, 196, `${sp('+', SC.navy)} ${sp(r, SC.blue)}`, { size: 30, fill: SC.navy })}</g>`;
+    },
+    async play({ N }, ok, L) {
+      const g = st.geo;
+      await Promise.all([sSay(L[0]), (async () => { for (let i = 0; i < N && ok(); i++) { sOn('c' + i); await sAt(80); } sOn('n'); })()]); if (!ok()) return; await sAt(300);
+      sOn('lot'); await sAt(300); if (!ok()) return;
+      await Promise.all([sSay(L[1]), (async () => { for (let j = 0; j < 10 && ok(); j++) { const c = g.cell(j); sMv('c' + j, c.x, c.y, 600); await sAt(280); } await sAt(500); })()]); if (!ok()) return;
+      for (let k = 0; k < g.r; k++) { const c = g.rest(k); sMv('c' + (10 + k), c.x, c.y, 600); await sAt(160); if (!ok()) return; }
+      await sAt(600); if (!ok()) return;
+      sOn('ten', 'plus'); await sSay(L[2]);
+    } },
+  5: { pick: () => { const a = rnd(6, 9); return { a, b: rnd(11 - a, Math.min(9, 18 - a)) }; },
+    draw({ a, b }) {
+      const n = 10 - a, r = b - n, w = 26, h = w * 7 / 12, cw = 33.6, chh = 39.5, LX = 40, LY = 56, y = 186;
+      const cell = j => ({ x: LX + 6 + (j % 5) * (cw + 5) + (cw - w) / 2, y: LY + 6 + Math.floor(j / 5) * (chh + 5) + (chh - h) / 2 });
+      const x0 = (SW - (b * 31 - 5)) / 2, xs = (SW - (b * 31 - 5 + 24)) / 2, sx = i => xs + i * 31 + (i < n ? 0 : 24);
+      st.geo = { cell, sx, y };
+      let s = `<rect x="${LX}" y="${LY}" width="200" height="96" rx="10" fill="${SC.lot}"/>`;
+      for (let j = 0; j < 10; j++) s += `<rect x="${LX + 6 + (j % 5) * (cw + 5)}" y="${LY + 6 + Math.floor(j / 5) * (chh + 5)}" width="${cw}" height="${chh}" rx="5" fill="${SC.cell}"/>`;
+      for (let i = 0; i < a; i++) { const c = cell(i); s += sCar('a' + i, c.x, c.y, w, 0, i % 5, false); }
+      s += `<rect class="sp off" id="st-box1" x="${xs - 6}" y="${y - 6}" width="${n * 31 - 5 + 12}" height="${h + 12}" rx="8" fill="none" stroke="${SC.blueD}" stroke-width="2" stroke-dasharray="5 4"/>`
+        + `<rect class="sp off" id="st-box2" x="${sx(n) - 6}" y="${y - 6}" width="${r * 31 - 5 + 12}" height="${h + 12}" rx="8" fill="none" stroke="${SC.blueD}" stroke-width="2" stroke-dasharray="5 4"/>`;
+      for (let i = 0; i < b; i++) s += sCar('b' + i, x0 + i * 31, y, w, 3, (i + 2) % 5, false);
+      return s + sDot('ca', 284, 104, 21, a, SC.terra, { on: 1, size: 24 }) + sDot('cb', 162, 234, 15, b, SC.blue, { on: 1, size: 18 })
+        + sDot('cn', xs + (n * 31 - 5) / 2, 234, 15, n, SC.blue, { size: 18 }) + sDot('cr', sx(n) + (r * 31 - 5) / 2, 234, 15, r, SC.blue, { size: 18 })
+        + sTxt(162, 28, '', { id: 'ex', size: 34, fill: SC.navy });
+    },
+    async play({ a, b }, ok, L) {
+      const n = 10 - a, r = b - n, t = a + b, g = st.geo;
+      sSet('ex', `${sp(a, SC.terra)} + ${sp(b, SC.blue)}`);
+      await sSay(L[0]); if (!ok()) return; await sAt(300);
+      for (let i = 0; i < b; i++) sMv('b' + i, g.sx(i), g.y, 700);
+      sOff('cb'); sOn('box1', 'box2', 'cn', 'cr');
+      sSet('ex', `${sp(a, SC.terra)} + ${sp(n, SC.blue)} + ${sp(r, SC.blue)}`);
+      await Promise.all([sSay(L[1]), sAt(900)]); if (!ok()) return; await sAt(300);
+      await Promise.all([sSay(L[2]), (async () => { sOff('box1', 'cn'); for (let i = 0; i < n && ok(); i++) { const c = g.cell(a + i); sMv('b' + i, c.x, c.y, 650); await sAt(320); } await sAt(450);
+        const ca = sE('ca'); if (ca) ca.querySelector('circle').setAttribute('fill', SC.gold); sSet('cat', '10'); })()]); if (!ok()) return; await sAt(400);
+      sSet('ex', `${sp(10, SC.gold)} + ${sp(r, SC.blue)}`);
+      await sSay(L[3]); if (!ok()) return; await sAt(400);
+      sSet('ex', `${sp(a, SC.terra)} + ${sp(b, SC.blue)} = ${sp(t, SC.navy)}`);
+      await sSay(L[4]);
+    } },
+};
+const sFitTitle = () => { const t = $('stTitle'); let f = 25; t.style.fontSize = f + 'px'; while (t.scrollWidth > t.clientWidth + 1 && f > 16) t.style.fontSize = --f + 'px'; };
+const storyStop = () => { st.gen++; if (st.on) { st.on = false; stopVoice(); } };
+const storyPlay = () => {   /* 그림을 처음 모습으로 그리고 처음부터 한 번 재생 */
+  storyStop();
+  const E = STORY[st.ep], g = st.gen, L = STORY_LINES[st.ep](st.p);
+  $('stStage').innerHTML = `<svg viewBox="0 0 ${SW} ${SH}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${E.draw(st.p)}</svg>`;
+  sFixAll(); sFitTitle(); $('stCap').textContent = '';
+  if ($('math').hidden || $('story').hidden) return;
+  st.on = true;
+  E.play(st.p, () => g === st.gen, L).then(() => { if (g === st.gen) st.on = false; });
+};
+const storyStart = () => {   /* 숫자를 새로 뽑아요 */
+  st.p = STORY[st.ep].pick();
+  $('stNo').textContent = `${st.ep} / 5`; $('stTitle').textContent = STORY_T[st.ep];
+  STORY_LINES[st.ep](st.p).forEach(l => load(`sounds/ko-story/${l[0]}.mp3`));   /* 이번 편 목소리를 미리 받아 무음을 잘라 둬요 */
+  storyPlay();
+};
+$('stAgain').addEventListener('click', storyStart);
+$('stNext').addEventListener('click', () => { st.ep = st.ep % 5 + 1; saveState({ story: st.ep }); storyStart(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) storyStop(); });
 const newQ = () => {
-  cancelAuto(); qGen++; qTimers.forEach(clearTimeout); qTimers = []; endMk(); endSub();
+  cancelAuto(); qGen++; qTimers.forEach(clearTimeout); qTimers = []; endMk(); endSub(); storyStop();
+  $('mcard').hidden = mode === 'story'; $('story').hidden = mode !== 'story';   /* 숫자 이야기는 따로 된 카드 */
+  if (mode === 'story') { storyStart(); return; }
   solved = false; hint = ''; guide('');
   const two = lvl === 2, ch = $('choices');
   let q = '', html = '', eq = '', wait = false;
@@ -1832,7 +2085,7 @@ $('choices').addEventListener('click', e => {
     if (mode === 'flash') flashShow(1500);   /* 한 번 더 보여 줘요 */
   }
 });
-const MATH_IDS = ['count', 'flash', 'add', 'sub', 'friend', 'on', 'make'];
+const MATH_IDS = ['count', 'flash', 'add', 'sub', 'friend', 'on', 'make', 'story'];
 const setMode = m => { mode = m; document.documentElement.dataset.mt = OLD_GAMES.includes(m) ? 'old' : 'iv'; };
 const setLvl = l => { lvl = l; };
 setMode(MATH_IDS.includes(STATE.mode) ? STATE.mode : mode);
@@ -2335,6 +2588,7 @@ const GAMES = {
     { id: 'friend', name: '10 친구', desc: '10이 되는 짝 찾기' },
     { id: 'on', name: '이어 세기', desc: '큰 수에서 이어서 세기' },
     { id: 'make', name: '10 만들기', desc: '주차장 꽉 채우고 더하기' },
+    { id: 'story', name: '숫자 이야기', desc: '움직이는 그림으로 수 알아보기' },
   ], levels: [{ n: 1, name: '1단계 · 한 자리' }, { n: 2, name: '2단계 · 20까지' }] },
 };
 const EN_PLAY = { cvc: { start() {}, stop() { micOff(); } }, match: { start: matchStart, stop: matchStop }, say: { start: sayStart, stop: sayStop },
@@ -2344,7 +2598,7 @@ const curView = () => !$('math').hidden ? 'math' : !$('korean').hidden ? 'korean
 const renderGameBtn = () => {
   const v = curView();
   $('gameName').textContent = v === 'math'
-    ? `${GAMES.math.list.find(g => g.id === mode).name} · ${lvl}단계`
+    ? (mode === 'story' ? '숫자 이야기' : `${GAMES.math.list.find(g => g.id === mode).name} · ${lvl}단계`)
     : (g => g.short || g.name)(GAMES[v].list.find(g => g.id === (v === 'korean' ? kg : eg)));
 };
 const showEnglishGame = id => {
@@ -2618,6 +2872,7 @@ const showTab = (view, quiet) => {
   if (view !== 'english') { micOff(); EN_PLAY[eg].stop(); }  /* 다른 탭으로 가면 마이크를 꺼요 */
   else EN_PLAY[eg].start();
   if (view !== 'korean') KO_PLAY[kg].stop(); else KO_PLAY[kg].start();
+  if (view !== 'math') storyStop(); else if (mode === 'story' && st.p) storyPlay();   /* 숫자 이야기: 떠나면 멈추고, 돌아오면 처음부터 */
   renderGameBtn();
   if (!quiet) stopVoice();
   if (auto) goNext(); /* 기다리던 문제는 바로 넘겨 둬요 */
