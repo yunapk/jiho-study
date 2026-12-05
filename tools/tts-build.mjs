@@ -88,8 +88,12 @@ const syl = (c, v) => String.fromCharCode(0xAC00 + (CHO.indexOf(c) * 21 + JUNG.i
 const kwords = [...html.matchAll(/\{k:'([가-힣]+)', id:'([a-z]+)'\}/g)].map(m => ({ k: m[1], id: m[2] }));
 const ksyls = [...new Set([...[...KC].flatMap(c => [...KV].map(v => syl(c, v))), ...kwords.flatMap(w => [...w.k])])];
 const KO_RATE = 0.9;
+// 2026-12-05: 글자 하나만 주면 목소리가 거의 안 나오거나(고 구 두 미 아 이 차 하 허 후 히, 자는 아주 작게) 길게 늘어져서(도오오) "도!"처럼 느낌표를 붙여 읽혀요 (부모 요청)
+const K_BANG = '고구두미차하허후히기도';
+// 아 이 자는 "!" 하나로도 소리가 안 나서 "!!"에 보통 속도(1)로 읽혀요
+const K_BANG2 = '아이자';
 const jobs = [
-  ...ksyls.map(ch => ({ file: `sounds/ko/k-${ch.charCodeAt(0).toString(16)}.mp3`, voice: KO_VOICE, text: ch, rate: KO_RATE })),
+  ...ksyls.map(ch => ({ file: `sounds/ko/k-${ch.charCodeAt(0).toString(16)}.mp3`, voice: KO_VOICE, text: K_BANG2.includes(ch) ? ch + '!!' : K_BANG.includes(ch) ? ch + '!' : ch, rate: K_BANG2.includes(ch) ? 1 : KO_RATE })),
   ...kwords.map(w => ({ file: `sounds/ko/kw-${w.id}.mp3`, voice: KO_VOICE, text: w.k, rate: KO_RATE })),
   ...KC_NAME.map((n, i) => ({ file: `sounds/ko/kj-${i}.mp3`, voice: KO_VOICE, text: n, rate: KO_RATE })),
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
