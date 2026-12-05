@@ -80,22 +80,28 @@ const SAY_RATE = 0.85, SAY_SLOW = 0.85 * 0.75;
 const sayId = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const sentences = [...html.matchAll(/\{lv:\d, t:'([^']+)'/g)].map(m => m[1]);
 const sayText = t => t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.');
-// 가나다 기찻길(2026-12-05): 글자(자음 10 × 모음 5 + 낱말 글자) k-<글자 코드 16진수>, 낱말 kw-<id>, 자음 이름 kj-<0~9>
-// 낱말은 index.html 의 {k:'나무', id:'namu'} 를 읽어요
+// 가나다 기찻길(2026-12-05): 글자 k-<글자 코드 16진수>(자음 10 × 모음 5 + 낱말 글자 + 받침 뺀 글자 + 2단계 듣고 고르기 K_SETS2), 낱말 kw-<id>
+// 낱말은 index.html 의 {k:'나무', id:'namu'} 를 읽어요 (1단계 KWORDS + 2단계 KWORDS2). 글자 합체의 자음 이름(kj-*)은 2026-12-05에 지웠어요
 const KC = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅎ', KV = 'ㅏㅓㅗㅜㅣ', CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
-const KC_NAME = ['기역', '니은', '디귿', '리을', '미음', '비읍', '시옷', '이응', '지읒', '히읗'];
 const syl = (c, v) => String.fromCharCode(0xAC00 + (CHO.indexOf(c) * 21 + JUNG.indexOf(v)) * 28);
 const kwords = [...html.matchAll(/\{k:'([가-힣]+)', id:'([a-z]+)'\}/g)].map(m => ({ k: m[1], id: m[2] }));
-const ksyls = [...new Set([...[...KC].flatMap(c => [...KV].map(v => syl(c, v))), ...kwords.flatMap(w => [...w.k])])];
+const bare = ch => String.fromCharCode(ch.charCodeAt(0) - (ch.charCodeAt(0) - 0xAC00) % 28);   // 받침 뺀 글자 (낱말 기차 2단계의 헷갈리는 칸)
+const ksets = [...(html.match(/const K_SETS2 = \[([^\]]*)\]/) || ['', ''])[1].matchAll(/'([가-힣]+)'/g)].map(m => m[1]);
+const ksyls = [...new Set([...[...KC].flatMap(c => [...KV].map(v => syl(c, v))), ...kwords.flatMap(w => [...w.k].flatMap(ch => [ch, bare(ch)])), ...ksets.join('')])];
+// 123 공사장 빼기(풍선, 2026-12-05): sounds/ko-math/ bal-have-N(2~20) "풍선이 열일곱 개 있는데", bal-fly-N(1~19) "아홉 개가 날아갔어.", bal-left
+const KNUM = n => n === 20 ? '스무' : (n >= 10 ? '열' : '') + ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉'][n % 10];
+const KOM = { 'bal-left': '그럼 몇 개가 남았을까?' };
+for (let n = 2; n <= 20; n++) KOM[`bal-have-${n}`] = `풍선이 ${KNUM(n)} 개 있는데`;
+for (let n = 1; n <= 19; n++) KOM[`bal-fly-${n}`] = `${KNUM(n)} 개가 날아갔어.`;
 const KO_RATE = 0.9;
 // 2026-12-05: 글자 하나만 주면 목소리가 거의 안 나오거나(고 구 두 미 아 이 차 하 허 후 히, 자는 아주 작게) 길게 늘어져서(도오오) "도!"처럼 느낌표를 붙여 읽혀요 (부모 요청)
-const K_BANG = '고구두미차하허후히기도';
+const K_BANG = '고구두미차하허후히기도스여';
 // 아 이 자는 "!" 하나로도 소리가 안 나서 "!!"에 보통 속도(1)로 읽혀요
-const K_BANG2 = '아이자';
+const K_BANG2 = '아이자피';
 const jobs = [
   ...ksyls.map(ch => ({ file: `sounds/ko/k-${ch.charCodeAt(0).toString(16)}.mp3`, voice: KO_VOICE, text: K_BANG2.includes(ch) ? ch + '!!' : K_BANG.includes(ch) ? ch + '!' : ch, rate: K_BANG2.includes(ch) ? 1 : KO_RATE })),
   ...kwords.map(w => ({ file: `sounds/ko/kw-${w.id}.mp3`, voice: KO_VOICE, text: w.k, rate: KO_RATE })),
-  ...KC_NAME.map((n, i) => ({ file: `sounds/ko/kj-${i}.mp3`, voice: KO_VOICE, text: n, rate: KO_RATE })),
+  ...Object.entries(KOM).map(([id, text]) => ({ file: `sounds/ko-math/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...words.map(w => ({ file: `sounds/en/${w}.mp3`, voice: EN_VOICE, text: w[0].toUpperCase() + w.slice(1) + '.', rate: EN_RATE })),
   ...sentences.flatMap(t => [
@@ -104,6 +110,7 @@ const jobs = [
   ]),
 ];
 mkdirSync(join(ROOT, 'sounds', 'ko'), { recursive: true });
+mkdirSync(join(ROOT, 'sounds', 'ko-math'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'en'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'say'), { recursive: true });
 let made = 0, skipped = 0, failed = 0;
