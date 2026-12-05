@@ -1198,7 +1198,7 @@ let enCheer = 0;
 /* 페이지가 열릴 때 모두 미리 불러 둬요 */
 [...PRAISE, ...EN_CHEER].forEach(p => load(KO(p[0])[0]));
 for (let n = 0; n <= 29; n++) load(KO('num-' + n)[0]);
-['retry-count', 'retry-again', 'retry-try', 'house-done', 'mk-1', 'mk-2', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
+['retry-count', 'retry-again', 'retry-try', 'house-done', 'mk-1', 'mk-2', 'friend-q', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
 [...WORDS, ...MATCH, ...XW, ...VW].forEach(w => load(EN(w.w)[0]));
 Object.values(SOUNDS).forEach(load);
 const playLetter = ch => {
@@ -1724,6 +1724,7 @@ const newQ = () => {
   $('mksteps').hidden = mode !== 'make'; ch.classList.remove('hide');
   if (mode === 'make') mkStep(1);
   if (mode === 'sub') subStart();
+  if (mode === 'friend' && !$('math').hidden) speak([KO('friend-q', '몇 대가 더 들어갈 수 있을까?')]);   /* 10 친구: 질문을 목소리로 (2026-12-05) */
 };
 /* ---------- 10 만들기 (2단계, 2026-12-05): ① 차를 넣어서 주차장 꽉 채우기 → ② 모두 몇 대? ----------
    ① 들어올 차를 빈칸으로 끌어서(또는 차 톡 → 빈칸 톡). 다 채우면 "열!"과 함께 ②.
