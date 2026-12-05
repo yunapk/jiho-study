@@ -747,6 +747,10 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .ltr svg{width:100%;height:100%;display:block;pointer-events:none}
 .ltr b{position:absolute;left:1%;top:1.1%;width:65.4%;height:72.7%;display:grid;place-items:center;color:#fff;font:800 min(56px,54cqw)/1 "Nunito",sans-serif;pointer-events:none}
 .ltr.gone{visibility:hidden}
+/* 2026-12-06: 글자는 실제 잉크 모양으로 짐칸 정중앙에(--dy, inkDy), 짐칸 가운데(트럭 폭의 35/104)가 빈칸 가운데와 맞도록 트럭 줄은 오른쪽, 빈칸 줄은 왼쪽으로 반씩 */
+.ltr b span,.tslot span{display:block;transform:translateY(var(--dy,0em))}
+.ltr{translate:8.2% 0}
+.tslot{translate:-8.2% 0}
 .eq2.one{font-size:22px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.etile.no,.blk.no,.ltr.bad{animation:none}}
 </style>
@@ -2775,6 +2779,20 @@ const makeDrag = o => {   /* o: board, item(선택자), slots() 빈 칸들(순�
   o.board.addEventListener('touchstart', e => { if (e.target.closest(o.item)) e.preventDefault(); }, { passive: false });
 };
 /* 글자 트럭: 단어를 듣고, 글자 트럭 3대(2026-12-06 헷갈리는 트럭은 뺐어요)를 주차 빈칸 3개에 순서대로. 끌어서 놓거나 트럭 톡(다음 빈칸으로) */
+/* 글자 잉크 가운데 맞추기: line-height 1 상자의 가운데(0.5em)와 글자 실제 모양의 가운데 차이(em) */
+const inkCache = new Map();
+const inkDy = l => {
+  if (inkCache.has(l)) return inkCache.get(l);
+  let dy = 0;
+  try {
+    const c = (inkDy.c ||= document.createElement('canvas').getContext('2d')); c.font = '800 100px Nunito';
+    const m = c.measureText(l), FA = m.fontBoundingBoxAscent, FD = m.fontBoundingBoxDescent;
+    if (FA > 0) { const base = (100 - (FA + FD)) / 2 + FA; dy = +((50 - base + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2) / 100).toFixed(3); }
+  } catch(e) {}
+  inkCache.set(l, dy); return dy;
+};
+const inkFix = (document.fonts ? document.fonts.load('800 100px Nunito') : Promise.resolve()).catch(() => {}).then(() => { inkCache.clear(); });
+const inkApply = root => root.querySelectorAll('.ltr b span, .tslot span').forEach(x => x.style.setProperty('--dy', inkDy(x.textContent) + 'em'));
 const TRUCK_C = [3, 0, 1, 2];   /* 더스티 블루 · 테라코타 · 세이지 · 머스터드 (CAR_C) */
 const tk = { w: null, busy: false, filled: 0 };
 const truckNew = () => {
@@ -2782,7 +2800,8 @@ const truckNew = () => {
   const cols = shuffle([...TRUCK_C]);
   $('truckPic').innerHTML = picHTML(w);
   $('tslots').innerHTML = [0, 1, 2].map(i => `<button class="tslot" data-i="${i}" aria-label="${i + 1}번째 빈칸"></button>`).join('');
-  $('trucks').innerHTML = (() => { let o, n = 0; do o = shuffle([...w]); while (o.join('') === w && ++n < 9); return o; })().map((l, i) => `<button class="ltr en" data-l="${l}" aria-label="${l} 트럭"><svg style="--c:${CAR_C[cols[i]][0]};--d:${CAR_C[cols[i]][1]}" aria-hidden="true"><use width="100%" height="100%" href="#p-ltruck"/></svg><b>${l}</b></button>`).join('');
+  inkFix.then(() => inkApply($('truck')));
+  $('trucks').innerHTML = (() => { let o, n = 0; do o = shuffle([...w]); while (o.join('') === w && ++n < 9); return o; })().map((l, i) => `<button class="ltr en" data-l="${l}" aria-label="${l} 트럭"><svg style="--c:${CAR_C[cols[i]][0]};--d:${CAR_C[cols[i]][1]}" aria-hidden="true"><use width="100%" height="100%" href="#p-ltruck"/></svg><b><span style="--dy:${inkDy(l)}em">${l}</span></b></button>`).join('');
   efb('truckFb', '트럭을 빈칸으로 끌어서 주차해요');
   if (!$('truck').hidden) speak([EN(w)]);
 };
@@ -2796,7 +2815,7 @@ const park = (t, slot) => {
     return;
   }
   t.style.transition = 'none'; t.style.transform = ''; t.classList.add('gone'); void t.offsetWidth; t.style.transition = '';
-  slot.classList.add('on'); slot.textContent = t.dataset.l;
+  slot.classList.add('on'); slot.innerHTML = `<span style="--dy:${inkDy(t.dataset.l)}em">${t.dataset.l}</span>`;
   if (++tk.filled < 3) { stopVoice(); playLetter(t.dataset.l); return; }
   tk.busy = true; stopVoice();
   $('trucks').querySelectorAll('.ltr').forEach(x => { if (!x.classList.contains('gone')) x.classList.add('gone'); });
