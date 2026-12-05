@@ -1940,10 +1940,12 @@ const STORY_LINES = {
     SL(`s2-meet-${a}-${b}`, `파란 차 ${SD(a)}와 초록 차 ${SD(b)}가 모이면 ${SD(N)}!`, `파란 차 ${a}대와 초록 차 ${b}대가 모이면 ${N}대!`),
     SL(`s2-add-${a}-${b}`, `${SN(a)} 더하기 ${SN(b)}${jEun(b)} ${SN(N)}.`, `${a} 더하기 ${b}${jEun(b)} ${N}.`),
     SL(`s2-subg-${a}-${b}`, `${SD(N)}에서 초록 차 ${SD(b)}가 떠나면? ${SD(a)}가 남아요.`, `${N}대에서 초록 차 ${b}대가 떠나면? ${a}대가 남아요.`),
+    SL(`s2-subgeq-${a}-${b}`, `${SN(N)} 빼기 ${SN(b)}${jEun(b)} ${SN(a)}!`, `${N} 빼기 ${b}${jEun(b)} ${a}!`),
     SL(`s2-subb-${a}-${b}`, `파란 차 ${SD(a)}가 떠나면? ${SD(b)}가 남아요.`, `파란 차 ${a}대가 떠나면? ${b}대가 남아요.`),
+    SL(`s2-subbeq-${a}-${b}`, `${SN(N)} 빼기 ${SN(a)}${jEun(a)} ${SN(b)}!`, `${N} 빼기 ${a}${jEun(a)} ${b}!`),
     SL('s2-family', '세 식은 한 가족이에요!')]; },
   3: ({ X, Y }) => { const D = X - Y; return [
-    SL(`s3-q-${X}-${Y}`, `빨간 차 ${SD(X)}, 파란 차 ${SD(Y)}. 몇 대 더 많을까?`, `빨간 차 ${X}대, 파란 차 ${Y}대. 몇 대 더 많을까?`),
+    SL(`s3-q2-${X}-${Y}`, `빨간 차 ${SD(X)}, 파란 차 ${SD(Y)}. 빨간 차가 몇 대 더 많을까?`, `빨간 차 ${X}대, 파란 차 ${Y}대. 빨간 차가 몇 대 더 많을까?`),
     SL('s3-pair', '한 대씩 짝을 지어 봐요.'),
     SL('s3-count', '짝이 없는 빨간 차를 세어 봐요.'),
     SL(`s3-ans-${X}-${Y}`, `빨간 차가 ${SD(D)} 더 많아요! ${SN(X)} 빼기 ${SN(Y)}${jEun(Y)} ${SN(D)}.`, `빨간 차가 ${D}대 더 많아요! ${X} 빼기 ${Y}${jEun(Y)} ${D}.`)]; },
@@ -2040,11 +2042,11 @@ const STORY = {
       await Promise.all([sSay(L[0]), sAt(1600)]); if (!ok()) return; await sAt(400);
       sOn('p1'); await sSay(L[1]); if (!ok()) return; await sAt(700);
       grp(a, N, 340, 1000); await Promise.all([sSay(L[2]), sAt(1100)]); if (!ok()) return;
-      sOn('p2'); await sAt(600); if (!ok()) return; grp(a, N, 0, 1000); await sAt(1200); if (!ok()) return;
-      grp(0, a, -340, 1000); await Promise.all([sSay(L[3]), sAt(1100)]); if (!ok()) return;
-      sOn('p3'); await sAt(600); if (!ok()) return; grp(0, a, 0, 1000); await sAt(1200); if (!ok()) return;
+      sOn('p2'); await sSay(L[3]); if (!ok()) return; await sAt(300); if (!ok()) return; grp(a, N, 0, 1000); await sAt(1200); if (!ok()) return;
+      grp(0, a, -340, 1000); await Promise.all([sSay(L[4]), sAt(1100)]); if (!ok()) return;
+      sOn('p3'); await sSay(L[5]); if (!ok()) return; await sAt(300); if (!ok()) return; grp(0, a, 0, 1000); await sAt(1200); if (!ok()) return;
       ['p1', 'p2', 'p3'].forEach(id => sE(id).classList.add('pulse'));
-      await sSay(L[4]);
+      await sSay(L[6]);
     } },
   3: { pick: () => { const X = rnd(5, 7); return { X, Y: rnd(2, X - 1) }; },
     draw({ X, Y }) {
