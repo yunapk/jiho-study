@@ -85,6 +85,11 @@ const KNUM = n => n === 20 ? '스무' : (n >= 10 ? '열' : '') + ['', '한', '�
 const KOM = { 'bal-left': '그럼 몇 개가 남았을까?' };
 for (let n = 2; n <= 20; n++) KOM[`bal-have-${n}`] = `풍선이 ${KNUM(n)} 개 있는데`;
 for (let n = 1; n <= 19; n++) KOM[`bal-fly-${n}`] = `${KNUM(n)} 개가 날아갔어.`;
+// 규칙 찾기(2026-12-05): sounds/ko-pattern/ — 색 이름(c-), "빨간" 꼴(a-), 차 이름(k-), 질문·칭찬 말. 페이지가 낱말을 0.35초 사이로 이어 읽어요
+const KOP = { 'q-next': '다음엔 어떤 차가 올까?', 'q-gap': '빈자리에 어떤 차가 들어갈까?', go: '빵빵! 규칙대로 출발!', again: '다시 들어 볼까?', what: '뭘까?',
+  'c-red': '빨강', 'c-blue': '파랑', 'c-yellow': '노랑', 'c-green': '초록', 'c-pink': '분홍',
+  'a-red': '빨간', 'a-blue': '파란', 'a-yellow': '노란', 'a-green': '초록', 'a-pink': '분홍',
+  'k-sedan': '승용차', 'k-truck': '트럭', 'k-bus': '버스', 'k-taxi': '택시', 'k-fire': '소방차', 'k-police': '경찰차', 'k-amb': '구급차' };
 const KO_RATE = 0.9;
 // 2026-12-05: 글자 하나만 주면 목소리가 거의 안 나오거나(고 구 두 미 아 이 차 하 허 후 히, 자는 아주 작게) 길게 늘어져서(도오오) "도!"처럼 느낌표를 붙여 읽혀요 (부모 요청)
 const K_BANG = '고구두미차하허후히기도스여햄';
@@ -97,6 +102,7 @@ const jobs = [
   ...GOT.map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...Object.entries(KOM).map(([id, text]) => ({ file: `sounds/ko-math/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...STORY.map(([id, text]) => ({ file: `sounds/ko-story/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
+  ...Object.entries(KOP).map(([id, text]) => ({ file: `sounds/ko-pattern/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...words.map(w => ({ file: `sounds/en/${w}.mp3`, voice: EN_VOICE, text: w[0].toUpperCase() + w.slice(1) + '.', rate: EN_RATE })),
   ...sentences.flatMap(t => [
@@ -107,6 +113,7 @@ const jobs = [
 mkdirSync(join(ROOT, 'sounds', 'ko'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'ko-math'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'ko-story'), { recursive: true });
+mkdirSync(join(ROOT, 'sounds', 'ko-pattern'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'en'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'say'), { recursive: true });
 let made = 0, skipped = 0, failed = 0;
