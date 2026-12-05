@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지호의 놀이 공부방</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@700;800;900&family=Jua&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 6살 아이에게 다정하고 신나는 놀이방. 글자는 적게, 그림과 버튼은 크게.
    IDEA: 손에 쥐는 나무 글자 블록과 색깔 구슬 — 누르면 소리가 나는 장난감.
    PICTURE: 큰 단어 그림 + 글자 블록 한 줄 / 수학은 철판 위의 자동차 줄.
    COLOUR and TYPE: ABC 도로 = 하늘 #2f7fd8 머리·도로, 자음 블록 #CFE8FF(그림자 #9CC7EE), 모음 블록 #FFDCE5(그림자 #F0AFC0), 블록 글자 #2B3445, 듣기 중 단어 뒤 연한 무지개.
-     123 공사장 = 검정 #1f1e1b 머리·노란 제목, 검정·노랑 줄무늬, 볼트 박힌 노란 철판 버튼, 베이지 바탕. Baloo 2(영어) + Jua(한글).
+     123 공사장 = 검정 #1f1e1b 머리·노란 제목, 검정·노랑 줄무늬, 볼트 박힌 노란 철판 버튼, 베이지 바탕. Nunito(영어) + Baloo 2(숫자) + Jua(한글).
    LAYOUT: 위에 탭 두 개(ABC 도로·123 공사장), 탭에 따라 머리 부분(html[data-tab=en|ma])이 바뀜, 아래로 한 칼럼, 휴대폰 기준. */
 :root{color-scheme:light dark;--bg:light-dark(#eaf4ff,#0f1b2d);--panel:light-dark(#ffffff,#18283f);--ink:light-dark(#17263b,#eef4ff);--soft:light-dark(#5b6b80,#a9b8cc);--sky:#2f7fd8;--sun:#ffc93c;--sunD:#e0a412;--tom:#ff6b4a;--leaf:#2fae6a;--line:light-dark(#d6e3f2,#2a3d58)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -19,7 +19,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Jua","Baloo 2",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
-.en{font-family:"Baloo 2","Jua",system-ui,sans-serif}
+.en{font-family:"Nunito","Jua",system-ui,sans-serif}
+.word.en,.eword.en{font-weight:900}   /* 아주 큰 영어 글자는 Nunito 900 */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,7 +37,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
     <symbol id="m-cot" viewBox="0 0 100 100"><g fill="none" stroke="#2B3445" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="58" width="68" height="14" rx="3" fill="#D3ECFF"/><path d="M30 58Q30 50 40 50Q50 50 50 58" fill="#FFDCE5"/><rect x="10" y="26" width="9" height="64" rx="3" fill="#e8c08a"/><rect x="81" y="26" width="9" height="64" rx="3" fill="#e8c08a"/><path d="M19 34H81M19 76H81" stroke-width="5" stroke="#c9995f"/><path d="M19 34H81M19 76H81"/><path d="M30 36V74M42 36V48M54 36V48M66 36V74" stroke="#c9995f" stroke-width="3.5"/><circle cx="14.5" cy="24" r="5" fill="#e8c08a"/><circle cx="85.5" cy="24" r="5" fill="#e8c08a"/></g></symbol>
     <symbol id="m-cap" viewBox="0 0 100 100"><g fill="none" stroke="#2B3445" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M64 64Q88 60 96 70Q90 76 62 74Z" fill="#1d5ea8"/><path d="M12 66Q10 30 44 26Q74 26 74 66Z" fill="#2f7fd8"/><path d="M44 26Q36 44 40 66M44 26Q58 42 58 66" stroke="#1d5ea8"/><path d="M12 66H74"/><circle cx="44" cy="25" r="4" fill="#1d5ea8"/></g></symbol>
     <symbol id="m-fin" viewBox="0 0 100 100"><g fill="none" stroke="#2B3445" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M36 46Q40 18 66 24Q60 34 62 46Z" fill="#ef6f3c"/><path d="M80 58L97 44V76Z" fill="#FFC98F"/><ellipse cx="50" cy="60" rx="34" ry="19" fill="#FFE6C7"/><path d="M44 78L52 88L58 77" fill="#FFC98F"/><circle cx="30" cy="55" r="3.5" fill="#2B3445"/><path d="M22 66Q27 69 32 67"/></g></symbol>
-    <symbol id="p-ltruck" viewBox="0 0 120 76"><rect x="3" y="4" width="76" height="50" rx="7" fill="var(--c)"/><path d="M82 54V26Q82 22 86 22H97Q101 22 104 26L116 40V51Q116 54 113 54Z" fill="var(--d)"/><path d="M89 27H97L104 38H89Z" fill="#fff"/><circle cx="24" cy="62" r="10" fill="#3a4250"/><circle cx="24" cy="62" r="4" fill="#fff"/><circle cx="98" cy="62" r="10" fill="#3a4250"/><circle cx="98" cy="62" r="4" fill="#fff"/></symbol>
+    <symbol id="p-ltruck" viewBox="0 0 104 88"><rect x="1" y="1" width="68" height="64" rx="10" fill="var(--c)"/><rect x="66" y="56" width="8" height="8" fill="var(--d)"/><path d="M72 65V32Q72 26 78 26H88Q92 26 95 30L102 42V61Q102 65 98 65Z" fill="var(--d)"/><path d="M78 32H88L94 43H78Z" fill="#fff"/><circle cx="22" cy="75" r="12" fill="#3a4250"/><circle cx="22" cy="75" r="4.5" fill="#fff"/><circle cx="87" cy="75" r="12" fill="#3a4250"/><circle cx="87" cy="75" r="4.5" fill="#fff"/></symbol>
     <!-- 가나다 기찻길 (2026-12-05): 낱말 그림 km-<id>(테두리 없는 플랫), 기차 칸·빈 칸·기관차·역 -->
     <symbol id="km-namu" viewBox="0 0 100 100"><ellipse cx="50" cy="89" rx="26" ry="4" fill="#e7e1d3"/><rect x="45" y="58" width="10" height="30" rx="3" fill="#a07a55"/><circle cx="32" cy="50" r="15" fill="#8fb79a"/><circle cx="68" cy="50" r="15" fill="#8fb79a"/><circle cx="50" cy="38" r="24" fill="#8fb79a"/><circle cx="42" cy="30" r="8" fill="#a6c8ae"/></symbol>
     <symbol id="km-bada" viewBox="0 0 100 100"><circle cx="72" cy="28" r="13" fill="#e3b75a"/><path d="M32 46L44 20V46Z" fill="#fbf8f2" stroke="#d9cfbb" stroke-width="1.5"/><path d="M22 46H54L49 54H27Z" fill="#d9826b"/><path d="M0 54Q12 46 24 54T48 54T72 54T96 54T120 54V94H0Z" fill="#6f9bc4"/><path d="M0 68Q12 60 24 68T48 68T72 68T96 68T120 68V94H0Z" fill="#557fa6"/></symbol>
@@ -569,15 +570,18 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .blk small{display:none}
 .hint{color:var(--soft);font-size:14px;margin:8px 0 0}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:12px}
+.acts.k1{grid-template-columns:1fr}
+#kBlocks .blk.hint{animation:gflash .7s ease-in-out 3}
+@media (prefers-reduced-motion:reduce){#kBlocks .blk.hint{animation:none}}
 .big{min-height:60px;border-radius:20px;font-size:21px;padding:10px;background:var(--sky);color:#fff;box-shadow:0 5px 0 #1d5ea8}
 .big.mic{background:linear-gradient(135deg,#6A7FDB,#5AA9D6,#43B8A6);color:#fff;box-shadow:0 5px 0 #3F7FA8} /* 말하기: 오로라 */
 .big.mic.live{animation:listen 1.3s ease-in-out infinite} /* 듣는 중: 부드럽게 커졌다 작아져요 */
 @media (prefers-reduced-motion:reduce){.big.mic.live{background:var(--tom);box-shadow:0 5px 0 #c9472b}} /* 움직임 대신 색만 */
 .big:disabled{opacity:.45}
 /* 듣기·말하기: 높이 52, 글씨 21 (아이콘은 글씨 크기에 비례) */
-#blend,#mic,#sayPlay,#sayMic,#hearAgain,#truckPlay,#kBlend,#kMic,#khAgain,#ktPlay{font-size:21px;min-height:52px;padding:6px;line-height:1.15}
-#blend::before,#mic::before,#sayPlay::before,#sayMic::before,#hearAgain::before,#truckPlay::before,#kBlend::before,#kMic::before,#khAgain::before,#ktPlay::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.32em;vertical-align:-.19em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
-#blend,#sayPlay,#hearAgain,#truckPlay,#kBlend,#khAgain,#ktPlay{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+#blend,#mic,#sayPlay,#sayMic,#hearAgain,#truckPlay,#kMic,#khAgain,#ktPlay{font-size:21px;min-height:52px;padding:6px;line-height:1.15}
+#blend::before,#mic::before,#sayPlay::before,#sayMic::before,#hearAgain::before,#truckPlay::before::before,#kMic::before,#khAgain::before,#ktPlay::before{content:"";display:inline-block;width:1.05em;height:1.05em;margin-right:.32em;vertical-align:-.19em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#blend,#sayPlay,#hearAgain,#truckPlay,#khAgain,#ktPlay{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 #mic,#sayMic,#kMic{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7' stroke='black' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
 @keyframes listen{50%{transform:scale(1.06)}}
 .fb{min-height:44px;margin-top:6px;font-size:22px}
@@ -733,15 +737,15 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .eword .gap.try{border-style:solid;border-color:#cfd5de;color:#9aa5b5}
 .eblocks{margin:0;gap:14px}
 .blk.ok{background:linear-gradient(90deg,#FFD6D6,#FFE6C7,#FFF6C2,#D9F5D3,#D3ECFF,#E3DBFF);box-shadow:0 7px 0 #d9c7e8}
-/* 글자 트럭: 주차 빈칸 3개 + 트럭 4대 */
-.tslots{display:flex;gap:10px;width:100%;justify-content:center;touch-action:none}
-.tslot{flex:0 1 94px;min-width:0;aspect-ratio:94/96;border-radius:16px;background:#f4f2ed;border:6px solid #6b6a66;outline:2px dashed #c9c3b6;outline-offset:-11px;display:grid;place-items:center;padding:0;font:800 52px/1 "Baloo 2",sans-serif;color:#2B3445}
+/* 글자 트럭 (2026-12-06): 주차 빈칸 3개 + 트럭 3대, 둘 다 104×88 */
+.tslots{display:flex;gap:6px;width:100%;justify-content:center;touch-action:none}
+.tslot{flex:0 1 104px;min-width:0;aspect-ratio:104/88;border-radius:14px;box-sizing:border-box;container-type:inline-size;background:#f4f2ed;border:6px solid #6b6a66;outline:2px dashed #c9c3b6;outline-offset:-11px;display:grid;place-items:center;padding:0;font:800 min(52px,50cqw)/1 "Nunito",sans-serif;color:#2B3445}
 .tslot.on{outline-color:transparent;background:linear-gradient(180deg,#fff,#f4f2ed)}
 .tslot.near{border-color:#e3b75a;outline-color:#e3b75a;box-shadow:0 0 0 4px rgba(227,183,90,.35),0 0 18px #e3b75a}
 .trucks{display:flex;width:100%;justify-content:center;gap:6px;touch-action:none}
-.ltr{position:relative;flex:0 1 100px;min-width:0;aspect-ratio:120/76;background:none;border:0;padding:0;container-type:inline-size;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .2s}
+.ltr{position:relative;flex:0 1 104px;min-width:0;aspect-ratio:104/88;background:none;border:0;padding:0;container-type:inline-size;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .2s}
 .ltr svg{width:100%;height:100%;display:block;pointer-events:none}
-.ltr b{position:absolute;left:2.5%;top:5%;width:63%;height:66%;display:grid;place-items:center;color:#fff;font:800 min(44px,52cqw)/1 "Baloo 2",sans-serif;pointer-events:none}
+.ltr b{position:absolute;left:1%;top:1.1%;width:65.4%;height:72.7%;display:grid;place-items:center;color:#fff;font:800 min(56px,54cqw)/1 "Nunito",sans-serif;pointer-events:none}
 .ltr.gone{visibility:hidden}
 .eq2.one{font-size:22px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.etile.no,.blk.no,.ltr.bad{animation:none}}
@@ -1039,9 +1043,9 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
     <div class="pic" id="kPic" aria-hidden="true"></div>
     <button class="word" id="kWord" aria-label="낱말 전체 듣기"></button>
     <div class="blocks" id="kBlocks"></div>
-    <p class="hint">글자를 하나씩 눌러 소리를 들어봐요</p>
+    <p class="hint" id="kHint">소리 내어 읽어 볼까?</p>
     <div class="fb" id="kFb" aria-live="polite"></div>
-    <div class="acts"><button class="big" id="kBlend">듣기</button><button class="big mic" id="kMic">말하기</button></div>
+    <div class="acts k1"><button class="big mic" id="kMic">말하기</button></div>
     <div class="wnav k3"><button class="big" id="kPrev">‹ 이전</button><button class="big" id="kMine" disabled>내 목소리</button><button class="big" id="kNext">다음 ›</button></div>
     <p class="srec" id="kRec" aria-live="polite"></p>
   </div>
@@ -1098,10 +1102,10 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   #korean .acts{padding-top:6px}
   #korean .wnav{margin-top:10px}
   #korean .mi{height:clamp(62px,10svh,90px)}
-  #korean #kBlend,#korean #kMic{font-size:21px;min-height:52px}
+  #korean #kMic{font-size:21px;min-height:52px}
   #korean .wnav .big{min-height:44px;font-size:18px}
   #korean .hint{margin-top:4px}
-  #blend,#mic,#sayPlay,#sayMic,#kBlend,#kMic{font-size:clamp(21px,3.6vw,28px);min-height:clamp(52px,8.5vw,68px)}
+  #blend,#mic,#sayPlay,#sayMic,#kMic{font-size:clamp(21px,3.6vw,28px);min-height:clamp(52px,8.5vw,68px)}
   .sent{font-size:clamp(46px,8vw,64px)}
   .sent.long{font-size:clamp(36px,6.4vw,50px)}
   .srow .big{min-height:clamp(46px,7vw,58px);font-size:clamp(18px,3vw,23px)}
@@ -2770,17 +2774,15 @@ const makeDrag = o => {   /* o: board, item(선택자), slots() 빈 칸들(순�
   document.addEventListener('touchmove', e => { if (d) e.preventDefault(); }, { passive: false });
   o.board.addEventListener('touchstart', e => { if (e.target.closest(o.item)) e.preventDefault(); }, { passive: false });
 };
-/* 글자 트럭: 단어를 듣고, 글자 트럭(정답 3 + 헷갈리는 1)을 주차 빈칸 3개에 순서대로. 끌어서 놓거나 트럭 톡(다음 빈칸으로) */
+/* 글자 트럭: 단어를 듣고, 글자 트럭 3대(2026-12-06 헷갈리는 트럭은 뺐어요)를 주차 빈칸 3개에 순서대로. 끌어서 놓거나 트럭 톡(다음 빈칸으로) */
 const TRUCK_C = [3, 0, 1, 2];   /* 더스티 블루 · 테라코타 · 세이지 · 머스터드 (CAR_C) */
 const tk = { w: null, busy: false, filled: 0 };
 const truckNew = () => {
   const w = tk.w = draw('truck', CVC_W); tk.busy = false; tk.filled = 0;
-  const pool = Math.random() < 0.5 ? [...VOWELS] : [...CONS];
-  const odd = pickFrom(pool, 1, x => [...w].every(y => !sameSnd(x, y)))[0] || pickFrom(CONS, 1, x => [...w].every(y => !sameSnd(x, y)))[0];
   const cols = shuffle([...TRUCK_C]);
   $('truckPic').innerHTML = picHTML(w);
   $('tslots').innerHTML = [0, 1, 2].map(i => `<button class="tslot" data-i="${i}" aria-label="${i + 1}번째 빈칸"></button>`).join('');
-  $('trucks').innerHTML = shuffle([...w, odd]).map((l, i) => `<button class="ltr en" data-l="${l}" aria-label="${l} 트럭"><svg style="--c:${CAR_C[cols[i]][0]};--d:${CAR_C[cols[i]][1]}" aria-hidden="true"><use width="100%" height="100%" href="#p-ltruck"/></svg><b>${l}</b></button>`).join('');
+  $('trucks').innerHTML = (() => { let o, n = 0; do o = shuffle([...w]); while (o.join('') === w && ++n < 9); return o; })().map((l, i) => `<button class="ltr en" data-l="${l}" aria-label="${l} 트럭"><svg style="--c:${CAR_C[cols[i]][0]};--d:${CAR_C[cols[i]][1]}" aria-hidden="true"><use width="100%" height="100%" href="#p-ltruck"/></svg><b>${l}</b></button>`).join('');
   efb('truckFb', '트럭을 빈칸으로 끌어서 주차해요');
   if (!$('truck').hidden) speak([EN(w)]);
 };
@@ -3202,6 +3204,10 @@ const playBlob = async (v, buf, ok) => {   /* 녹음 틀기: Web Audio 로 풀�
   }
 };
 $('kMine').addEventListener('click', async () => { if (!kVoice) return; micOff(); stopVoice(); const v = kVoice, g = ++kGen; const b = await playBlob(v, kBuf, () => g === kGen && kVoice === v); if (kVoice === v && b) kBuf = b; });
+/* 낱말 읽기 힌트 (2026-12-06): 듣기 버튼 없음. 글자 블록·낱말은 평소에 눌러도 소리가 안 나요.
+   같은 낱말에서 두 번 틀리면 블록이 반짝이며 힌트가 켜지고, 그때부터 블록을 누르면 그 글자 소리. 맞히면 낱말을 누르면 다시 들려요. 낱말이 바뀌면 꺼져요. */
+let kMiss = 0;
+const kHintOn = () => kMiss >= 2;
 const kCur = () => KWI[kseq[kdi]];
 const kRender = () => {
   const w = kCur();
@@ -3209,6 +3215,7 @@ const kRender = () => {
   $('kWord').textContent = w.k; $('kWord').classList.remove('on', 'ok');
   $('kBlocks').innerHTML = [...w.k].map((c, i) => `<button class="blk" data-i="${i}" aria-label="${c} 소리">${c}</button>`).join('');
   $('kFb').innerHTML = ''; $('kPrev').disabled = kdi === 0; kForget();
+  kMiss = 0; $('kHint').textContent = '소리 내어 읽어 볼까?';
 };
 const kGo = step => {
   micOff();
@@ -3219,9 +3226,9 @@ const kGo = step => {
   }
   saveState({ kseq, kdi }); kRender();
 };
-$('kBlocks').addEventListener('click', e => { const b = e.target.closest('.blk'); if (!b) return; flash(b); speak([KSYL(kCur().k[+b.dataset.i])]); });
+$('kBlocks').addEventListener('click', e => { const b = e.target.closest('.blk'); if (!b) return; flash(b); if (kHintOn()) speak([KSYL(kCur().k[+b.dataset.i])]); });
 const kSayWord = async () => { const wd = $('kWord'), keep = wd.classList.contains('ok'); wd.classList.add('on'); await speak([KWORD(kCur().id)]); if (!keep) wd.classList.remove('on'); };
-$('kWord').addEventListener('click', kSayWord); $('kBlend').addEventListener('click', kSayWord);
+$('kWord').addEventListener('click', () => { if ($('kWord').classList.contains('ok')) kSayWord(); });
 $('kPrev').addEventListener('click', () => kGo(-1)); $('kNext').addEventListener('click', () => kGo(1));
 const K_JOB = { btn: $('kMic'), label: '말하기', fb: $('kFb'), lang: 'ko-KR', record: true,
   recorded: blob => { if (K_JOB.for !== kseq[kdi]) return; kVoice = blob; kBuf = null; $('kMine').disabled = false; },
@@ -3231,10 +3238,13 @@ const K_JOB = { btn: $('kMic'), label: '말하기', fb: $('kFb'), lang: 'ko-KR',
     const p = pickPraise(), wd = $('kWord');
     wd.classList.add('on', 'ok');   /* 맞으면 낱말 뒤가 무지개 */
     $('kFb').innerHTML = `${p[1]} ${p[2]}<span class="heard">들은 말: ${esc(heard)}</span>`;
-    speak([KO(p[0], p[1])]);
+    speak([KWORD(kCur().id), KO(p[0], p[1])]);   /* 바른 소리로 낱말 한 번 → 칭찬 */
     if (!kDone.has(kCur().id)) { kDone.add(kCur().id); addStar(1); }
   },
-  miss: heard => { speak([KO('retry-again', '한 번 더 해보자!')]); $('kFb').innerHTML = `한 번 더 해보자! 🙂<span class="heard">들은 말: ${esc(heard)}</span>`; },
+  miss: heard => {
+    speak([KO('retry-again', '한 번 더 해보자!')]); $('kFb').innerHTML = `한 번 더 해보자! 🙂<span class="heard">들은 말: ${esc(heard)}</span>`;
+    if (++kMiss === 2) { $('kBlocks').querySelectorAll('.blk').forEach(b => { b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint'); }); $('kHint').textContent = '글자를 눌러 소리를 들어 봐요'; }
+  },
   none: () => { $('kFb').textContent = UNHEARD; } };
 $('kMic').addEventListener('click', () => { if (!sess) { $('kRec').textContent = ''; K_JOB.for = kseq[kdi]; } listen(K_JOB); });
 
