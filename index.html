@@ -904,6 +904,12 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .inc>.cars>.oc{flex:0 1 46px;min-width:0}
 .inc .oc{width:100%}
 .inc .oc.sel{outline:3px solid #d9826b;outline-offset:2px;border-radius:6px}
+/* 작은 안드로이드 화면(폭 370px 이하: 갤럭시 360×740, 폴드 접은 화면 344×882)에서만. 380×680(아이폰 듀오)은 그대로 (2026-12-06) */
+@media (max-width:370px){
+  .eq2.one{font-size:20px}
+  .inc>span{flex:none;font-size:14px}
+  .pend{word-break:keep-all;text-wrap:balance}
+}
 #lotA.pick .cell.dash{animation:pick 1s ease-in-out infinite alternate}
 @keyframes pick{to{background:#fbe3da}}
 @media (prefers-reduced-motion:reduce){#lotA.pick .cell.dash{animation:none;background:#fbe3da}}
