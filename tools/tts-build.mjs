@@ -80,7 +80,18 @@ const SAY_RATE = 0.85, SAY_SLOW = 0.85 * 0.75;
 const sayId = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const sentences = [...html.matchAll(/\{lv:\d, t:'([^']+)'/g)].map(m => m[1]);
 const sayText = t => t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.');
+// 가나다 기찻길(2026-12-05): 글자(자음 10 × 모음 5 + 낱말 글자) k-<글자 코드 16진수>, 낱말 kw-<id>, 자음 이름 kj-<0~9>
+// 낱말은 index.html 의 {k:'나무', id:'namu'} 를 읽어요
+const KC = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅎ', KV = 'ㅏㅓㅗㅜㅣ', CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+const KC_NAME = ['기역', '니은', '디귿', '리을', '미음', '비읍', '시옷', '이응', '지읒', '히읗'];
+const syl = (c, v) => String.fromCharCode(0xAC00 + (CHO.indexOf(c) * 21 + JUNG.indexOf(v)) * 28);
+const kwords = [...html.matchAll(/\{k:'([가-힣]+)', id:'([a-z]+)'\}/g)].map(m => ({ k: m[1], id: m[2] }));
+const ksyls = [...new Set([...[...KC].flatMap(c => [...KV].map(v => syl(c, v))), ...kwords.flatMap(w => [...w.k])])];
+const KO_RATE = 0.9;
 const jobs = [
+  ...ksyls.map(ch => ({ file: `sounds/ko/k-${ch.charCodeAt(0).toString(16)}.mp3`, voice: KO_VOICE, text: ch, rate: KO_RATE })),
+  ...kwords.map(w => ({ file: `sounds/ko/kw-${w.id}.mp3`, voice: KO_VOICE, text: w.k, rate: KO_RATE })),
+  ...KC_NAME.map((n, i) => ({ file: `sounds/ko/kj-${i}.mp3`, voice: KO_VOICE, text: n, rate: KO_RATE })),
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...words.map(w => ({ file: `sounds/en/${w}.mp3`, voice: EN_VOICE, text: w[0].toUpperCase() + w.slice(1) + '.', rate: EN_RATE })),
   ...sentences.flatMap(t => [
@@ -98,4 +109,4 @@ for (const j of jobs) {
   try { writeFileSync(out, await synth(key, j.voice, j.text, j.rate)); made++; console.log('만듦:', j.file, j.text); }
   catch (e) { failed++; console.error('실패:', j.file, e.message); }
 }
-console.log(`새로 만듦 ${made}, 이미 있음 ${skipped}, 실패 ${failed} (영어 단어 ${words.length}개, 문장 ${sentences.length}개)`);
+console.log(`새로 만듦 ${made}, 이미 있음 ${skipped}, 실패 ${failed} (영어 단어 ${words.length}개, 문장 ${sentences.length}개, 한글 글자 ${ksyls.length}개 · 낱말 ${kwords.length}개)`);
