@@ -62,7 +62,7 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 - 새로고침하면 마지막 게임(`jiho-state`의 `eg`)으로 열리고, 문제는 새로 내요.
 - **소리 듣고 고르기**(`hear`): 시작하면 단어를 읽어 줘요. 가운데 큰 스피커(누르면 다시)와 파란 "다시 듣기", 그림 3칸. 맞으면 칸이 연한 무지개, 나머지는 흐리게. 틀리면 고른 그림의 단어를 읽어 주고 칸이 흔들려요("그건 pen이에요. 다시 들어 볼까?"). 같은 묶음이 연달아 나오지 않아요.
   - 묶음(`LISTEN_SETS`, 모음만 다른 세 단어): pin·pen·**pan** / hat·hot·hut / cat·cut·**cot** / bug·big·bag / **cap**·cup·cop / fan·fun·**fin** (굵은 글씨는 새 단어, 부모 확인). 뺀 후보(셋째 그림이 어려움): ten·tin, map·mop, net·nut, dog·dig, top·tap, log·leg, bin·bun.
-- **첫소리 찾기**(`first`): 그림(누르면 단어 소리) + "□us"(첫 글자 자리 분홍 점선 #EDA3B8) + 연하늘 자음 블록 3개. 블록을 누르면 글자 소리(a~z 글자 소리 파일). 맞으면 글자 소리 → 빈칸이 채워지고 단어 → 칭찬. 틀리면 글자 소리와 흔들림.
+- **첫소리 찾기**(`first`): 새 문제가 나오면 "어떤 소리로 시작할까?"를 목소리로 읽어요(`sounds/ko/first-q.mp3`, 그 카드가 보일 때만, 2026-12-05). 그림(누르면 단어 소리) + "□us"(첫 글자 자리 분홍 점선 #EDA3B8) + 연하늘 자음 블록 3개. 블록을 누르면 글자 소리(a~z 글자 소리 파일). 맞으면 글자 소리 → 빈칸이 채워지고 단어 → 칭찬. 틀리면 글자 소리와 흔들림.
   - 같이 내지 않는 비슷한 소리(`SAME_SND`): c·k·q·g, b·p, d·t, f·v, m·n, s·z, g·j, w·r. 보기 자음은 b c d f g h j k l m n p r s t v w z(q·x 빼고).
 - **빠진 모음 채우기**(`vowel`): 그림 + "c□t" + 연분홍 모음 블록 3개. 오답 모음은 되도록 진짜 단어가 되는 것으로 골라요. 틀린 모음이 진짜 단어면 빈칸에 회색으로 잠깐 넣고 그 단어를 읽어 줘요("그건 cut이에요. 그림은 무슨 단어일까?"), 아니면 모음 소리만. 맞으면 단어 → 칭찬.
   - 소리만 있는 진짜 단어(`VW`, 34개): bad ban beg bet bid bit bud bun but dig dug fix fog hit hog lap men mop not pat peg pet pit rag ran rib rob rod tab tan tap tin tip wag. 진짜 단어 판단은 `REAL`(CVC 52 + XW + VW).

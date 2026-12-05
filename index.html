@@ -1198,7 +1198,7 @@ let enCheer = 0;
 /* 페이지가 열릴 때 모두 미리 불러 둬요 */
 [...PRAISE, ...EN_CHEER].forEach(p => load(KO(p[0])[0]));
 for (let n = 0; n <= 29; n++) load(KO('num-' + n)[0]);
-['retry-count', 'retry-again', 'retry-try', 'house-done', 'mk-1', 'mk-2', 'friend-q', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
+['retry-count', 'retry-again', 'retry-try', 'house-done', 'mk-1', 'mk-2', 'friend-q', 'first-q', ...GARAGE.map(g => 'garage-' + g.id)].forEach(id => load(KO(id)[0]));
 [...WORDS, ...MATCH, ...XW, ...VW].forEach(w => load(EN(w.w)[0]));
 Object.values(SOUNDS).forEach(load);
 const playLetter = ch => {
@@ -2192,6 +2192,7 @@ const firstNew = () => {
   $('firstWord').innerHTML = gapWord(w, 0);
   $('firstCh').innerHTML = shuffle([c, ...others]).map(x => `<button class="blk" data-c="${x}" aria-label="${x} 소리">${x}</button>`).join('');
   efb('firstFb', '글자를 누르면 소리도 들려요');
+  if (!$('first').hidden && !$('english').hidden) speak([KO('first-q', '어떤 소리로 시작할까?')]);   /* 질문을 목소리로 (2026-12-05) */
 };
 const vowelNew = () => {
   const w = vowel.w = draw('vowel', CVC_W), v = w[1]; vowel.busy = false;
