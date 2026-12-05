@@ -21,9 +21,7 @@ const KO = {
   majasseo: '맞았어!', maja: '맞아!', geureochi: '그렇지!',
   // 틀렸을 때
   'retry-count': '다시 세어볼까?', 'retry-again': '한 번 더 해보자!', 'retry-try': '한 번 더 해볼까?',
-  // 차고 알림
-  'garage-race': '경주차가 차고에 들어왔어요!', 'garage-bus': '노란 버스가 차고에 들어왔어요!', 'garage-police': '경찰차가 차고에 들어왔어요!',
-  'garage-fire': '소방차가 차고에 들어왔어요!', 'garage-dig': '포클레인이 차고에 들어왔어요!', 'garage-car': '파란 자동차가 차고에 들어왔어요!',
+  // 차고 새 차 목소리는 아래 GOT (got-<id>)
   // 10 만들기 단계 질문 (2026-12-05)
   'mk-1': '차를 넣어서 주차장을 꽉 채워 볼까?', 'mk-2': '꽉 찼다! 모두 몇 대일까?',
   // 10 친구 질문 (2026-12-05)
@@ -31,24 +29,6 @@ const KO = {
   // ABC 도로 첫소리 찾기 질문 (2026-12-05)
   'first-q': '어떤 소리로 시작할까?',
   // 차고 2층·3층 (2026-12-05)
-  'garage-taxi': '택시가 차고에 들어왔어요!',
-  'garage-amb': '구급차가 차고에 들어왔어요!',
-  'garage-mixer': '레미콘이 차고에 들어왔어요!',
-  'garage-tow': '견인차가 차고에 들어왔어요!',
-  'garage-garbage': '쓰레기차가 차고에 들어왔어요!',
-  'garage-camper': '캠핑카가 차고에 들어왔어요!',
-  'garage-ice': '아이스크림 트럭이 차고에 들어왔어요!',
-  'garage-double': '이층버스가 차고에 들어왔어요!',
-  'garage-excav': '굴착기가 차고에 들어왔어요!',
-  'garage-sports': '스포츠카가 차고에 들어왔어요!',
-  'garage-monster': '몬스터 트럭이 차고에 들어왔어요!',
-  'garage-train': '꼬마 기차가 차고에 들어왔어요!',
-  'garage-dozer': '불도저가 차고에 들어왔어요!',
-  'garage-crane': '크레인차가 차고에 들어왔어요!',
-  'garage-mail': '우편 배달차가 차고에 들어왔어요!',
-  'garage-ladder': '사다리 소방차가 차고에 들어왔어요!',
-  'garage-pizza': '피자 배달 오토바이가 차고에 들어왔어요!',
-  'garage-rover': '우주 탐사차가 차고에 들어왔어요!',
   // 집 짓기 완성
   'house-done': '집 완성!',
 };
@@ -90,8 +70,13 @@ const KC = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅎ', KV = 'ㅏㅓㅗㅜㅣ', CHO = 'ㄱ�
 const syl = (c, v) => String.fromCharCode(0xAC00 + (CHO.indexOf(c) * 21 + JUNG.indexOf(v)) * 28);
 const kwords = [...html.matchAll(/\{k:'([가-힣]+)', id:'([a-z]+)'\}/g)].map(m => ({ k: m[1], id: m[2] }));
 const bare = ch => String.fromCharCode(ch.charCodeAt(0) - (ch.charCodeAt(0) - 0xAC00) % 28);   // 받침 뺀 글자 (낱말 기차 2단계의 헷갈리는 칸)
-const ksets = [...(html.match(/const K_SETS2 = \[([^\]]*)\]/) || ['', ''])[1].matchAll(/'([가-힣]+)'/g)].map(m => m[1]);
-const ksyls = [...new Set([...[...KC].flatMap(c => [...KV].map(v => syl(c, v))), ...kwords.flatMap(w => [...w.k].flatMap(ch => [ch, bare(ch)])), ...ksets.join('')])];
+// 듣고 고르기 낱말(2026-12-05): K_HSETS1 · K_HSETS2 의 낱말 중 낱말 목록에 없는 것 → sounds/ko/kh-<글자 코드들>.mp3
+const khwords = [...new Set([...html.matchAll(/const K_HSETS[12] = \[([^\]]*)\]/g)].flatMap(m => [...m[1].matchAll(/'([^']+)'/g)].flatMap(x => x[1].split(' '))))].filter(w => !kwords.some(k => k.k === w));
+const ksyls = [...new Set([...[...KC].flatMap(c => [...KV].map(v => syl(c, v))), ...kwords.flatMap(w => [...w.k].flatMap(ch => [ch, bare(ch)]))])];
+// 차고(2026-12-05, 8층 72대): index.html 의 G-LIST-BEGIN ~ END 를 실행해 "짜잔! ○○를 얻었어요!" → sounds/ko/got-<id>.mp3
+const GOT = (() => { const m = html.match(/G-LIST-BEGIN[\s\S]*?\*\/([\s\S]*?)\/\* G-LIST-END \*\//); const F = new Function(m[1] + '\nreturn G_FLOORS;')();
+  const eul = w => (w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '을' : '를';
+  return F.flatMap(f => f.cars.map(([id, name]) => [`got-${id}`, `짜잔! ${name}${eul(name)} 얻었어요!`])); })();
 // 숫자 이야기(2026-12-05): index.html 의 STORY-LINES-BEGIN ~ END 부분을 그대로 실행해서 모든 숫자 조합의 문장을 얻어요 → sounds/ko-story/<id>.mp3
 const STORY = (() => { const h = readFileSync(join(ROOT, 'index.html'), 'utf8'); const m = h.match(/\/\* STORY-LINES-BEGIN[\s\S]*?\*\/([\s\S]*?)\/\* STORY-LINES-END \*\//);
   return new Function(m[1] + '\nreturn STORY_ALL();')(); })();
@@ -102,12 +87,14 @@ for (let n = 2; n <= 20; n++) KOM[`bal-have-${n}`] = `풍선이 ${KNUM(n)} 개 �
 for (let n = 1; n <= 19; n++) KOM[`bal-fly-${n}`] = `${KNUM(n)} 개가 날아갔어.`;
 const KO_RATE = 0.9;
 // 2026-12-05: 글자 하나만 주면 목소리가 거의 안 나오거나(고 구 두 미 아 이 차 하 허 후 히, 자는 아주 작게) 길게 늘어져서(도오오) "도!"처럼 느낌표를 붙여 읽혀요 (부모 요청)
-const K_BANG = '고구두미차하허후히기도스여';
+const K_BANG = '고구두미차하허후히기도스여햄';
 // 아 이 자는 "!" 하나로도 소리가 안 나서 "!!"에 보통 속도(1)로 읽혀요
-const K_BANG2 = '아이자피';
+const K_BANG2 = '아이자피해';
 const jobs = [
   ...ksyls.map(ch => ({ file: `sounds/ko/k-${ch.charCodeAt(0).toString(16)}.mp3`, voice: KO_VOICE, text: K_BANG2.includes(ch) ? ch + '!!' : K_BANG.includes(ch) ? ch + '!' : ch, rate: K_BANG2.includes(ch) ? 1 : KO_RATE })),
   ...kwords.map(w => ({ file: `sounds/ko/kw-${w.id}.mp3`, voice: KO_VOICE, text: w.k, rate: KO_RATE })),
+  ...khwords.map(w => ({ file: `sounds/ko/kh-${[...w].map(c => c.charCodeAt(0).toString(16)).join('-')}.mp3`, voice: KO_VOICE, text: w, rate: KO_RATE })),
+  ...GOT.map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...Object.entries(KOM).map(([id, text]) => ({ file: `sounds/ko-math/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...STORY.map(([id, text]) => ({ file: `sounds/ko-story/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
