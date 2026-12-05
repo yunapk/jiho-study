@@ -482,9 +482,10 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .oc span{font:800 20px/1 "Baloo 2",sans-serif;color:#d9826b;min-height:22px}
 .oc .car{width:100%}
 /* 10 만들기: 들어올 차 줄 */
-.inc{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;touch-action:none}
+.inc{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;touch-action:none;max-width:100%;box-sizing:border-box}
 .inc>span{font-size:15px;color:var(--soft);white-space:nowrap}
-.inc>.cars{display:grid;grid-template-columns:repeat(5,46px);gap:2px 6px}
+.inc>.cars{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;min-width:0;max-width:262px}  /* 한 줄에 5대, 가운데. 좁으면 차가 줄어들어 카드 밖으로 안 나가요 */
+.inc>.cars>.oc{flex:0 1 46px;min-width:0}
 .inc .oc{width:100%}
 .inc .oc.sel{outline:3px solid #d9826b;outline-offset:2px;border-radius:6px}
 #lotA.pick .cell.dash{animation:pick 1s ease-in-out infinite alternate}
@@ -616,16 +617,16 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   .srow .big{min-height:clamp(46px,7vw,58px);font-size:clamp(18px,3vw,23px)}
   .wnav .big{min-height:clamp(46px,7vw,58px);font-size:clamp(18px,3vw,23px)}
   /* 123 공사장: 펼친 화면은 세로가 짧아서 크기는 폰과 같게 두고, 더하기의 두 묶음만 옆으로 나란히 (카드가 화면에 다 들어오게) */
-  #math .beads.pair,#math .beads.mk{flex-direction:row;align-items:center;justify-content:center;gap:12px}
-  #math .beads.mk .lots{flex:none}
-  #math .beads.mk .lot{width:300px}  /* 10 만들기: 주차장과 들어올 차(또는 남은 차 주차장)를 옆으로 */
+  #math .beads.pair{flex-direction:row;align-items:center;justify-content:center;gap:12px}
+  #math .beads.mk .lot{width:236px}  /* 10 만들기: 들어올 차는 주차장 아래 (2026-12-05) */
   #math .beads.pair .lots{flex:none}
   #math .beads.pair .lot{width:280px}
   #math .beads.pair .lots.two .lot,#math .beads.pair .lots.half .lot{width:160px}
   #math .q{white-space:normal}  /* 넓은 화면은 한 줄로 (세로가 짧아서) */
   #math .beads.fl .lot,#math .beads.fl .fbar{width:min(100%,262px)}  /* 한눈에: 막대·안내 줄이 더 있어서 */
   #math .outs{grid-template-columns:repeat(3,58px)}
-  #math .inc>.cars{grid-template-columns:repeat(5,52px)}
+  #math .inc>.cars{flex-wrap:nowrap;max-width:none}  /* 넓은 화면: 들어올 차를 한 줄로 */
+  #math .inc{min-height:36px}
   #math .choices{gap:16px}
   #math .choices button{min-height:60px;font-size:44px}
 }
