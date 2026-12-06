@@ -1,0 +1,722 @@
+[
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 1,
+  "name": "파란 자동차",
+  "file": "assets/vehicles/v-1-01.svg",
+  "color": "#2f6fd8",
+  "drivable": true,
+  "sound": "sedan"
+ },
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 2,
+  "name": "택시",
+  "file": "assets/vehicles/v-1-02.svg",
+  "color": "#f28a1e",
+  "drivable": true,
+  "sound": "sedan"
+ },
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 3,
+  "name": "캠핑카",
+  "file": "assets/vehicles/v-1-03.svg",
+  "color": "#f4f1ea",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 4,
+  "name": "빨간 자동차",
+  "file": "assets/vehicles/v-1-04.svg",
+  "color": "#e0342a",
+  "drivable": true,
+  "sound": "sedan"
+ },
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 5,
+  "name": "꼬마 자동차",
+  "file": "assets/vehicles/v-1-05.svg",
+  "color": "#8cc63f",
+  "drivable": true,
+  "sound": "sedan"
+ },
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 6,
+  "name": "지프차",
+  "file": "assets/vehicles/v-1-06.svg",
+  "color": "#5b7a3a",
+  "drivable": true,
+  "sound": "jeep"
+ },
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 7,
+  "name": "오픈카",
+  "file": "assets/vehicles/v-1-07.svg",
+  "color": "#17a2a8",
+  "drivable": true,
+  "sound": "sedan"
+ },
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 8,
+  "name": "승합차",
+  "file": "assets/vehicles/v-1-08.svg",
+  "color": "#c9ced6",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 1,
+  "floorName": "자동차",
+  "order": 9,
+  "name": "동글 자동차",
+  "file": "assets/vehicles/v-1-09.svg",
+  "color": "#8e6bd8",
+  "drivable": true,
+  "sound": "sedan"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 1,
+  "name": "노란 버스",
+  "file": "assets/vehicles/v-2-01.svg",
+  "color": "#ffc21f",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 2,
+  "name": "이층버스",
+  "file": "assets/vehicles/v-2-02.svg",
+  "color": "#e0342a",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 3,
+  "name": "아이스크림 트럭",
+  "file": "assets/vehicles/v-2-03.svg",
+  "color": "#ffc2d6",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 4,
+  "name": "우편 배달차",
+  "file": "assets/vehicles/v-2-04.svg",
+  "color": "#e8453c",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 5,
+  "name": "시내버스",
+  "file": "assets/vehicles/v-2-05.svg",
+  "color": "#2f6fd8",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 6,
+  "name": "마을버스",
+  "file": "assets/vehicles/v-2-06.svg",
+  "color": "#2fae58",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 7,
+  "name": "짐 트럭",
+  "file": "assets/vehicles/v-2-07.svg",
+  "color": "#f4f6f9",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 8,
+  "name": "탱크로리",
+  "file": "assets/vehicles/v-2-08.svg",
+  "color": "#f28a1e",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 2,
+  "floorName": "버스·트럭",
+  "order": 9,
+  "name": "자동차 운반차",
+  "file": "assets/vehicles/v-2-09.svg",
+  "color": "#e8453c",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 1,
+  "name": "경찰차",
+  "file": "assets/vehicles/v-3-01.svg",
+  "color": "#232a36",
+  "drivable": true,
+  "sound": "siren"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 2,
+  "name": "소방차",
+  "file": "assets/vehicles/v-3-02.svg",
+  "color": "#d92b1f",
+  "drivable": true,
+  "sound": "siren"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 3,
+  "name": "구급차",
+  "file": "assets/vehicles/v-3-03.svg",
+  "color": "#f4f6f9",
+  "drivable": true,
+  "sound": "siren"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 4,
+  "name": "견인차",
+  "file": "assets/vehicles/v-3-04.svg",
+  "color": "#ffc93c",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 5,
+  "name": "쓰레기차",
+  "file": "assets/vehicles/v-3-05.svg",
+  "color": "#3f9b52",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 6,
+  "name": "사다리 소방차",
+  "file": "assets/vehicles/v-3-06.svg",
+  "color": "#d92b1f",
+  "drivable": true,
+  "sound": "siren"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 7,
+  "name": "피자 배달 오토바이",
+  "file": "assets/vehicles/v-3-07.svg",
+  "color": "#e8453c",
+  "drivable": true,
+  "sound": "moto"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 8,
+  "name": "도로 청소차",
+  "file": "assets/vehicles/v-3-08.svg",
+  "color": "#f4f6f9",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 3,
+  "floorName": "일하는 차",
+  "order": 9,
+  "name": "경찰 오토바이",
+  "file": "assets/vehicles/v-3-09.svg",
+  "color": "#f4f6f9",
+  "drivable": true,
+  "sound": "moto-siren"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 1,
+  "name": "포클레인",
+  "file": "assets/vehicles/v-4-01.svg",
+  "color": "#f5b400",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 2,
+  "name": "레미콘",
+  "file": "assets/vehicles/v-4-02.svg",
+  "color": "#f28a1e",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 3,
+  "name": "굴착기",
+  "file": "assets/vehicles/v-4-03.svg",
+  "color": "#f28a1e",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 4,
+  "name": "불도저",
+  "file": "assets/vehicles/v-4-04.svg",
+  "color": "#f5b400",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 5,
+  "name": "크레인차",
+  "file": "assets/vehicles/v-4-05.svg",
+  "color": "#ffc93c",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 6,
+  "name": "덤프트럭",
+  "file": "assets/vehicles/v-4-06.svg",
+  "color": "#f28a1e",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 7,
+  "name": "롤러차",
+  "file": "assets/vehicles/v-4-07.svg",
+  "color": "#f5b400",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 8,
+  "name": "지게차",
+  "file": "assets/vehicles/v-4-08.svg",
+  "color": "#f28a1e",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 4,
+  "floorName": "공사장 차",
+  "order": 9,
+  "name": "드릴차",
+  "file": "assets/vehicles/v-4-09.svg",
+  "color": "#2f6fd8",
+  "drivable": true,
+  "sound": "diesel"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 1,
+  "name": "경주차",
+  "file": "assets/vehicles/v-5-01.svg",
+  "color": "#e8453c",
+  "drivable": true,
+  "sound": "sports"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 2,
+  "name": "스포츠카",
+  "file": "assets/vehicles/v-5-02.svg",
+  "color": "#ffc21f",
+  "drivable": true,
+  "sound": "sports"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 3,
+  "name": "몬스터 트럭",
+  "file": "assets/vehicles/v-5-03.svg",
+  "color": "#2fae58",
+  "drivable": true,
+  "sound": "jeep"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 4,
+  "name": "포뮬러 카",
+  "file": "assets/vehicles/v-5-04.svg",
+  "color": "#1f6fe0",
+  "drivable": true,
+  "sound": "sports"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 5,
+  "name": "고카트",
+  "file": "assets/vehicles/v-5-05.svg",
+  "color": "#e8453c",
+  "drivable": true,
+  "sound": "moto"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 6,
+  "name": "랠리카",
+  "file": "assets/vehicles/v-5-06.svg",
+  "color": "#8cc63f",
+  "drivable": true,
+  "sound": "sports"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 7,
+  "name": "모래 버기",
+  "file": "assets/vehicles/v-5-07.svg",
+  "color": "#f2c14e",
+  "drivable": true,
+  "sound": "jeep"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 8,
+  "name": "로켓 자동차",
+  "file": "assets/vehicles/v-5-08.svg",
+  "color": "#b8c2cf",
+  "drivable": true,
+  "sound": "sports"
+ },
+ {
+  "floor": 5,
+  "floorName": "경주용 차",
+  "order": 9,
+  "name": "황금 경주차",
+  "file": "assets/vehicles/v-5-09.svg",
+  "color": "#d4a52a",
+  "drivable": true,
+  "sound": "sports"
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 1,
+  "name": "꼬마 기차",
+  "file": "assets/vehicles/v-6-01.svg",
+  "color": "#e8453c",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 2,
+  "name": "증기 기관차",
+  "file": "assets/vehicles/v-6-02.svg",
+  "color": "#2b2f37",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 3,
+  "name": "고속 열차",
+  "file": "assets/vehicles/v-6-03.svg",
+  "color": "#f4f6f9",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 4,
+  "name": "지하철",
+  "file": "assets/vehicles/v-6-04.svg",
+  "color": "#c9d1db",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 5,
+  "name": "트램",
+  "file": "assets/vehicles/v-6-05.svg",
+  "color": "#f28a1e",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 6,
+  "name": "화물 기차",
+  "file": "assets/vehicles/v-6-06.svg",
+  "color": "#b0553a",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 7,
+  "name": "모노레일",
+  "file": "assets/vehicles/v-6-07.svg",
+  "color": "#7fd3e8",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 8,
+  "name": "케이블카",
+  "file": "assets/vehicles/v-6-08.svg",
+  "color": "#e8453c",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 6,
+  "floorName": "기차",
+  "order": 9,
+  "name": "디젤 기관차",
+  "file": "assets/vehicles/v-6-09.svg",
+  "color": "#ffc93c",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 1,
+  "name": "돛단배",
+  "file": "assets/vehicles/v-7-01.svg",
+  "color": "#2f6fd8",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 2,
+  "name": "여객선",
+  "file": "assets/vehicles/v-7-02.svg",
+  "color": "#2f6fd8",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 3,
+  "name": "모터보트",
+  "file": "assets/vehicles/v-7-03.svg",
+  "color": "#f4f6f9",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 4,
+  "name": "잠수함",
+  "file": "assets/vehicles/v-7-04.svg",
+  "color": "#ffc93c",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 5,
+  "name": "비행기",
+  "file": "assets/vehicles/v-7-05.svg",
+  "color": "#f4f6f9",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 6,
+  "name": "제트기",
+  "file": "assets/vehicles/v-7-06.svg",
+  "color": "#9aa3ae",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 7,
+  "name": "수상 비행기",
+  "file": "assets/vehicles/v-7-07.svg",
+  "color": "#e8453c",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 8,
+  "name": "열기구",
+  "file": "assets/vehicles/v-7-08.svg",
+  "color": "#888888",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 7,
+  "floorName": "배·비행기",
+  "order": 9,
+  "name": "비행선",
+  "file": "assets/vehicles/v-7-09.svg",
+  "color": "#5b636e",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 1,
+  "name": "헬리콥터",
+  "file": "assets/vehicles/v-8-01.svg",
+  "color": "#2f6fd8",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 2,
+  "name": "구조 헬기",
+  "file": "assets/vehicles/v-8-02.svg",
+  "color": "#e8453c",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 3,
+  "name": "드론",
+  "file": "assets/vehicles/v-8-03.svg",
+  "color": "#f4f6f9",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 4,
+  "name": "로켓",
+  "file": "assets/vehicles/v-8-04.svg",
+  "color": "#888888",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 5,
+  "name": "우주 왕복선",
+  "file": "assets/vehicles/v-8-05.svg",
+  "color": "#f4f6f9",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 6,
+  "name": "인공위성",
+  "file": "assets/vehicles/v-8-06.svg",
+  "color": "#c99a00",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 7,
+  "name": "달 착륙선",
+  "file": "assets/vehicles/v-8-07.svg",
+  "color": "#d9b44a",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 8,
+  "name": "비행접시",
+  "file": "assets/vehicles/v-8-08.svg",
+  "color": "#888888",
+  "drivable": false,
+  "sound": null
+ },
+ {
+  "floor": 8,
+  "floorName": "옥상 헬기장",
+  "order": 9,
+  "name": "우주 탐사차",
+  "file": "assets/vehicles/v-8-09.svg",
+  "color": "#dfe4ea",
+  "drivable": false,
+  "sound": null
+ }
+]
