@@ -268,6 +268,16 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 - 움직임: 시안 CSS 그대로(구름·새 날갯짓·노란 선·다가오는 나무·보닛 떨림·말풍선 통통·반짝이). 움직임 줄이기면 모두 멈추고 길가에 멈춘 나무(`.dvst`)를 보여 줘요.
 - 크기 확인: 380×680, 390×844, 360×740, 344×882, 720×640에서 위 줄·표지판·버튼이 화면 안(고르기 화면 출발 버튼 아래 658 / 618 / 860).
 
+### 영어판 · 깜빡이 (2026-12-06, jiho-drive2 시안 ko-1b-road-blinker · en-*)
+- **한글판과 영어판은 같은 코드**(`dv.lang` 'ko' | 'en', 글씨·목소리는 `DV_TXT`). `driveOpen(lang, lv)`. 영어판 들어가는 곳: ABC 도로 게임 목록 "새 게임 자리" 바로 위 노란 칸 "Fork Road Drive"(`DV_MENU('en')`, 단계 1·2·3). 닫으면 그 탭의 게임으로 돌아가요. 단계는 따로 저장(`dlv` 한글, `dlvEn` 영어).
+- 영어 낱말: CVC 52개(`WORDS`). 1단계 첫 글자가 다른 두 단어, 2단계 첫 글자가 같은 두 단어(두 글자가 같은 짝 cat·cap을 먼저), 3단계 세 갈래.
+- 영어 화면 글씨는 Nunito, 표지판만 Overpass 900 소문자(2개 44px, 3개 34px, 부모 시안 지정). 위 줄 "Level N · Fork N/5", 고르기 화면 "Which car will you drive?" / "Tap a car to hear its engine!" / "Collect it in the garage" / "Go with the (nameEn)!"(이름은 vehicles.json `nameEn`). 말풍선 "Which way?<br>Listen and go!"(22px), 듣기 "Listen"(26px), 말풍선 아래 자막 알약(`#dvCap`, 말풍선 바로 아래 · 최소 top 180): “Which way is **cat**? Listen and go!”. 자막은 영어판만.
+- 목소리(Sulafat): `sounds/en-drive/q-<단어>.mp3`("Which way is cat?", CVC 52개) + listen-go · ding · lets-go · oops · signal · end. 한글: `dv-q`("쪽으로 가 볼까?", 낱말 뒤), `dv-sig`("깜빡이 잘 켰어요!"). 예전 `dv-ask`는 지웠어요. 질문 = 낱말 + "쪽으로 가 볼까?" / "Which way is cat? Listen and go!", 정답 = 딩동댕! + 낱말 + 쪽으로 출발! / Ding-dong! + word + Let's go this way!, 오답 = 다시 들어 볼까? + 낱말 / Oops! Listen again? + word, 끝 = 도착… / Great driving, Jiho!
+- 오답: 표지판 `.shake`(0.5초 × 3, 투명도 .7), 듣기 버튼 `.pulse`, 말풍선 "다시 들어<br>볼까?" / "Oops!<br>Listen again?".
+- **깜빡이**: 보닛 양 끝 버튼(`.dvblink`, 74×58, 아래 26 · 옆 22, #6b4a12, 켜면 `.blinkon` 주황 깜빡 + `startBlinker()`). 다시 누르면 끄기, 반대쪽을 누르면 그쪽으로(`dvBlink`), `aria-pressed`. 정답 쪽 깜빡이를 켜고 정답을 고르면 보너스 별 1개 + 알약 "깜빡이 잘 켰어요! ★+1" / "Nice signal! ★+1"(아래 96px, #ffb21f) + 목소리. 3갈래 가운데 길은 깜빡이 보너스 없음. 길을 고르면(꺾기 직전) 저절로 꺼져요. 첫 구간 길 안내는 "깜빡이를 눌러 보세요!" / "Try the turn signals!".
+- 경적은 보닛 가운데만(투명 버튼 `#dvHorn` 150×90). 아이스크림 트럭은 `preview`가 노래(처음 길게, 그다음 짧게, localStorage `jiho_icecream_heard`, engine-sound.js 안).
+- 크기 확인: 380×680, 390×844, 360×740, 344×882, 720×640 모두 표지판·깜빡이·말풍선·자막이 화면 안이고 겹치지 않아요.
+
 ## 차고 탈것 그림 (2026-12-06)
 - 72대 그림을 부모가 준 `assets/vehicles/v-<층>-<순서>.svg`(viewBox 240×114)로 바꿨어요. `vehicles.json`의 층·순서·이름이 `G_FLOORS`와 모두 같아요(다른 것 없음). `vSrc(g)` / `vImg(g)`. 차고 칸·자물쇠 실루엣·새 차 팝업(`#gpVeh`, 220×105)·지나가는 차(`#zoom`)가 같은 그림을 써요. 층·받는 순서·저장은 그대로.
 - 예전 플랫 차고 그림 `#g-*`는 지웠어요. 남긴 것: `#g-race`(ABC 도로 머리 경주차)뿐.

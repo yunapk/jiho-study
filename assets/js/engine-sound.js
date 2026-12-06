@@ -9,7 +9,8 @@ class EngineSound {
     siren: { base: 36, bright: 8, rough: 0.04, extra: 'siren' },
     diesel: { base: 22, bright: 4, rough: 0.08 },
     moto: { base: 58, bright: 12, rough: 0.03 },
-    'moto-siren': { base: 58, bright: 12, rough: 0.03, extra: 'siren' }
+    'moto-siren': { base: 58, bright: 12, rough: 0.03, extra: 'siren' },
+    icecream: { base: 22, bright: 4, rough: 0.06, extra: 'icecream' }
   };
   ac() {
     if (!this.ctx) {
@@ -70,7 +71,7 @@ class EngineSound {
     setTimeout(() => { if (this.eng === e) this.setRpm(cruise, this.ctx.currentTime, 1.4); }, 650);
     e.g.gain.cancelScheduledValues(t); e.g.gain.setTargetAtTime(0.15, t, 0.12); e.g.gain.setTargetAtTime(0.11, t + 0.8, 0.5);
   }
-  dispose() { this.stopEngine(true); if (this.ctx) this.ctx.close(); this.ctx = null; }
+  dispose() { this.stopBlinker(); this.stopEngine(true); if (this.ctx) this.ctx.close(); this.ctx = null; }
   tone(f, t0, dur, type, vol, f2) {
     const c = this.ac(), o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
@@ -102,6 +103,7 @@ class EngineSound {
     const p = EngineSound.PROFILES[profile] || EngineSound.PROFILES.sedan; this.profile = p;
     this.startEngine(p.base, p.bright, p.rough); setTimeout(() => this.revUp(), 450);
     const t = this.ctx.currentTime; if (p.extra === 'pops') this.pops(t + 1.25); if (p.extra === 'siren') this.siren(t + 0.2);
+    if (p.extra === 'icecream') { const k = 'jiho_icecream_heard'; let first = true; try { first = !localStorage.getItem(k); localStorage.setItem(k, '1'); } catch (e) {} this.musicBox(!first); }
   }
   duck(on) {                  // 낱말 음성이 나올 때 엔진 소리 줄이기
     if (!this.eng) return; const t = this.ctx.currentTime;
@@ -109,6 +111,33 @@ class EngineSound {
   }
   slowDown() { if (this.eng) this.setRpm(this.eng.base * 1.1, this.ctx.currentTime, 1.2); }  // 갈림길 다가갈 때
   setMuted(m) { this.muted = m; if (this.master) this.master.gain.value = m ? 0 : 0.9; }
+  musicBox(short) {          // 아이스크림 트럭 노래 (The Entertainer, 1902, 저작권 만료). short=true 면 첫 소절만
+
+    const c = this.ac(), t0 = c.currentTime + 0.15, e = 0.17;
+    const N = { 'F#5': 740, 'G5': 784, 'A5': 880, 'B5': 988, 'D5': 587, 'D#5': 622, 'E5': 659, 'C6': 1047, 'D6': 1175, 'D#6': 1245, 'E6': 1319 };
+    const song = [['D5',1],['D#5',1],['E5',1],['C6',2],['E5',1],['C6',2],['E5',1],['C6',5],['C6',1],['D6',1],['D#6',1],['E6',1],['C6',1],['D6',1],['E6',2],['B5',1],['D6',2],['C6',4],
+                  ['D5',1],['D#5',1],['E5',1],['C6',2],['E5',1],['C6',2],['E5',1],['C6',5],['A5',1],['G5',1],['F#5',1],['A5',1],['C6',1],['E6',2],['D6',1],['C6',1],['A5',1],['D6',4]];
+    const play = short ? song.slice(0, 8) : song;
+    let t = t0;
+    if (this.eng) { this.eng.g.gain.cancelScheduledValues(c.currentTime); this.eng.g.gain.setTargetAtTime(0.03, c.currentTime, 0.1); }
+    play.forEach(([n, len]) => {
+      const f = N[n];
+      [[f, 0.16], [f * 2, 0.05], [f * 3, 0.02]].forEach(([fr, vol]) => {
+        const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = fr;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.5, len * e * 1.6));
+        o.connect(g); g.connect(this.master); o.start(t); o.stop(t + len * e * 1.6 + 0.6);
+      });
+      t += len * e;
+    });
+    const end = t - c.currentTime;
+    setTimeout(() => { if (this.eng) this.eng.g.gain.setTargetAtTime(0.11, this.ctx.currentTime, 0.3); }, end * 1000);
+  }
+  startBlinker() {            // 깜빡이 똑딱 소리 (0.38초마다 번갈아)
+    this.stopBlinker(); let hi = true;
+    const click = () => { const t = this.ac().currentTime; this.tone(hi ? 1900 : 1250, t, 0.035, 'square', hi ? 0.06 : 0.05); hi = !hi; };
+    click(); this.blinkTimer = setInterval(click, 380);
+  }
+  stopBlinker() { if (this.blinkTimer) { clearInterval(this.blinkTimer); this.blinkTimer = null; } }
   horn() { const t = this.ac().currentTime; [0, 0.28].forEach((d) => { this.tone(392, t + d, 0.22, 'square', 0.06); this.tone(494, t + d, 0.22, 'square', 0.05); }); }
   ding() { const t = this.ac().currentTime; [[523, 0], [659, 0.2], [784, 0.4]].forEach(([f, d]) => this.tone(f, t + d, d === 0.4 ? 0.9 : 0.45, 'sine', 0.25)); }
   wrong() { const t = this.ac().currentTime; this.tone(440, t, 0.35, 'triangle', 0.18, 260); }

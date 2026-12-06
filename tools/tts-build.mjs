@@ -32,7 +32,8 @@ const KO = {
   // 집 짓기 완성
   'house-done': '집 완성!',
   // 갈림길 드라이브 (2026-12-06)
-  'dv-ask': '들리는 낱말 쪽으로 가 볼까?',
+  'dv-q': '쪽으로 가 볼까?',
+  'dv-sig': '깜빡이 잘 켰어요!',
   'dv-go': '쪽으로 출발!',
   'dv-end': '도착! 갈림길을 모두 지났어요!',
 };
@@ -67,6 +68,9 @@ const words = [...new Set([...html.matchAll(/\{w:'([a-z]+)'/g)].map(m => m[1]))]
 const SAY_RATE = 0.85, SAY_SLOW = 0.85 * 0.75;
 const sayId = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const sentences = [...html.matchAll(/\{lv:\d, t:'([^']+)'/g)].map(m => m[1]);
+// 갈림길 드라이브 영어판 (2026-12-06): CVC 단어(WORDS)마다 "Which way is cat?" + 고정 문장 → sounds/en-drive/
+const cvc = [...(html.match(/const WORDS = \[[\s\S]*?\n\];/) || [''])[0].matchAll(/\{w:'([a-z]+)'/g)].map(m => m[1]);
+const END = { 'listen-go': 'Listen and go!', ding: 'Ding-dong!', 'lets-go': "Let's go this way!", oops: 'Oops! Listen again?', signal: 'Nice signal!', end: 'Great driving, Jiho!' };
 const sayText = t => t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.');
 // 가나다 기찻길(2026-12-05): 글자 k-<글자 코드 16진수>(자음 10 × 모음 5 + 낱말 글자 + 받침 뺀 글자 + 2단계 듣고 고르기 K_SETS2), 낱말 kw-<id>
 // 낱말은 index.html 의 {k:'나무', id:'namu'} 를 읽어요 (1단계 KWORDS + 2단계 KWORDS2). 글자 합체의 자음 이름(kj-*)은 2026-12-05에 지웠어요
@@ -109,6 +113,8 @@ const jobs = [
   ...Object.entries(KOP).map(([id, text]) => ({ file: `sounds/ko-pattern/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...words.map(w => ({ file: `sounds/en/${w}.mp3`, voice: EN_VOICE, text: w[0].toUpperCase() + w.slice(1) + '.', rate: EN_RATE })),
+  ...cvc.map(w => ({ file: `sounds/en-drive/q-${w}.mp3`, voice: EN_VOICE, text: `Which way is ${w}?`, rate: EN_RATE })),
+  ...Object.entries(END).map(([id, text]) => ({ file: `sounds/en-drive/${id}.mp3`, voice: EN_VOICE, text, rate: EN_RATE })),
   ...sentences.flatMap(t => [
     { file: `sounds/say/${sayId(t)}.mp3`, voice: EN_VOICE, text: sayText(t), rate: SAY_RATE },
     { file: `sounds/say/${sayId(t)}-slow.mp3`, voice: EN_VOICE, text: sayText(t), rate: SAY_SLOW },
@@ -120,6 +126,7 @@ mkdirSync(join(ROOT, 'sounds', 'ko-story'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'ko-pattern'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'en'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'say'), { recursive: true });
+mkdirSync(join(ROOT, 'sounds', 'en-drive'), { recursive: true });
 let made = 0, skipped = 0, failed = 0;
 for (const j of jobs) {
   const out = join(ROOT, j.file);

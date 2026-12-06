@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지호의 놀이 공부방</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@700;800;900&family=Jua&family=Noto+Sans+KR:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@700;800;900&family=Jua&family=Noto+Sans+KR:wght@800&family=Overpass:wght@900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 6살 아이에게 다정하고 신나는 놀이방. 글자는 적게, 그림과 버튼은 크게.
    IDEA: 손에 쥐는 나무 글자 블록과 색깔 구슬 — 누르면 소리가 나는 장난감.
@@ -1242,28 +1242,33 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   <div class="dvpick" id="dvPick">
     <div class="dvphead"><svg id="dvPHead" aria-hidden="true"></svg>
       <button class="dvx" data-dvx aria-label="그만하기"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <h1><span>어떤 차로 달릴까?</span></h1>
+      <h1><span id="dvPT">어떤 차로 달릴까?</span></h1>
       <button class="dvmute" data-dvmute aria-pressed="false" aria-label="엔진 소리 끄기"></button>
     </div>
-    <p class="dvtip">자동차마다 엔진 소리가 달라요. 눌러 보세요!</p>
+    <p class="dvtip" id="dvTip">자동차마다 엔진 소리가 달라요. 눌러 보세요!</p>
     <div class="dvcars" id="dvCars"></div>
     <div class="dvgo"><button id="dvGo">파란 자동차로 출발!</button></div>
   </div>
   <div class="dvrun" id="dvRun" hidden>
     <svg class="dvl" id="dvSky" aria-hidden="true"></svg>
     <div class="dvmid" id="dvMid"><svg class="dvl" id="dvGround" aria-hidden="true"></svg><div class="dvsigns" id="dvSigns"></div></div>
-    <svg class="dvl" id="dvHood" aria-label="자동차 보닛, 누르면 빵빵" role="img"></svg>
+    <svg class="dvl" id="dvHood" aria-hidden="true"></svg>
+    <button class="dvhorn" id="dvHorn" aria-label="빵빵 경적"></button>
+    <button class="dvblink l" data-blink="L" aria-pressed="false" aria-label="왼쪽 깜빡이"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5L7 12L15 19"/><path d="M21 12H8"/></svg></button>
+    <button class="dvblink r" data-blink="R" aria-pressed="false" aria-label="오른쪽 깜빡이"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5L17 12L9 19"/><path d="M3 12H16"/></svg></button>
     <div class="dvbar">
       <button class="dvx" data-dvx aria-label="그만하기"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="dvprog" id="dvProg"></div>
       <div class="dvr"><button class="dvmute" data-dvmute aria-pressed="false" aria-label="엔진 소리 끄기"></button>
         <div class="dvstar"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffc93c" stroke="#e0a412" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="dvStar">0</span></div></div>
     </div>
-    <div class="dvmsg" id="dvMsg"><span>부우웅~ 다음 갈림길까지 조금만!</span></div>
-    <div class="dvask" id="dvAsk" hidden><span>들리는 낱말 쪽으로<br>가 볼까?</span><button class="hpbtn" id="dvHear" aria-label="낱말 다시 듣기"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8" fill="#fff"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8" fill="#fff"/></svg><span>듣기</span></button></div>
-    <div class="dvok dvpop" id="dvOk" role="status" hidden><b>딩동댕!</b><span id="dvOkW"></span></div>
+    <div class="dvmsg" id="dvMsg"><span id="dvMsgT">부우웅~ 다음 갈림길까지 조금만!</span></div>
+    <div class="dvask" id="dvAsk" hidden><span id="dvAskT">들리는 낱말 쪽으로<br>가 볼까?</span><button class="hpbtn" id="dvHear" aria-label="낱말 다시 듣기"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8" fill="#fff"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8" fill="#fff"/></svg><span id="dvHearT">듣기</span></button></div>
+    <div class="dvcap" id="dvCap" hidden><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><i id="dvCapT"></i></span></div>
+    <div class="dvok dvpop" id="dvOk" role="status" hidden><b id="dvOkB">딩동댕!</b><span id="dvOkW"></span></div>
     <div class="dvtw" id="dvTw" hidden></div>
-    <div class="dvend" id="dvEnd" role="status" hidden><b>도착!</b><p>갈림길 5개를 모두 지났어요!</p>
+    <div class="dvbonus" id="dvBonus" role="status" hidden><span><i id="dvBonusT">깜빡이 잘 켰어요!</i> <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#fff" stroke="#2B3445" stroke-width="1.5" stroke-linejoin="round"/></svg>+1</span></div>
+    <div class="dvend" id="dvEnd" role="status" hidden><b id="dvEndB">도착!</b><p id="dvEndP">갈림길 5개를 모두 지났어요!</p>
       <div class="dvgot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffc93c" stroke="#e0a412" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="dvGot">별 5개를 모았어요</span></div>
       <div class="dvbtns"><button id="dvAgain">한 번 더</button><button id="dvOther">다른 차로</button></div></div>
   </div>
@@ -1319,7 +1324,6 @@ html.dvon,html.dvon body{overflow:hidden}
 #dvRun.snap *{transition:none!important}
 .dvfade{animation:dvfade .5s ease-out both}
 @keyframes dvfade{from{opacity:0}to{opacity:1}}
-#dvHood .dvhp{pointer-events:auto;cursor:pointer}
 .dvbar{position:absolute;left:14px;right:14px;top:16px;display:flex;justify-content:space-between;align-items:center;gap:6px;z-index:3}
 .dvprog{background:rgba(27,35,64,.55);color:#fff;border-radius:999px;padding:7px 10px;display:flex;align-items:center;gap:6px;font-size:15px;white-space:nowrap;min-width:0}
 .dvprog span{display:flex;gap:3px}
@@ -1355,8 +1359,34 @@ html.dvon,html.dvon body{overflow:hidden}
 .dvsigns.three .dsign.ok{box-shadow:inset 0 0 0 4px #1b7f45,inset 0 0 0 7px #fff,0 0 0 5px #ffd43b,0 0 22px 8px rgba(255,212,59,.7)!important}
 .dsign.dim{opacity:.45;filter:saturate(.6)}
 .dsign .dchk{position:absolute;right:-12px;top:-14px;width:36px;height:36px;border-radius:50%;background:#ffc93c;box-shadow:0 3px 0 #e0a412;display:flex;align-items:center;justify-content:center}
-.dsign.shake{animation:dvshake .45s ease-in-out}
-@keyframes dvshake{0%,100%{transform:none}20%{transform:translateX(-8px) rotate(-2deg)}40%{transform:translateX(7px) rotate(2deg)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+.dsign.shake{animation:dvshake .5s ease-in-out 3;opacity:.7}
+@keyframes dvshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-2deg)}75%{transform:translateX(8px) rotate(2deg)}}
+.dvask .hpbtn.pulse{animation:dvpulse 1s ease-in-out infinite}
+@keyframes dvpulse{0%,100%{box-shadow:0 4px 0 #1d5ea8,0 0 0 0 rgba(47,127,216,.5)}50%{box-shadow:0 4px 0 #1d5ea8,0 0 0 10px rgba(47,127,216,0)}}
+/* 깜빡이 (시안 ko-1b-road-blinker) · 경적 · 영어 자막 · 깜빡이 보너스 */
+.drive .dvblink{position:absolute;bottom:26px;width:74px;height:58px;border:3px solid #2b2f37;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#6b4a12;padding:0;z-index:1}
+.drive .dvblink.l{left:22px;border-radius:30px 12px 12px 30px}
+.drive .dvblink.r{right:22px;border-radius:12px 30px 30px 12px}
+.drive .dvblink.blinkon{animation:dvblinkA .76s steps(1) infinite}
+@keyframes dvblinkA{0%{background:#ffb21f;box-shadow:0 0 0 4px rgba(255,178,31,.45),0 0 26px 10px rgba(255,178,31,.75)}50%{background:#6b4a12;box-shadow:0 0 0 0 rgba(0,0,0,0)}}
+.drive .dvhorn{position:absolute;left:50%;bottom:0;width:150px;height:90px;transform:translateX(-50%);background:transparent;padding:0;z-index:1}
+.dvcap{position:absolute;left:16px;right:16px;top:180px;display:flex;justify-content:center;z-index:2;pointer-events:none}
+.dvcap span{background:rgba(27,35,64,.78);color:#fff;border-radius:14px;padding:6px 12px;font-size:15px;display:flex;align-items:center;gap:6px}
+.dvcap i{font-style:normal}
+.dvbonus{position:absolute;left:0;right:0;bottom:96px;display:flex;justify-content:center;z-index:3;pointer-events:none}
+.dvbonus span{background:#ffb21f;color:#2B3445;border-radius:999px;padding:8px 16px;font-size:19px;box-shadow:0 4px 0 #d18e00;display:flex;align-items:center;gap:6px}
+.dvbonus i{font-style:normal}
+/* 영어판: 화면 글씨는 영어 글꼴(Nunito), 표지판은 Overpass 900 소문자 */
+#drive[data-lang=en]{font-family:"Nunito",system-ui,sans-serif;font-weight:800}
+#drive[data-lang=en] .dsign{font-family:'Overpass',sans-serif!important;font-weight:900;letter-spacing:0;text-transform:lowercase}
+#drive[data-lang=en] .dsign b{font-weight:900}
+#drive[data-lang=en] .dvask>span{font-size:22px}
+#drive[data-lang=en] #dvHearT{font-size:26px}
+#drive[data-lang=en] .dvend b{font-size:30px}
+#dvGo.long{font-size:22px}
+#drive[data-lang=en] .dvpick h1 span{font-size:19px;white-space:normal;text-align:center;line-height:1.15;padding:6px 14px}
+.gdrive b.en{white-space:normal!important;font-size:17px!important;line-height:1.1}
+.gdmain>span:last-child{min-width:0}
 .dvend{position:absolute;left:24px;right:24px;top:96px;max-width:340px;margin:0 auto;background:#fff;border-radius:26px;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 rgba(27,35,64,.15);z-index:3;box-sizing:border-box;text-align:center}
 .dvend b{font-weight:400;font-size:34px;color:#e0a412;line-height:1.2}
 .dvend p{margin:0;font-size:21px;line-height:1.3;word-break:keep-all}
@@ -1384,7 +1414,8 @@ html.dvon,html.dvon body{overflow:hidden}
 .dvlb rect{animation:dvlb .5s steps(1) infinite alternate}.dvlb rect+rect{animation-direction:alternate-reverse}
 @keyframes dvlb{from{opacity:1}to{opacity:.25}}
 @media (prefers-reduced-motion: reduce){
-  .dvcl1,.dvcl2,.dvcl3,.dvbirds,.dvwing,.dvdash,.dvtl,.dvtr,.dvhood,.dvpop,.dvtwk,.dvgan,.dvfk,.dvfade,.dvlb rect,.dvsigns.in,.dsign.shake{animation:none}
+  .dvcl1,.dvcl2,.dvcl3,.dvbirds,.dvwing,.dvdash,.dvtl,.dvtr,.dvhood,.dvpop,.dvtwk,.dvgan,.dvfk,.dvfade,.dvlb rect,.dvsigns.in,.dsign.shake,.dvask .hpbtn.pulse{animation:none}
+  .drive .dvblink.blinkon{animation:none;background:#ffb21f}
   .dvtl,.dvtr{display:none}
   .dvst{display:inline}
   .dvmid,#dvRun .dvhoodT,.dsign{transition:none}
@@ -3450,8 +3481,9 @@ const openMenu = byKey => {
   const view = curView(), G = GAMES[view], cur = view === 'math' ? mode : view === 'korean' ? kg : eg;
   gMenu.innerHTML = `<h3>${G.title}</h3>`
     + G.list.map(g => `<button class="gitem" data-g="${g.id}" aria-current="${g.id === cur && !rOn}">${g.ico ? `<span class="gico">${g.ico}</span>` : ''}<span><b>${g.name}</b><small>${g.desc}</small></span></button>`).join('')
+    + (view === 'english' ? DV_MENU('en') : '')
     + (G.more ? `<div class="gitem soon" aria-hidden="true"><span class="gico">${ICO_PLUS}</span><span><b>새 게임 자리</b><small>게임이 늘면 여기에 생겨요</small></span></div>` : '')
-    + (view === 'korean' ? DV_MENU() : '')
+    + (view === 'korean' ? DV_MENU('ko') : '')
     + `<button class="gitem" data-robot aria-current="${!!rOn}"><span class="gico">${ICO_BOT}</span><span><b>로봇 친구</b><small>놀 때마다 자라는 로봇</small></span></button>`
     + (G.levels ? `<div class="glv${G.levels.length > 2 ? ' col' : ''}"><h3>${G.levelsTitle || '단계'}</h3><div>${G.levels.map(l => `<button data-lv="${l.n}" aria-pressed="${l.n === (view === 'math' ? lvl : sayLv)}">${l.name}</button>`).join('')}</div></div>` : '');
   /* 버튼 바로 아래부터 어둡게. ABC 도로는 오른쪽(별) 끝에, 123 공사장은 왼쪽(제목) 끝에 맞춰요 */
@@ -3466,7 +3498,7 @@ gBtn.addEventListener('click', e => gMenu.hidden ? openMenu(e.detail === 0) : cl
 gShade.addEventListener('click', closeMenu);
 gMenu.addEventListener('click', e => {
   const it = e.target.closest('[data-g]'), lv = e.target.closest('[data-lv]');
-  const dvb = e.target.closest('[data-drive],[data-dlv]'); if (dvb) { driveOpen(dvb.dataset.dlv ? +dvb.dataset.dlv : 0); return; }   /* 갈림길 드라이브: 전체 화면 */
+  const dvb = e.target.closest('[data-drive],[data-dlv]'); if (dvb) { driveOpen(dvb.dataset.drive || dvb.dataset.lang, dvb.dataset.dlv ? +dvb.dataset.dlv : 0); return; }   /* 갈림길 드라이브: 전체 화면 */
   if (e.target.closest('[data-robot]')) { closeMenu(); robotOpen(); return; }
   if (!it && !lv) return;
   closeMenu();
@@ -3773,20 +3805,44 @@ $('rEvoOk').addEventListener('click', () => { $('rEvo').hidden = true; if (rOn) 
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('rEvo').hidden) $('rEvoOk').click(); });
 rSvg(ROBOTS[rState().k].id, rState().stage);   /* 지금 로봇 그림을 미리 */
 load(EN(ROBOT_HI.w)[0]);
-/* ---------- 가나다 기찻길 · 갈림길 드라이브 (2026-12-06, 시안 drive-0~5) ----------
-   자동차 고르기 → 달리기 → 갈림길 5번 → 도착. 제목줄 없이 전체 화면(#drive).
-   낱말: 지금 한글 단계(klv: 받침 없음/있음)의 낱말 + 듣고 고르기 낱말. 갈림길 단계(dlv): 1 첫 글자가 다른 두 낱말 · 2 첫 글자가 같은 두 낱말 · 3 세 갈래.
-   소리: assets/js/engine-sound.js 의 EngineSound(엔진·효과음, Web Audio). 첫 소리는 누른 순간 안에서. 나가거나 화면이 꺼지면 dispose(). */
+/* ---------- 갈림길 드라이브 · 한글판(가나다 기찻길) + 영어판(ABC 도로) (2026-12-06, 시안 drive-0~5, jiho-drive2 ko- · en- 시안) ----------
+   같은 코드로 언어만 바꿔요(dv.lang 'ko' | 'en', 글씨는 DV_TXT). 자동차 고르기 → 달리기 → 갈림길 5번 → 도착. 제목줄 없이 전체 화면(#drive).
+   낱말: 한글판 = 지금 한글 단계(klv: 받침 없음/있음)의 낱말 + 듣고 고르기 낱말, 영어판 = CVC 단어(WORDS 52개).
+   갈림길 단계(한글 dlv, 영어 dlvEn): 1 첫 글자가 다른 두 낱말 · 2 첫 글자가 같은 두 낱말 · 3 세 갈래.
+   깜빡이: 보닛 양 끝 버튼(startBlinker/stopBlinker). 정답 쪽 깜빡이를 켠 채로 정답을 고르면 보너스 별 1개.
+   소리: assets/js/engine-sound.js 의 EngineSound(엔진·효과음·아이스크림 노래, Web Audio). 첫 소리는 누른 순간 안에서. 나가거나 화면이 꺼지면 dispose(). */
 const DV_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V12M12 12L5 4M12 12l7-8"/><path d="M3 7l2-3 3 1M21 7l-2-3-3 1"/></svg>';
 const DV_SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff"/>';
 const DV_ON = DV_SPK + '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>', DV_OFF = DV_SPK + '<path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 const DV_CHK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B3445" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
-let VEH = null;   /* assets/vehicles/vehicles.json (층·순서·이름·파일·색·운전 가능·소리) */
+const eu = name => hasBat(name.slice(-1)) && (name.charCodeAt(name.length - 1) - 0xAC00) % 28 !== 8 ? '으로' : '로';   /* 받침 있으면 "으로" (ㄹ 받침은 "로") */
+const capW = w => w[0].toUpperCase() + w.slice(1);
+const ED = (id, text) => [`sounds/en-drive/${id}.mp3`, text, 'en-US'];
+/* 화면 글씨와 목소리 (한글판 / 영어판) */
+const DV_TXT = {
+  ko: { area: '갈림길 드라이브', x: '그만하기', pick: '어떤 차로 달릴까?', tip: '자동차마다 엔진 소리가 달라요. 눌러 보세요!', lock: '차고에서 모으면 열려요', locked: n => `${n} 잠김`,
+    go: v => `${v.name}${eu(v.name)} 출발!`, name: v => v.name, prog: (l, n) => `${l}단계 · 갈림길 ${n}/5`,
+    road: '부우웅~ 다음 갈림길까지 조금만!', road1: '깜빡이를 눌러 보세요!', ask: '들리는 낱말 쪽으로<br>가 볼까?', again: '다시 들어<br>볼까?', hear: '듣기', hearL: '낱말 다시 듣기',
+    okB: '딩동댕!', okW: w => `${w} 쪽으로 출발~`, bonus: '깜빡이 잘 켰어요!', endB: '도착!', endP: '갈림길 5개를 모두 지났어요!', got: n => `별 ${n}개를 모았어요`, againB: '한 번 더', other: '다른 차로',
+    horn: '빵빵 경적', bl: '왼쪽 깜빡이', br: '오른쪽 깜빡이', mOff: '엔진 소리 끄기', mOn: '엔진 소리 켜기',
+    word: w => KHW(w), vQ: w => [KHW(w), KO('dv-q', '쪽으로 가 볼까?')], vOk: w => [KO('dingdongdaeng', '딩동댕!'), KHW(w), KO('dv-go', '쪽으로 출발!')],
+    vNo: w => [PT_VOICE.again, KHW(w)], vSig: () => KO('dv-sig', '깜빡이 잘 켰어요!'), vEnd: () => [KO('dv-end', '도착! 갈림길을 모두 지났어요!'), kPraise()], cap: null },
+  en: { area: 'Fork Road Drive', x: 'Stop', pick: 'Which car will you drive?', tip: 'Tap a car to hear its engine!', lock: 'Collect it in the garage', locked: n => `${n} locked`,
+    go: v => `Go with the ${v.nameEn || v.name}!`, name: v => v.nameEn || v.name, prog: (l, n) => `Level ${l} · Fork ${n}/5`,
+    road: 'Vroom! Next fork coming up!', road1: 'Try the turn signals!', ask: 'Which way?<br>Listen and go!', again: 'Oops!<br>Listen again?', hear: 'Listen', hearL: 'Listen again',
+    okB: 'Ding-dong!', okW: w => `${capW(w)}! Let’s go this way!`, bonus: 'Nice signal!', endB: 'Great driving, Jiho!', endP: 'You passed all 5 forks!', got: n => `You got ${n} star${n === 1 ? '' : 's'}`, againB: 'Again', other: 'Other car',
+    horn: 'Beep beep horn', bl: 'Left signal', br: 'Right signal', mOff: 'Engine sound off', mOn: 'Engine sound on',
+    word: w => EN(w), vQ: w => [ED(`q-${w}`, `Which way is ${w}?`), ED('listen-go', 'Listen and go!')], vOk: w => [ED('ding', 'Ding-dong!'), EN(w), ED('lets-go', "Let's go this way!")],
+    vNo: w => [ED('oops', 'Oops! Listen again?'), EN(w)], vSig: () => ED('signal', 'Nice signal!'), vEnd: () => [ED('end', 'Great driving, Jiho!')],
+    cap: (w, no) => no ? `“Oops! Listen again? <b>${w}</b>”` : `“Which way is <b>${w}</b>? Listen and go!”` },
+};
+let VEH = null;   /* assets/vehicles/vehicles.json (층·순서·한글/영어 이름·파일·색·운전 가능·소리) */
 const vehLoad = () => VEH ? Promise.resolve(VEH) : fetch('assets/vehicles/vehicles.json').then(r => r.json()).then(j => (VEH = j))
   .catch(() => (VEH = GARAGE.filter(g => g.f <= 5).map(g => ({ floor: g.f, order: g.s + 1, name: g.name, file: vSrc(g), color: '#2f6fd8', drivable: true, sound: 'sedan' }))));
 const vehGar = v => GARAGE.find(g => g.f === v.floor && g.s === v.order - 1);
-let dlv = [1, 2, 3].includes(STATE.dlv) ? STATE.dlv : 1;
-const dv = { on: false, car: null, i: 0, round: [], q: null, lock: true, gen: 0, snd: null, want: false, ask: true, got: 0, say: 0, res: null, mode: 'road', pv: 0 };
+const DLV = { ko: [1, 2, 3].includes(STATE.dlv) ? STATE.dlv : 1, en: [1, 2, 3].includes(STATE.dlvEn) ? STATE.dlvEn : 1 };
+const dv = { on: false, lang: 'ko', car: null, i: 0, round: [], q: null, lock: true, gen: 0, snd: null, want: false, got: 0, say: 0, res: null, mode: 'road', pv: 0, blink: null };
+const DT = () => DV_TXT[dv.lang], dlv = () => DLV[dv.lang];
 let dvMute = (() => { try { return localStorage.getItem('jiho-drive-mute') === '1'; } catch(e) { return false; } })();
 /* EngineSound 부르기: 소리 끄기면 만들자마자 음량 0 (EngineSound 는 처음 만들 때 음량을 0.9로 두어요) */
 const dvS = (fn, ...a) => {
@@ -3798,21 +3854,23 @@ const dvT = ms => new Promise(r => setTimeout(r, ms));
 const dvAlive = g => dv.on && g === dv.gen;
 const dvPick1 = a => a[Math.floor(Math.random() * a.length)];
 const dvSay = items => { const t = ++dv.say; dvS('duck', true); return speak(items).then(() => { if (t === dv.say && dv.on) dvS('duck', false); }); };
-/* 낱말 5문제: 같은 판 안에서 정답 낱말이 겹치지 않아요. 위치는 매번 섞어요 */
-const dvPool = () => [...new Set([...(klv === 2 ? KWORDS2 : KWORDS).map(w => w.k), ...(klv === 2 ? K_HSETS2 : K_HSETS1).join(' ').split(' ')])];
+/* 낱말 5문제: 같은 판 안에서 정답 낱말이 겹치지 않아요. 위치는 매번 섞어요.
+   비슷한 낱말 = 첫 글자가 같은 낱말. 영어는 두 글자가 같은 짝(cat·cap)을 먼저 골라요 */
+const dvPool = () => dv.lang === 'en' ? WORDS.map(w => w.w)
+  : [...new Set([...(klv === 2 ? KWORDS2 : KWORDS).map(w => w.k), ...(klv === 2 ? K_HSETS2 : K_HSETS1).join(' ').split(' ')])];
+const dvSim = (pool, a) => {
+  const same = pool.filter(x => x !== a && x[0] === a[0]);
+  const close = same.filter(x => [...x].filter((c, i) => c === a[i]).length >= 2);
+  return close.length ? close : same;
+};
 const dvRound = () => {
-  const pool = dvPool(), grp = {};
-  pool.forEach(w => (grp[w[0]] = grp[w[0]] || []).push(w));
-  const pairs = Object.values(grp).filter(x => x.length > 1), used = new Set(), out = [];
+  const pool = dvPool(), lv = dlv(), has = pool.filter(a => dvSim(pool, a).length), used = new Set(), out = [];
   for (let n = 0; n < 5; n++) {
-    let ans, sim;
-    for (let t = 0; t < 60; t++) {
-      if (dlv === 1) ans = dvPick1(pool); else { const p = dvPick1(pairs); ans = dvPick1(p); sim = dvPick1(p.filter(x => x !== ans)); }
-      if (!used.has(ans)) break;
-    }
+    let ans;
+    for (let t = 0; t < 60; t++) { ans = dvPick1(lv === 1 ? pool : has); if (!used.has(ans)) break; }
     used.add(ans);
-    const diff = dvPick1(pool.filter(x => x[0] !== ans[0]));
-    out.push({ ans, signs: shuffle(dlv === 1 ? [ans, diff] : dlv === 2 ? [ans, sim] : [ans, sim, diff]) });
+    const sim = lv > 1 ? dvPick1(dvSim(pool, ans)) : null, diff = dvPick1(pool.filter(x => x[0] !== ans[0]));
+    out.push({ ans, signs: shuffle(lv === 1 ? [ans, diff] : lv === 2 ? [ans, sim] : [ans, sim, diff]) });
   }
   return out;
 };
@@ -3867,18 +3925,20 @@ const dvScene = mode => {
   sv.innerHTML = `<defs><linearGradient id="dvRoadG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7d8392"/><stop offset="1" stop-color="#4c5261"/></linearGradient></defs>`
     + `<g class="dvfade"><g transform="translate(${W / 2} ${hz}) scale(${g.toFixed(4)}) translate(-195 -436)">${in1}</g>${gan}</g>`;
 };
-/* 표지판: 2개면 168×104, 3개면 112×104 (좁은 화면은 줄여요). 표지판이 곧 버튼 */
+/* 표지판: 2개면 168×104, 3개면 112×104 (좁은 화면은 줄여요). 표지판이 곧 버튼.
+   글씨: 한글 Noto Sans KR 800(40 / 30px), 영어 Overpass 900 소문자(44 / 34px). 길면 줄여요 */
 const dvArrow = (deg, s) => `<svg width="${s}" height="${s}" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(${deg} 22 22)"><path d="M22 3L39 21H28.5V41H15.5V21H5Z" fill="#fff"/></g></svg>`;
 const dvBolts = '<span class="gl"></span>' + ['top:4px;left:4px', 'top:4px;right:4px', 'bottom:4px;left:4px', 'bottom:4px;right:4px'].map(p => `<span class="bt" style="${p}"></span>`).join('');
 const dvSignsPos = () => {
   const box = $('dvSigns'), n = box.children.length; if (!n) return;
-  const { W, dx, beam } = dvGeo(), three = n === 3;
+  const { W, dx, beam } = dvGeo(), three = n === 3, en = dv.lang === 'en';
   const L = Math.max(three ? 8 : 10, dx + (three ? 12 : 18)), R = Math.min(W - (three ? 8 : 10), dx + (three ? 378 : 372)), rw = R - L;
   const sw = Math.floor(three ? Math.min(112, (rw - 12) / 3) : Math.min(168, (rw - 14) / 2));
   Object.assign(box.style, { left: L + 'px', width: rw + 'px', top: (beam + 34) + 'px' });
   box.style.setProperty('--sw', sw + 'px');
   [...box.children].forEach(b => {
-    const len = [...b.dataset.w].length, fs = three ? Math.min(30, (sw - 18) / (len * .98)) : Math.min(40, (sw - 66) / (len * .98));
+    const len = [...b.dataset.w].length, per = en ? .62 : .98;
+    const fs = three ? Math.min(en ? 34 : 30, (sw - 18) / (len * per)) : Math.min(en ? 44 : 40, (sw - 66) / (len * per));
     b.style.fontSize = Math.floor(fs) + 'px';
   });
 };
@@ -3893,7 +3953,7 @@ const dvSigns = q => {
 };
 /* 보닛: 고른 탈것의 색. 스포츠카·경주용 차는 검은 줄무늬, 경찰차는 흰 옆판과 경광등 */
 const dvHoodBits = (v, W, H, top, hp) => {
-  const cx = W / 2, c = v.color, clip = `<clipPath id="dvHC${top}"><path d="${hp}"/></clipPath>`;
+  const cx = W / 2, clip = `<clipPath id="dvHC${top}"><path d="${hp}"/></clipPath>`;
   const side = dvCop(v) && v.sound !== 'moto-siren' ? `<rect x="-20" y="${H - 200}" width="${cx - 95}" height="200" fill="#fff"/><rect x="${cx + 115}" y="${H - 200}" width="${W}" height="200" fill="#fff"/>` : '';
   const stripe = dvSporty(v) ? `<rect x="${cx - 19}" y="${H - 200}" width="38" height="200" fill="#2b3445"/>` : '';
   return { clip, over: side || stripe ? `<g clip-path="url(#dvHC${top})">${side}${stripe}</g>` : '', lb: dvCop(v) ? `<g class="dvlb"><rect x="${cx - 26}" y="${H - top}" width="24" height="8" rx="2" fill="#e8453c"/><rect x="${cx + 2}" y="${H - top}" width="24" height="8" rx="2" fill="#2f7fd8"/></g>` : '' };
@@ -3904,7 +3964,7 @@ const dvHoodDraw = () => {
   const hp = `M-20 ${H}V${H - 74}Q${cx} ${H - 142} ${W + 20} ${H - 74}V${H}Z`, bits = dvHoodBits(v, W, H, 124, hp);
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
   sv.innerHTML = `<defs><linearGradient id="dvHoodGr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${dvMix(c, '#ffffff', .15)}"/><stop offset="1" stop-color="${dvMix(c, '#000000', .2)}"/></linearGradient>${bits.clip}</defs>`
-    + `<g class="dvhoodT"><g class="dvhood" id="dvHoodIn"><path class="dvhp" d="${hp}" fill="url(#dvHoodGr)"/>${bits.over}`
+    + `<g class="dvhoodT"><g class="dvhood" id="dvHoodIn"><path d="${hp}" fill="url(#dvHoodGr)"/>${bits.over}`
     + `<path d="M${cx - 135} ${H - 64}Q${cx} ${H - 110} ${cx + 135} ${H - 64}" fill="none" stroke="${dvMix(c, '#ffffff', .4)}" stroke-width="5" stroke-linecap="round" opacity=".7"/>`
     + `<path d="M${cx} ${H - 109}V${H}" stroke="${dvMix(c, '#000000', .3)}" stroke-width="3" opacity=".5"/>`
     + (bits.lb || `<rect x="${cx - 12}" y="${H - 116}" width="24" height="12" rx="6" fill="#d9dee6"/>`) + '</g></g>';
@@ -3920,50 +3980,73 @@ const dvPickHead = () => {
     + `<g transform="translate(${cx - 195} ${sh})"><path d="M180 120H210L330 200H60Z" fill="#6b7180"/><path d="M195 124V200" stroke="#ffd43b" stroke-width="4" stroke-dasharray="14 12"/></g>`
     + `<path d="${hp}" fill="${v.color}"/>${bits.over}<path d="M${cx - 135} ${hh - 28}Q${cx} ${hh - 54} ${cx + 135} ${hh - 28}" fill="none" stroke="#fff" stroke-width="4" opacity=".35"/>${bits.lb}`;
 };
-const dvMuteDraw = () => document.querySelectorAll('[data-dvmute]').forEach(b => { b.innerHTML = dvMute ? DV_OFF : DV_ON; b.setAttribute('aria-pressed', dvMute); b.setAttribute('aria-label', dvMute ? '엔진 소리 켜기' : '엔진 소리 끄기'); });
-const eu = name => hasBat(name.slice(-1)) && (name.charCodeAt(name.length - 1) - 0xAC00) % 28 !== 8 ? '으로' : '로';   /* 받침 있으면 "으로" (ㄹ 받침은 "로") */
-const dvGoText = () => { $('dvGo').textContent = `${dv.car.name}${eu(dv.car.name)} 출발!`; };
+const dvMuteDraw = () => document.querySelectorAll('[data-dvmute]').forEach(b => { b.innerHTML = dvMute ? DV_OFF : DV_ON; b.setAttribute('aria-pressed', dvMute); b.setAttribute('aria-label', dvMute ? DT().mOn : DT().mOff); });
+/* 언어에 맞춰 고정 글씨를 바꿔요 */
+const dvLangDraw = () => {
+  const T = DT(), d = $('drive');
+  d.dataset.lang = dv.lang; d.setAttribute('aria-label', T.area); d.lang = dv.lang;
+  d.querySelectorAll('[data-dvx]').forEach(b => b.setAttribute('aria-label', T.x));
+  $('dvPT').textContent = T.pick; $('dvTip').textContent = T.tip; $('dvHearT').textContent = T.hear; $('dvHear').setAttribute('aria-label', T.hearL);
+  $('dvOkB').textContent = T.okB; $('dvBonusT').textContent = T.bonus; $('dvEndB').textContent = T.endB; $('dvEndP').textContent = T.endP;
+  $('dvAgain').textContent = T.againB; $('dvOther').textContent = T.other; $('dvHorn').setAttribute('aria-label', T.horn);
+  d.querySelector('[data-blink=L]').setAttribute('aria-label', T.bl); d.querySelector('[data-blink=R]').setAttribute('aria-label', T.br);
+  dvMuteDraw();
+};
+const dvGoText = () => { const g = $('dvGo'); g.textContent = DT().go(dv.car); g.classList.toggle('long', g.textContent.length > 22); };
+/* 깜빡이: 누르면 켜기(주황 깜빡 + 똑딱), 다시 누르면 끄기, 반대쪽을 누르면 그쪽으로 */
+const dvBlink = side => {
+  dv.blink = side;
+  document.querySelectorAll('[data-blink]').forEach(b => { const on = b.dataset.blink === side; b.classList.toggle('blinkon', on); b.setAttribute('aria-pressed', on); });
+  if (side) dvS('startBlinker'); else if (dv.snd) dv.snd.stopBlinker();
+};
 /* 자동차 고르기: 운전 가능한 탈것(1~5층) 중 차고에서 모은 것만. 하나도 없으면 파란 자동차는 열어 줘요 */
 const dvPickRender = async () => {
   await vehLoad(); if (!dv.on) return;
-  const all = VEH.filter(v => v.drivable), own = v => { const g = vehGar(v); return g && owned(g.id); };
+  const T = DT(), all = VEH.filter(v => v.drivable), own = v => { const g = vehGar(v); return g && owned(g.id); };
   let open = all.filter(own); if (!open.length) open = all.filter(v => v.name === '파란 자동차').slice(0, 1);
   if (!dv.car || !open.includes(dv.car)) dv.car = open.find(v => v.name === STATE.dcar) || open[0];
-  $('dvCars').innerHTML = open.map(v => `<button class="dvcar" data-v="${VEH.indexOf(v)}" aria-pressed="${v === dv.car}" aria-label="${v.name}"><img src="${v.file}" alt=""><span>${v.name}</span><i class="dvchk">${DV_CHK}</i></button>`).join('')
-    + all.filter(v => !open.includes(v)).map(v => `<div class="dvcar lock" aria-label="${v.name} 잠김"><img src="${v.file}" alt=""><span>차고에서 모으면 열려요</span></div>`).join('');
+  $('dvCars').innerHTML = open.map(v => `<button class="dvcar" data-v="${VEH.indexOf(v)}" aria-pressed="${v === dv.car}" aria-label="${T.name(v)}"><img src="${v.file}" alt=""><span>${T.name(v)}</span><i class="dvchk">${DV_CHK}</i></button>`).join('')
+    + all.filter(v => !open.includes(v)).map(v => `<div class="dvcar lock" aria-label="${T.locked(T.name(v))}"><img src="${v.file}" alt=""><span>${T.lock}</span></div>`).join('');
   dvGoText(); dvPickHead();
 };
 const dvToPick = () => {
-  dv.gen++; dv.q = null; dv.want = false; stopVoice();
+  dv.gen++; dv.q = null; dv.want = false; stopVoice(); dvBlink(null);
   if (dv.snd) try { dv.snd.stopEngine(); } catch(e) {}
   $('dvRun').hidden = true; $('dvPick').hidden = false; $('dvEnd').hidden = true;
   dvPickRender();
 };
 const dvProg = () => {
   const n = Math.min(dv.i + 1, 5);
-  $('dvProg').innerHTML = `${dlv}단계 · 갈림길 ${n}/5<span>${[1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+  $('dvProg').innerHTML = `${DT().prog(dlv(), n)}<span>${[1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</span>`;
   $('dvStar').textContent = stars;
 };
 const dvPopWait = async g => { while (dvAlive(g) && (!$('gPop').hidden || !$('rEvo').hidden)) await dvT(200); };
+const dvClear = () => { $('dvAsk').hidden = $('dvOk').hidden = $('dvTw').hidden = $('dvCap').hidden = $('dvBonus').hidden = true; $('dvHear').classList.remove('pulse'); };
+const dvSnap = () => { const r = $('dvRun'); r.classList.add('snap'); r.classList.remove('turnL', 'turnR', 'turnC'); void r.offsetWidth; r.classList.remove('snap'); };
 const dvRoad = async (g, ms) => {
   dv.q = null; dv.lock = true;
-  const r = $('dvRun'); r.classList.add('snap'); r.classList.remove('turnL', 'turnR', 'turnC'); void r.offsetWidth; r.classList.remove('snap');
-  dvScene('road'); $('dvSigns').innerHTML = ''; $('dvAsk').hidden = $('dvOk').hidden = $('dvTw').hidden = true; $('dvMsg').hidden = false; dvProg();
+  dvSnap(); dvScene('road'); $('dvSigns').innerHTML = ''; dvClear();
+  $('dvMsgT').textContent = dv.i ? DT().road : DT().road1; $('dvMsg').hidden = false; dvProg();
   await dvT(ms); if (!dvAlive(g)) return;
-  dvS('slowDown'); dvS('blinker');   /* 갈림길에 다가가요: 엔진을 낮추고 깜빡이 */
+  dvS('slowDown');   /* 갈림길에 다가가요: 엔진을 낮춰요 */
   await dvT(900);
+};
+const dvAsk = (q, no) => {
+  const T = DT();
+  $('dvAskT').innerHTML = no ? T.again : T.ask; $('dvAsk').hidden = false;
+  if (T.cap) { const k = $('dvAsk'); $('dvCapT').innerHTML = T.cap(q.ans, no); $('dvCap').hidden = false; $('dvCap').style.top = Math.max(180, k.offsetTop + k.offsetHeight + 12) + 'px'; }
 };
 const dvFork = async g => {
   const q = dv.q = dv.round[dv.i];
   $('dvMsg').hidden = true;
   dvScene(q.signs.length === 3 ? 'fork3' : 'fork2'); dvSigns(q);
   await dvT(RMQ.matches ? 150 : 900); if (!dvAlive(g)) return;
-  $('dvAsk').hidden = false; dv.lock = false;
-  dvSay(dv.ask ? [KO('dv-ask', '들리는 낱말 쪽으로 가 볼까?'), KHW(q.ans)] : [KHW(q.ans)]); dv.ask = false;
+  dvAsk(q, false); dv.lock = false;
+  dvSay(DT().vQ(q.ans));
   return new Promise(res => { dv.res = res; });
 };
 const dvRun = async () => {
-  const g = ++dv.gen; dv.i = 0; dv.got = 0; dv.round = dvRound(); dv.ask = true;
+  const g = ++dv.gen; dv.i = 0; dv.got = 0; dv.round = dvRound();
   $('dvEnd').hidden = true;
   while (dv.i < 5) {
     await dvRoad(g, dv.i ? 2200 : 2600); if (!dvAlive(g)) return;
@@ -3971,53 +4054,59 @@ const dvRun = async () => {
     await dvFork(g); if (!dvAlive(g)) return;
     dv.i++;
   }
-  dv.i = 4; dvProg();
-  const r = $('dvRun'); r.classList.add('snap'); r.classList.remove('turnL', 'turnR', 'turnC'); void r.offsetWidth; r.classList.remove('snap');
-  dvScene('road'); $('dvSigns').innerHTML = ''; $('dvAsk').hidden = $('dvOk').hidden = $('dvTw').hidden = $('dvMsg').hidden = true;
+  dv.i = 4; dvProg(); dvSnap();
+  dvScene('road'); $('dvSigns').innerHTML = ''; dvClear(); $('dvMsg').hidden = true;
   dvS('slowDown');
   await dvPopWait(g); if (!dvAlive(g)) return;
-  $('dvGot').textContent = `별 ${dv.got}개를 모았어요`; $('dvEnd').hidden = false;
-  dvSay([KO('dv-end', '도착! 갈림길을 모두 지났어요!'), kPraise()]);
+  $('dvGot').textContent = DT().got(dv.got); $('dvEnd').hidden = false;
+  dvSay(DT().vEnd());
 };
 const DV_TW = [[10, 30, 26, '#ffd43b', 0], [82, 28, 22, '#fff', -.5], [23, 45, 18, '#fff', -.9], [77, 43, 28, '#ffd43b', -.3], [46, 30, 16, '#ffd43b', -1.1]];
 const dvChoose = async b => {
-  const q = dv.q, g = dv.gen; if (dv.lock || !q) return;
-  if (b.dataset.w !== q.ans) {   /* 오답: 살짝 흔들리고 뿅, 낱말을 다시 읽어 줘요. 벌점 없음 */
+  const q = dv.q, g = dv.gen, T = DT(); if (dv.lock || !q) return;
+  if (b.dataset.w !== q.ans) {   /* 오답: 표지판이 흔들리고 뿅, 듣기 버튼이 콩콩, 낱말을 다시 읽어 줘요. 벌점 없음 */
     b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
-    dvS('wrong'); dvSay([PT_VOICE.again, KHW(q.ans)]); return;
+    clearTimeout(b.tm); b.tm = setTimeout(() => b.classList.remove('shake'), 1500);
+    $('dvHear').classList.add('pulse'); dvAsk(q, true);
+    dvS('wrong'); dvSay(T.vNo(q.ans)); return;
   }
   dv.lock = true;
+  const k = q.signs.indexOf(q.ans), side = q.signs.length === 3 ? 'LCR'[k] : 'LR'[k], bonus = dv.blink && dv.blink === side;
   $('dvSigns').querySelectorAll('.dsign').forEach(x => x.classList.add(x === b ? 'ok' : 'dim'));
   b.insertAdjacentHTML('beforeend', `<span class="dchk">${DV_CHK}</span>`);
   dvS('ding');
-  $('dvAsk').hidden = true; $('dvOkW').textContent = `${q.ans} 쪽으로 출발~`; $('dvOk').hidden = false;
+  dvClear(); $('dvOkW').textContent = T.okW(q.ans); $('dvOk').hidden = false;
   $('dvTw').innerHTML = DV_TW.map(([x, y, s, c, d]) => `<svg class="dvtwk" style="left:${x}%;top:${y}%;animation-delay:${d}s" width="${s}" height="${s}" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9L2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z" fill="${c}"/></svg>`).join(''); $('dvTw').hidden = false;
-  addStar(1); dv.got++; $('dvStar').textContent = stars;   /* 별·차고·하루 기록 */
+  addStar(1); dv.got++;   /* 별·차고·하루 기록 */
+  if (bonus) { addStar(1); dv.got++; $('dvBonus').hidden = false; }   /* 정답 쪽 깜빡이를 켜고 골랐으면 보너스 별 */
+  $('dvStar').textContent = stars;
   await dvT(650); if (!dvAlive(g)) return;
-  const said = dvSay([KO('dingdongdaeng', '딩동댕!'), KHW(q.ans), KO('dv-go', '쪽으로 출발!')]);
+  const said = dvSay([...T.vOk(q.ans), ...(bonus ? [T.vSig()] : [])]);
   await Promise.all([said, dvT(1500)]); if (!dvAlive(g)) return;
   await dvPopWait(g); if (!dvAlive(g)) return;
-  const k = q.signs.indexOf(q.ans), side = q.signs.length === 3 ? 'LCR'[k] : 'LR'[k];
+  dvBlink(null);   /* 길을 고르면 깜빡이는 저절로 꺼져요 */
   $('dvRun').classList.add('turn' + side); dvS('revUp');   /* 그쪽으로 꺾으며 부릉 */
   await dvT(RMQ.matches ? 300 : 1150); if (!dvAlive(g)) return;
   if (dv.res) { const r = dv.res; dv.res = null; r(); }
 };
-const driveOpen = lv => {
-  if (lv) { dlv = lv; saveState({ dlv }); }
+const driveOpen = (lang, lv) => {
+  dv.lang = lang === 'en' ? 'en' : 'ko';
+  if (lv) { DLV[dv.lang] = lv; saveState(dv.lang === 'en' ? { dlvEn: lv } : { dlv: lv }); }
   if (rOn) robotClose();
-  closeMenu(); micOff(); stopVoice(); KO_PLAY[kg].stop(); if (auto) goNext();
+  closeMenu(); micOff(); stopVoice(); if (dv.lang === 'en') EN_PLAY[eg].stop(); else KO_PLAY[kg].stop(); if (auto) goNext();
   dv.on = true; dv.want = false;
   document.documentElement.classList.add('dvon');
   $('drive').hidden = false; $('dvRun').hidden = true; $('dvPick').hidden = false; $('dvEnd').hidden = true;
   $('drive').style.setProperty('--ph', innerHeight < 760 ? '160px' : '200px');
-  dvMuteDraw(); dvPickRender();
+  dvLangDraw(); dvBlink(null); dvPickRender();
 };
 const driveClose = () => {
   if (!dv.on) return;
-  dv.on = false; dv.gen++; dv.q = null; dv.want = false; dv.res = null; clearTimeout(dv.pv); stopVoice();
+  dv.on = false; dv.gen++; dv.q = null; dv.want = false; dv.res = null; clearTimeout(dv.pv); stopVoice(); dvBlink(null);
   if (dv.snd) { try { dv.snd.dispose(); } catch(e) {} dv.snd = null; }
   $('drive').hidden = true; document.documentElement.classList.remove('dvon');
   if (!$('korean').hidden) KO_PLAY[kg].start();
+  if (!$('english').hidden) EN_PLAY[eg].start();
   renderGameBtn();
 };
 $('drive').addEventListener('click', e => {
@@ -4025,7 +4114,7 @@ $('drive').addEventListener('click', e => {
   const m = e.target.closest('[data-dvmute]');
   if (m) { dvMute = !dvMute; try { localStorage.setItem('jiho-drive-mute', dvMute ? '1' : '0'); } catch(e) {} if (dv.snd) dv.snd.setMuted(dvMute); dvMuteDraw(); return; }
   const c = e.target.closest('.dvcar:not(.lock)');
-  if (c) {   /* 탈것 고르기: 노란 테두리와 체크, 보닛 색, 그 탈것 소리로 "부릉!" */
+  if (c) {   /* 탈것 고르기: 노란 테두리와 체크, 보닛 색, 그 탈것 소리로 "부릉!" (아이스크림 트럭은 노래) */
     dv.car = VEH[+c.dataset.v]; saveState({ dcar: dv.car.name });
     $('dvCars').querySelectorAll('.dvcar').forEach(x => x.setAttribute('aria-pressed', x === c));
     dvGoText(); dvPickHead();
@@ -4034,8 +4123,9 @@ $('drive').addEventListener('click', e => {
     return;
   }
   const s = e.target.closest('.dsign'); if (s) { dvChoose(s); return; }
-  if (e.target.closest('#dvHear')) { if (dv.q) dvSay([KHW(dv.q.ans)]); return; }
-  if (e.target.closest('#dvHood .dvhp')) { const h = $('dvHoodIn'); h.classList.remove('honk'); void h.getBoundingClientRect(); h.classList.add('honk'); dvS('horn'); return; }
+  const bl = e.target.closest('[data-blink]'); if (bl) { dvBlink(dv.blink === bl.dataset.blink ? null : bl.dataset.blink); return; }
+  if (e.target.closest('#dvHear')) { if (dv.q) dvSay([DT().word(dv.q.ans)]); return; }
+  if (e.target.closest('#dvHorn')) { const h = $('dvHoodIn'); if (h) { h.classList.remove('honk'); void h.getBoundingClientRect(); h.classList.add('honk'); } dvS('horn'); return; }
   if (e.target.closest('#dvAgain')) { $('dvEnd').hidden = true; dvS('drive', dv.car.sound); dvRun(); return; }
   if (e.target.closest('#dvOther')) { dvToPick(); return; }
 });
@@ -4048,19 +4138,20 @@ $('dvGo').addEventListener('click', () => {
 });
 /* 화면이 꺼지면 소리 정리, 돌아와서 처음 누를 때 다시 시동 */
 $('drive').addEventListener('pointerdown', () => { if (dv.on && dv.want && (!dv.snd || !dv.snd.eng)) dvS('drive', dv.car.sound); }, true);
-document.addEventListener('visibilitychange', () => { if (document.hidden && dv.snd) { try { dv.snd.dispose(); } catch(e) {} dv.snd = null; } });
-addEventListener('pagehide', () => { if (dv.snd) { try { dv.snd.dispose(); } catch(e) {} dv.snd = null; } });
+const dvOff = () => { if (dv.snd) { try { dv.snd.dispose(); } catch(e) {} dv.snd = null; } if (dv.blink) dvBlink(null); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) dvOff(); });
+addEventListener('pagehide', dvOff);
 addEventListener('resize', () => {
   if (!dv.on) return;
   $('drive').style.setProperty('--ph', innerHeight < 760 ? '160px' : '200px');
   if (!$('dvPick').hidden) dvPickHead();
-  else { dvSky(); dvHoodDraw(); const keep = $('dvSigns').innerHTML; dvScene(dv.mode); $('dvSigns').innerHTML = keep; dvSignsPos(); }
+  else { dvSky(); dvHoodDraw(); dvScene(dv.mode); dvSignsPos(); }
 });
 dvMuteDraw();
-['dv-ask', 'dv-go', 'dv-end'].forEach(id => load(`sounds/ko/${id}.mp3`));
-/* 게임 목록 다섯 번째: 노란 칸 + "새 놀이" + 단계 1·2·3 (시안 korean-menu-5-games) */
-const DV_MENU = () => `<div class="gitem gdrive" role="group" aria-label="갈림길 드라이브"><button class="gdmain" data-drive><span class="gico">${DV_ICO}</span><span><b>갈림길 드라이브</b><small>듣고 갈 길 고르기</small></span></button>`
-  + `<div class="gdlv" role="group" aria-label="단계">${[1, 2, 3].map(n => `<button data-dlv="${n}" aria-label="${n}단계" aria-pressed="${n === dlv}">${n}</button>`).join('')}</div><span class="gnew">새 놀이</span></div>`;
+['dv-q', 'dv-go', 'dv-end', 'dv-sig'].forEach(id => load(`sounds/ko/${id}.mp3`));
+/* 게임 목록: 한글판은 다섯 번째, 영어판은 맨 아래. 노란 칸 + "새 놀이" + 단계 1·2·3 (시안 ko-menu-5-games) */
+const DV_MENU = lang => `<div class="gitem gdrive" role="group" aria-label="${DV_TXT[lang].area}"><button class="gdmain" data-drive="${lang}"><span class="gico">${DV_ICO}</span><span><b${lang === 'en' ? ' class="en"' : ''}>${DV_TXT[lang].area}</b><small>듣고 갈 길 고르기</small></span></button>`
+  + `<div class="gdlv" role="group" aria-label="단계">${[1, 2, 3].map(n => `<button data-dlv="${n}" data-lang="${lang}" aria-label="${n}단계" aria-pressed="${n === DLV[lang]}">${n}</button>`).join('')}</div><span class="gnew">새 놀이</span></div>`;
 const showTab = (view, quiet) => {
   if (dv.on) driveClose();
   if (rOn) { rOn = null; $('robot').hidden = true; }
