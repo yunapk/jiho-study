@@ -1045,6 +1045,89 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .gnext{margin:12px 0 0;text-align:center;font-size:16px;color:#857d70;flex:none}
 @media (prefers-reduced-motion:reduce){.slot.flash{animation:none;box-shadow:0 0 0 4px #e3b75a}}
 /* 새 차 "짜잔!" 팝업 (세 탭 공통) */
+.revo{position:fixed;inset:0;z-index:60;background:rgba(15,25,40,.6);display:grid;place-items:center;padding:16px}
+.revo[hidden]{display:none}
+.revocard{width:min(340px,100%);background:#1f2a4d;border-radius:28px;padding:20px 18px 18px;text-align:center;color:#fff;box-shadow:0 8px 0 #141c36}
+.revomsg{margin:0;font-size:20px}
+.revoart{position:relative;height:210px;margin:6px auto 0;width:220px}
+#rEvo .rays{position:absolute;left:0;top:0;width:220px;height:210px;animation:raysA 6s linear 1 forwards;transform-box:fill-box;transform-origin:50% 50%}
+#rEvo .old,#rEvo .new{position:absolute;left:50%;bottom:0;height:196px;aspect-ratio:260/355;margin-left:-72px}
+#rEvo .old{animation:oldA 6s ease-in-out 1 forwards;transform-origin:50% 100%}
+#rEvo .new{animation:newA 6s ease-in-out 1 forwards;transform-origin:50% 100%}
+#rEvo .flash{position:absolute;left:50%;top:50%;width:170px;height:170px;margin:-85px 0 0 -85px;border-radius:50%;background:radial-gradient(circle,#fff 0,#fff 45%,rgba(255,255,255,0) 70%);animation:flashA 6s ease-in-out 1 forwards;transform-origin:50% 50%}
+#rEvo .twk{position:absolute;font-style:normal;color:#ffe28a;font-size:22px;animation:twk 6s ease-in-out 1 forwards}
+#rEvo .tada{animation:tadaA 6s ease-in-out 1 forwards}
+.tada b{display:block;font-size:30px;color:#ffd43b;line-height:1.2;margin-top:4px}
+.tada p{margin:2px 0 0;font-size:22px}
+.tada small{display:block;font-size:15px;color:#cfd8ee;margin-top:4px}
+.tada small:empty{display:none}
+.tada .rgo{color:#ffd43b}
+.revok{margin-top:14px;min-height:50px;padding:0 30px;border:0;border-radius:999px;background:#ffc93c;box-shadow:0 4px 0 #e0a412;color:#3a2a00;font:inherit;font-size:21px}
+@keyframes oldA{0%,10%{transform:translateY(0);filter:brightness(1);opacity:1}20%{transform:translateY(-6px) rotate(-3deg)}26%{transform:translateY(-6px) rotate(3deg)}32%{transform:translateY(-8px) rotate(-3deg);filter:brightness(1.6)}42%{filter:brightness(6);opacity:1}48%,100%{opacity:0;filter:brightness(6)}}
+@keyframes flashA{0%,38%{transform:scale(0);opacity:0}48%{transform:scale(1);opacity:1}62%,100%{transform:scale(1.6);opacity:0}}
+@keyframes newA{0%,48%{transform:scale(.4);opacity:0;filter:brightness(6)}56%{transform:scale(1.12);opacity:1;filter:brightness(2.5)}64%{transform:scale(.96);filter:brightness(1)}70%,100%{transform:scale(1);opacity:1}}
+@keyframes raysA{0%,46%{opacity:0;transform:rotate(0)}56%{opacity:.9}100%{opacity:.6;transform:rotate(60deg)}}
+@keyframes tadaA{0%,56%{opacity:0;transform:scale(.6)}64%{opacity:1;transform:scale(1.08)}70%,100%{opacity:1;transform:scale(1)}}
+@keyframes twk{0%,50%{opacity:0}60%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#rEvo .old,#rEvo .flash,#rEvo .rays{animation:none;opacity:0}#rEvo .new,#rEvo .tada,#rEvo .twk{animation:none;opacity:1}}
+/* 로봇 친구 화면 */
+#robot:not([hidden]){display:flex;flex-direction:column;height:calc(100vh - var(--headH,0px) - 14px);height:calc(100svh - var(--headH,0px) - 14px);padding-bottom:max(22px,env(safe-area-inset-bottom))}
+#robot .card{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:10px;background:#fff;box-shadow:0 6px 0 #dfe7f1;text-align:left}
+#robot .card[hidden]{display:none}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rtop h2{margin:0;font-size:22px;color:#2B3445;white-space:nowrap}
+.rbadge{background:#eaf4ff;color:#1d4f8c;border-radius:999px;padding:5px 12px 4px;font-size:14px;white-space:nowrap}
+.rbadge.gold{background:#fff3cf;color:#8a5a00}
+.rroom{position:relative;flex:1 1 0;min-height:150px;max-height:226px;border-radius:20px;background:#eef4fb;overflow:hidden}
+.rroom::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:#dde8f5}
+.rstage{position:absolute;left:0;right:0;top:0;bottom:12px;display:flex;justify-content:center;align-items:flex-end;z-index:1;pointer-events:none}
+.rbot{height:calc(100% - 14px);aspect-ratio:260/355;border:0;padding:0;background:none;pointer-events:auto;touch-action:manipulation}
+.rbot.jump{animation:rjump .55s cubic-bezier(.3,1.4,.5,1)}
+@keyframes rjump{40%{transform:translateY(-28px)}70%{transform:translateY(2px)}}
+.rtip{position:absolute;left:12px;top:10px;font-size:13px;color:#6b7a90;z-index:2}
+.rbub{position:absolute;right:12px;top:10px;z-index:2;background:#fff;border:3px solid #2f7fd8;border-radius:18px;padding:0 14px;font-size:24px;font-weight:800;line-height:1.45;color:#2B3445;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbub::after{content:"";position:absolute;left:14px;bottom:-9px;width:12px;height:12px;background:#fff;border:3px solid #2f7fd8;border-top:0;border-left:0;transform:rotate(45deg)}
+.rbub{overflow:visible}
+.rstk i{position:absolute;font-style:normal;font-size:20px;line-height:1;transform:rotate(var(--r,0deg));z-index:1}
+.rsv svg{width:100%;height:100%;display:block;overflow:visible}
+.rsv .bot{animation:rbob 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.rsv .shadow{animation:rshad 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.rsv .eyes{animation:rblink 4.5s infinite;transform-box:fill-box;transform-origin:50% 50%}
+.rsv .core{animation:rpulse 2s ease-in-out infinite}
+@keyframes rbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes rshad{0%,100%{transform:scale(1);opacity:.13}50%{transform:scale(.8);opacity:.08}}
+@keyframes rblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes rpulse{0%,100%{opacity:1}50%{opacity:.6}}
+.rbase .rsv .bot,.rbase .rsv .shadow,.rbase .rsv .core{animation:none}   /* 기지에서는 눈 깜빡임만 */
+@media (prefers-reduced-motion:reduce){.rsv .bot,.rsv .shadow,.rsv .eyes,.rsv .core,.rbot.jump{animation:none}}
+.rinfo{display:flex;flex-direction:column;gap:10px;flex:none}
+.rdots{position:relative;display:flex;justify-content:space-between;padding:0 6px}
+.rdots::before{content:"";position:absolute;left:24px;right:24px;top:10px;height:3px;background:#e3e9f2;border-radius:2px}
+.rdot{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;color:#8a97a8;width:44px}
+.rdot i{width:16px;height:16px;margin:2px 0;border-radius:50%;background:#e3e9f2}
+.rdot.past i{background:#5cc26e}
+.rdot.now i{width:22px;height:22px;margin:-1px 0;background:#2f7fd8;box-shadow:0 0 0 4px rgba(47,127,216,.22),0 0 10px rgba(47,127,216,.5)}
+.rdot.now{color:#1d4f8c}
+.rpl{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:#3a4250;margin-bottom:5px}
+.rpl b{font-weight:normal;color:#2f7fd8}
+.rbar{height:14px;border-radius:7px;background:#e3e9f2;overflow:hidden}
+.rbar i{display:block;height:100%;width:0;background:#2f7fd8;border-radius:7px;transition:width .4s}
+.rwords{display:flex;align-items:center;gap:8px;min-height:30px}
+.rwords>span{flex:none;font-size:13px;color:#6b7a90;white-space:nowrap}
+.rchips{display:flex;gap:6px;flex-wrap:wrap;overflow:hidden;max-height:30px;min-width:0}
+.rchips b{background:#eaf4ff;color:#1d4f8c;border-radius:999px;padding:1px 12px;font-size:18px;font-weight:800;line-height:28px}
+.rchips em{font-style:normal;font-size:14px;color:#9aa8bb}
+.rbtn{min-height:48px;border:0;border-radius:16px;background:#2f7fd8;color:#fff;box-shadow:0 4px 0 #1d5ea8;font:inherit;font-size:20px;flex:none}
+.rbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #1d5ea8}
+.rgrid{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,170px));gap:10px;align-content:center}
+.rcell{min-height:0;border-radius:20px;border:3px solid #ffc93c;background:#fffaf0;display:flex;flex-direction:column;align-items:center;padding:6px 6px 8px;text-align:center}
+.rcell .rpic{flex:1 1 0;min-height:0;aspect-ratio:260/355;max-width:100%}
+.rcell b{font-size:15px;color:#2B3445;font-weight:normal;margin-top:2px;white-space:nowrap}
+.rcell small{font-size:13px;color:#6b7a90;white-space:nowrap}
+.rcell.now{border-color:#2f7fd8;background:#eef6ff}
+.rcell.wait{border-style:dashed;border-color:#c9d6e6;background:#f6f9fc}
+.rq{flex:1 1 0;min-height:0;display:grid;place-items:center}
+.rq span{width:64px;height:64px;border-radius:18px;background:#e3e9f2;display:grid;place-items:center;font-size:34px;color:#9aa8bb}
 .gpop{position:fixed;inset:0;z-index:50;background:rgba(58,66,80,.55);display:grid;place-items:center;padding:16px}
 .gpop[hidden]{display:none}
 .gpcard{width:min(332px,100%);background:#fff;border-radius:28px;box-shadow:0 8px 0 #e7dfcf;padding:20px 18px 18px;text-align:center;color:#3a4250;animation:gpop .5s cubic-bezier(.3,1.4,.5,1) both;box-sizing:border-box}
@@ -1098,6 +1181,29 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
     <div class="ktop"><p class="eq2">낱말과 그림을 이어 봐요</p><span class="mset" id="kmset">1 / 3</span></div>
     <div class="mboard" id="kmboard"></div>
     <p class="mhint">낱말에서 그림까지 손가락으로 쭉 그어요</p>
+  </div>
+</section>
+<!-- 로봇 친구 (2026-12-06): 논 날 수만큼 로봇이 자라요. 그림은 assets/robots/robot-<로봇>-<단계>.svg 를 fetch 해서 그대로 넣어요 -->
+<section id="robot" aria-label="로봇 친구" hidden>
+  <div class="card rhome" id="rHome">
+    <div class="rtop"><h2>지호의 로봇</h2><span class="rbadge" id="rBadge"></span></div>
+    <div class="rroom" id="rRoom">
+      <div class="rstk" id="rStk" aria-hidden="true"></div>
+      <span class="rtip">톡 누르면 인사해요</span>
+      <div class="rbub en" id="rBub" aria-live="polite">hi!</div>
+      <div class="rstage"><button class="rbot rsv" id="rBot" aria-label="로봇에게 인사하기"></button></div>
+    </div>
+    <div class="rinfo">
+      <div class="rdots" id="rDots"></div>
+      <div class="rprog"><div class="rpl"><span id="rNext"></span><b id="rLeft"></b></div><div class="rbar"><i id="rFill"></i></div></div>
+      <div class="rwords"><span>로봇이 배운 단어</span><div class="rchips en" id="rWords"></div></div>
+      <button class="rbtn" id="rToBase">로봇 기지</button>
+    </div>
+  </div>
+  <div class="card rbase" id="rBase" hidden>
+    <div class="rtop"><h2>지호의 로봇 기지</h2><span class="rbadge gold" id="rDone"></span></div>
+    <div class="rgrid" id="rGrid"></div>
+    <button class="rbtn" id="rToHome">로봇 집으로</button>
   </div>
 </section>
 <section class="garage" id="garage" aria-labelledby="gTitle">
@@ -1174,6 +1280,11 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
   #math .outs{grid-template-columns:repeat(3,58px)}
   #math .inc>.cars{flex-wrap:nowrap;max-width:none}  /* 넓은 화면: 들어올 차를 한 줄로 */
   #math .inc{min-height:36px}
+  #robot .rhome{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto minmax(0,1fr);gap:10px 18px}
+  #robot .rhome .rtop{grid-column:1/-1}
+  #robot .rhome .rroom{max-height:none;min-height:0}
+  #robot .rhome .rinfo{justify-content:space-between}
+  .rgrid{grid-template-columns:repeat(4,1fr);grid-template-rows:minmax(0,220px)}
   #truck .rpanel{max-width:250px}   /* 펼친 화면은 세로가 짧아 로켓·별을 작게 */
   #truck .sslot{flex-basis:76px}
   #math .choices{gap:16px}
@@ -1183,6 +1294,19 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 <div class="gshade" id="gShade" hidden></div>
 <div class="gmenu" id="gMenu" role="dialog" aria-label="게임 고르기" hidden></div>
 <svg class="zoom" id="zoom" aria-hidden="true"><use width="100%" height="100%" href="#g-race"/></svg>
+<!-- 로봇 진화 "짜잔" (새 차 팝업보다 위) -->
+<div class="revo" id="rEvo" role="dialog" aria-modal="true" aria-labelledby="rEvoT" hidden>
+  <div class="revocard">
+    <p class="revomsg" id="rEvoT">어? 로봇이 반짝반짝...</p>
+    <div class="revoart">
+      <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="#ffe28a"><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(0)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(30)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(60)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(90)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(120)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(150)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(180)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(210)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(240)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(270)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(300)"/><path d="M-6 -30L0 -98L6 -30Z" transform="rotate(330)"/></g></svg>
+      <div class="old rsv" id="rOld"></div><div class="new rsv" id="rNew"></div><div class="flash"></div>
+      <i class="twk" style="left:12%;top:18%">✦</i><i class="twk" style="right:10%;top:26%">✦</i><i class="twk" style="left:18%;bottom:20%">✦</i><i class="twk" style="right:16%;bottom:14%">✦</i>
+    </div>
+    <div class="tada"><b>짜잔!</b><p id="rEvoName"></p><small id="rEvoParts"></small><small class="rgo" id="rEvoGo"></small></div>
+    <button class="revok" id="rEvoOk">우와, 좋아!</button>
+  </div>
+</div>
 <div class="gpop" id="gPop" role="dialog" aria-modal="true" aria-labelledby="gpTitle" hidden>
   <div class="gpcard"><h2 id="gpTitle">짜잔!</h2><p>새 자동차를 얻었어요</p>
     <div class="gpart" aria-hidden="true"><div class="gprays"></div><svg id="gpVeh"></svg></div>
@@ -1349,7 +1473,55 @@ $('gpGo').addEventListener('click', () => {   /* 차고로 가서 방금 얻은 
 });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('gPop').hidden) gpClose(); });
 const RMQ = matchMedia('(prefers-reduced-motion: reduce)');
+/* ---------- 하루 기록 · 로봇 친구 (2026-12-06) ----------
+   어느 게임이든 그날 처음 맞히면 "논 날" 하루(기기 날짜). jiho-days = ['2026-12-06', ...] 늘기만 해요(연속 기록 없음, 빠진 날도 줄지 않아요).
+   로봇은 논 날 수로만 정해져요(rState): 로봇이 온 날(캡슐)부터 센 논 날 a 로 단계, 대장이 된 다음 논 날에 다음 로봇 캡슐.
+   ROBOTS 에 더하면 로봇이 늘어요(그림 assets/robots/robot-<id>-<1~5>.svg). */
+const ROBOTS = [
+  { id: 'jiho', name: '지호 로봇', th: [1, 7, 20, 50] },   /* th: 아기 · 꼬마 · 어린이 · 대장이 되는 날(a) */
+  { id: 'scout', name: '스카우트', th: [1, 6, 15, 30], extra: { 3: '머리 지느러미' } },
+  { id: 'guardian', name: '가디언', th: [1, 6, 15, 30], extra: { 3: '입 모양 그릴' } },
+  { id: 'star', name: '스타', th: [1, 6, 15, 30], extra: { 3: '금빛 뿔', 5: '금빛 날개' } },
+];
+const R_STAGE = ['', '캡슐', '아기', '꼬마', '어린이', '대장'];
+const R_PARTS = { 2: '몸과 팔다리', 3: '손가락·가슴 코어·귀 센서', 4: '어깨 갑옷·다리 피스톤·무릎 보호대', 5: '팔 갑옷·등 추진기' };
+const R_STK = ['⭐', '⚡', '❤️', '🌈', '🚗'];
+const ROBOT_HI = {w:'hi'};   /* tools/tts-build.mjs 가 sounds/en/hi.mp3 를 만들어요 */
+const lsGet = (k, f) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? f : v; } catch(e) { return f; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
+const dayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+let playDays = (a => Array.isArray(a) ? a.filter(x => typeof x === 'string') : [])(lsGet('jiho-days', []));
+let enWords = (a => Array.isArray(a) ? a.filter(x => typeof x === 'string') : [])(lsGet('jiho-words', []));
+const rStageOf = (R, a) => a >= R.th[3] ? 5 : a >= R.th[2] ? 4 : a >= R.th[1] ? 3 : a >= R.th[0] ? 2 : 1;
+const rState = (n = playDays.length) => {   /* k: 지금 로봇, a: 온 날부터 센 논 날(온 날 0), done: 다 키운 로봇 수 */
+  const last = Math.max(0, n - 1); let arr = 0, k = 0;
+  for (;;) {
+    const R = ROBOTS[k], lead = arr + R.th[3];
+    if (last <= lead || k === ROBOTS.length - 1) {
+      const a = Math.max(0, last - arr), stage = rStageOf(R, a), full = a >= R.th[3];
+      return { k, a, stage, arr, done: k + (full ? 1 : 0), all: full && k === ROBOTS.length - 1 };
+    }
+    arr = lead + 1; k++;
+  }
+};
+const rStickers = (R, a) => {   /* 단계 사이 3일마다 스티커 하나 */
+  const out = [], start = [0, 0, R.th[0], R.th[1], R.th[2], R.th[3]];
+  for (let j = 1; j <= a; j++) { const sg = rStageOf(R, j), off = j - start[sg]; if (sg < 5 && off > 0 && off % 3 === 0) out.push(R_STK[out.length % R_STK.length]); }
+  return out;
+};
+let evoQ = [];
+const dayPlay = word => {
+  if (word) { enWords = [word, ...enWords.filter(x => x !== word)].slice(0, 8); lsSet('jiho-words', enWords); }
+  const t = dayKey();
+  if (!playDays.includes(t)) {
+    const b = rState(); playDays.push(t); lsSet('jiho-days', playDays);
+    const a = rState();
+    if (a.k === b.k && a.stage > b.stage) evoShow(a.k, b.stage, a.stage);
+  }
+  if (rOn) renderRobot();
+};
 const addStar = n => {
+  dayPlay();
   stars += n;
   $('starCount').textContent = stars;
   try { localStorage.setItem('jiho-stars', stars); } catch(e) {}
@@ -1560,6 +1732,7 @@ const praise = heard => {
   const c = EN_CHEER[enCheer++ % EN_CHEER.length];
   $('fb').innerHTML = `${c[1]} ${c[2]}<span class="heard">들은 말: ${esc(heard)}</span>`;
   speak([KO(c[0], c[1])]);
+  dayPlay(WORDS[wi].w);
   if (!done.has(wi)) { done.add(wi); addStar(1); }
 };
 const tryAgain = heard => {
@@ -1781,7 +1954,7 @@ const startAuto = async (items, spoken, finished, fb = $('mfb'), next = nextQ) =
   const me = auto = { timers: [], skip: null, next };
   fb.innerHTML = '<div class="auto"><i></i><i></i><i></i><span>톡 누르면 바로 다음 문제</span></div>';
   me.skip = e => {
-    if (e.target.closest && e.target.closest('#gameBtn, #gMenu, #gShade, #gPop')) return;  /* 게임 메뉴는 스스로 새 문제를 내요 */
+    if (e.target.closest && e.target.closest('#gameBtn, #gMenu, #gShade, #gPop, #rEvo')) return;  /* 게임 메뉴는 스스로 새 문제를 내요 */
     goNext();
   };
   /* 정답을 누른 그 손가락이 바로 건너뛰지 않도록 다음 틱부터 들어요 */
@@ -1795,7 +1968,7 @@ const startAuto = async (items, spoken, finished, fb = $('mfb'), next = nextQ) =
   let talked = false; spoken.then(() => { talked = true; });
   me.timers.push(setTimeout(function wait() {
     if (auto !== me) return;
-    if (talked && $('gPop').hidden) goNext(); else me.timers.push(setTimeout(wait, 150));   /* 새 차 팝업이 떠 있으면 닫을 때까지 */
+    if (talked && $('gPop').hidden && $('rEvo').hidden) goNext(); else me.timers.push(setTimeout(wait, 150));   /* 새 차 팝업이 떠 있으면 닫을 때까지 */
   }, total));
 };
 renderHouse();
@@ -2429,6 +2602,7 @@ const tryPair = (a, b, line) => {
   w.classList.add('ok'); p.classList.add('ok');
   addPair(w, p);
   speak([cfg.say(w.dataset.w)]);
+  dayPlay(cfg.wcls === 'en' ? w.dataset.w : undefined);
   if (mPairs.length < 3) return;
   /* 세트 완성: 단어 소리 → 칭찬, 별 1개, 말이 끝나고 잠깐 뒤 다음 세트 */
   mBusy = true;
@@ -2609,7 +2783,7 @@ const SAY_JOB = {
   check: texts => sayMiss >= 2 ? texts.find(t => /[a-z0-9]/i.test(t)) : texts.find(t => sayScore(t).ratio === 1),   /* 두 번 틀렸으면 세 번째는 소리만 내도 */
   soon: texts => { let best = null, r = 0; texts.forEach(t => { const x = sayScore(t).ratio; if (x >= 0.7 && x > r) { r = x; best = t; } }); return best; },
   hit: heard => {
-    sayOk = true;
+    sayOk = true; dayPlay(curSay().k.split(' ')[0]);
     const c = sayMiss >= 2 ? EN_CHEER[0] : EN_CHEER[enCheer++ % EN_CHEER.length];   /* 세 번째 시도는 "잘했어!" */
     speak([KO(c[0], c[1])]);
     const last = sayI === 4;
@@ -2685,6 +2859,7 @@ const draw = (key, all) => {
 const pickFrom = (pool, n, ok) => { const out = []; for (const x of shuffle([...pool])) if (out.length < n && ok(x, out)) out.push(x); return out; };
 const efb = (id, t) => { $(id).innerHTML = t ? `<span>${t}</span>` : ''; };
 const enWin = (card, w, next) => {
+  dayPlay(w);
   const c = EN_CHEER[enCheer++ % EN_CHEER.length], items = [EN(w), KO(c[0], c[1])];
   const spoken = speak(items); addStar(1);
   startAuto(items, spoken, false, card.querySelector('.efb'), next);
@@ -3116,6 +3291,7 @@ const ICO_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 const ICO_SAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H10l-4 4v-4H4z"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke-width="3"/></svg>';
 const ICO_HEAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const ICO_TRAIN = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="1" y="8" width="9" height="8" rx="1.5"/><rect x="3" y="4" width="4" height="5"/><rect x="12" y="8" width="11" height="8" rx="1.5"/><circle cx="4" cy="18" r="2"/><circle cx="8" cy="18" r="2"/><circle cx="15" cy="18" r="2"/><circle cx="20" cy="18" r="2"/></svg>';
+const ICO_BOT = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="7" width="14" height="11" rx="4"/><rect x="11" y="2.5" width="2" height="4" rx="1"/><circle cx="12" cy="2.5" r="1.6"/><circle cx="9.5" cy="12" r="1.5" fill="#fff"/><circle cx="14.5" cy="12" r="1.5" fill="#fff"/><rect x="7" y="18.5" width="3" height="3" rx="1"/><rect x="14" y="18.5" width="3" height="3" rx="1"/></svg>';
 const ICO_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 const GAMES = {
   english: { title: 'ABC 도로 게임', more: true, list: [
@@ -3148,10 +3324,11 @@ const GAMES = {
 const EN_PLAY = { cvc: { start() {}, stop() { micOff(); } }, match: { start: matchStart, stop: matchStop }, say: { start: sayStart, stop: sayStop },
   hear: enGame('hear'), first: enGame('first'), vowel: enGame('vowel'), truck: enGame('truck') };
 let eg = GAMES.english.list.some(g => g.id === STATE.eg) ? STATE.eg : 'cvc';
-const curView = () => !$('math').hidden ? 'math' : !$('korean').hidden ? 'korean' : 'english';
+let rOn = null;   /* 로봇 친구 화면이 열려 있으면 그때의 탭 */
+const curView = () => rOn || (!$('math').hidden ? 'math' : !$('korean').hidden ? 'korean' : 'english');
 const renderGameBtn = () => {
   const v = curView();
-  $('gameName').textContent = v === 'math'
+  $('gameName').textContent = rOn ? '로봇 친구' : v === 'math'
     ? (mode === 'story' ? '숫자 이야기' : mode === 'pattern' ? `규칙 찾기 · ${patApi ? patApi.lv() : 1}단계` : `${GAMES.math.list.find(g => g.id === mode).name} · ${lvl}단계`)
     : (g => g.short || g.name)(GAMES[v].list.find(g => g.id === (v === 'korean' ? kg : eg)));
 };
@@ -3167,8 +3344,9 @@ const closeMenu = () => { if (gMenu.hidden) return; gMenu.hidden = gShade.hidden
 const openMenu = byKey => {
   const view = curView(), G = GAMES[view], cur = view === 'math' ? mode : view === 'korean' ? kg : eg;
   gMenu.innerHTML = `<h3>${G.title}</h3>`
-    + G.list.map(g => `<button class="gitem" data-g="${g.id}" aria-current="${g.id === cur}">${g.ico ? `<span class="gico">${g.ico}</span>` : ''}<span><b>${g.name}</b><small>${g.desc}</small></span></button>`).join('')
+    + G.list.map(g => `<button class="gitem" data-g="${g.id}" aria-current="${g.id === cur && !rOn}">${g.ico ? `<span class="gico">${g.ico}</span>` : ''}<span><b>${g.name}</b><small>${g.desc}</small></span></button>`).join('')
     + (G.more ? `<div class="gitem soon" aria-hidden="true"><span class="gico">${ICO_PLUS}</span><span><b>새 게임 자리</b><small>게임이 늘면 여기에 생겨요</small></span></div>` : '')
+    + `<button class="gitem" data-robot aria-current="${!!rOn}"><span class="gico">${ICO_BOT}</span><span><b>로봇 친구</b><small>놀 때마다 자라는 로봇</small></span></button>`
     + (G.levels ? `<div class="glv${G.levels.length > 2 ? ' col' : ''}"><h3>${G.levelsTitle || '단계'}</h3><div>${G.levels.map(l => `<button data-lv="${l.n}" aria-pressed="${l.n === (view === 'math' ? lvl : sayLv)}">${l.name}</button>`).join('')}</div></div>` : '');
   /* 버튼 바로 아래부터 어둡게. ABC 도로는 오른쪽(별) 끝에, 123 공사장은 왼쪽(제목) 끝에 맞춰요 */
   const r = gBtn.getBoundingClientRect(), row = gBtn.closest('.sky').querySelector('h1').getBoundingClientRect(), stars = document.querySelector('.stars').getBoundingClientRect();
@@ -3182,8 +3360,10 @@ gBtn.addEventListener('click', e => gMenu.hidden ? openMenu(e.detail === 0) : cl
 gShade.addEventListener('click', closeMenu);
 gMenu.addEventListener('click', e => {
   const it = e.target.closest('[data-g]'), lv = e.target.closest('[data-lv]');
+  if (e.target.closest('[data-robot]')) { closeMenu(); robotOpen(); return; }
   if (!it && !lv) return;
   closeMenu();
+  if (rOn) robotClose();   /* 로봇 화면에서 게임을 고르면 그 탭으로 돌아가요 */
   if (curView() === 'math') {
     if (it) { setMode(it.dataset.g); saveState({ mode }); }
     if (lv) { setLvl(+lv.dataset.lv); saveState({ lvl }); }
@@ -3317,6 +3497,7 @@ const K_JOB = { btn: $('kMic'), label: '말하기', fb: $('kFb'), lang: 'ko-KR',
     wd.classList.add('on', 'ok');   /* 맞으면 낱말 뒤가 무지개 */
     $('kFb').innerHTML = `${p[1]} ${p[2]}<span class="heard">들은 말: ${esc(heard)}</span>`;
     speak([KWORD(kCur().id), KO(p[0], p[1])]);   /* 바른 소리로 낱말 한 번 → 칭찬 */
+    dayPlay();
     if (!kDone.has(kCur().id)) { kDone.add(kCur().id); addStar(1); }
   },
   miss: heard => {
@@ -3413,7 +3594,80 @@ $('korean').addEventListener('click', e => {
 /* ---------- 탭 ---------- */
 /* 주소 끝 #abc = ABC 도로, #123 = 123 공사장. 탭을 바꾸면 주소 끝도 바뀌고, 마지막 탭을 기억해요 */
 const HASH = { english: '#abc', math: '#123', korean: '#kor' };
+/* ---------- 로봇 친구 화면 ---------- */
+const rSvgText = new Map(); let rUid = 0, rGen = 0;
+const rSvg = (id, stg) => {   /* fetch 해서 그대로(애니메이션용 class 가 살아 있게). 그라데이션 id 는 넣을 때마다 바꿔서 서로 안 섞여요 */
+  const u = `assets/robots/robot-${id}-${stg}.svg`;
+  if (!rSvgText.has(u)) rSvgText.set(u, fetch(u).then(r => r.ok ? r.text() : '').catch(() => ''));
+  return rSvgText.get(u).then(t => { const n = ++rUid; return t.replace(/<\?xml[^>]*>/, '').replace(/id="([^"]+)"/g, `id="$1-u${n}"`).replace(/url\(#([^)]+)\)/g, `url(#$1-u${n})`); });
+};
+const STK_AT = [[6, 30], [18, 25], [8, 48], [20, 43], [6, 66], [18, 61], [28, 34], [88, 52], [76, 56], [88, 68], [74, 70], [78, 40], [90, 38], [28, 54], [30, 70]];   /* 벽의 스티커 자리(%), 로봇·말풍선·안내를 피해서 */
+const renderRobot = async () => {
+  const s = rState(), R = ROBOTS[s.k], g = ++rGen;
+  $('rBadge').textContent = `${R_STAGE[s.stage]} 로봇 · ${s.a + 1}일째`;
+  $('rDots').innerHTML = [1, 2, 3, 4, 5].map(i => `<span class="rdot ${i < s.stage ? 'past' : i === s.stage ? 'now' : ''}"><i></i>${R_STAGE[i]}</span>`).join('');
+  if (s.stage < 5) {
+    const st = s.stage === 1 ? 0 : R.th[s.stage - 2], end = R.th[s.stage - 1];
+    $('rNext').textContent = `${R_STAGE[s.stage + 1]}까지`; $('rLeft').textContent = `${end - s.a}일 남았어요`;
+    $('rFill').style.width = Math.round((s.a - st) / (end - st) * 100) + '%';
+  } else {
+    $('rNext').textContent = s.all ? '로봇을 모두 다 키웠어요!' : `${R.name}${ga(R.name)} 대장이 됐어요!`;
+    $('rLeft').textContent = s.all ? '' : '다음 날 새 캡슐이 와요'; $('rFill').style.width = '100%';
+  }
+  $('rWords').innerHTML = enWords.length ? enWords.slice(0, 4).map(w => `<b>${esc(w)}</b>`).join('') : '<em>문제를 맞히면 여기에 생겨요</em>';
+  $('rBub').textContent = (enWords[0] || 'hi') + '!';
+  $('rStk').innerHTML = rStickers(R, s.a).map((e, i) => { const [x, y] = STK_AT[i % STK_AT.length]; return `<i style="left:${x}%;top:${y}%;--r:${(i * 37 % 30) - 15}deg">${e}</i>`; }).join('');
+  $('rBot').setAttribute('aria-label', `${R.name} (${R_STAGE[s.stage]})에게 인사하기`);
+  const svg = await rSvg(R.id, s.stage); if (g === rGen) $('rBot').innerHTML = svg;
+  rSvg(R.id, Math.min(5, s.stage + 1));   /* 다음 단계 그림을 미리 */
+};
+const renderBase = async () => {
+  const s = rState(), g = ++rGen;
+  $('rDone').textContent = `다 키운 로봇 ${s.done}`;
+  const cells = ROBOTS.map((R, i) => {
+    if (i < s.done) return { cls: '', pic: [R.id, 5], t: `${i + 1}번 · ${R.name}`, u: '다 키웠어요!' };
+    if (i === s.k) return { cls: 'now', pic: [R.id, s.stage], t: `${i + 1}번 · ${R.name}`, u: `${R_STAGE[s.stage]} · ${s.a + 1}일째` };
+    return { cls: 'wait', t: `${i + 1}번`, u: `${ROBOTS[i - 1].name} 다음에` };
+  });
+  $('rGrid').innerHTML = cells.map((c, i) => `<div class="rcell ${c.cls}">${c.pic ? `<div class="rpic rsv" data-i="${i}"></div>` : '<div class="rq"><span>?</span></div>'}<b>${c.t}</b><small>${c.u}</small></div>`).join('');
+  $('rToHome').textContent = s.stage === 1 && !s.all ? '새 캡슐 열어 보기' : '로봇 집으로';
+  for (const [i, c] of cells.entries()) if (c.pic) { const t = await rSvg(...c.pic); if (g !== rGen) return; const el = $('rGrid').querySelector(`.rpic[data-i="${i}"]`); if (el) el.innerHTML = t; }
+};
+const robotOpen = () => {
+  if (!rOn) {
+    rOn = curView();
+    ['english', 'math', 'korean'].forEach(v => { $(v).hidden = true; });
+    micOff(); stopVoice(); EN_PLAY[eg].stop(); KO_PLAY[kg].stop(); storyStop(); if (patApi) patApi.stop(); if (auto) goNext();
+    $('robot').hidden = false;
+  }
+  $('rHome').hidden = false; $('rBase').hidden = true; renderRobot(); renderGameBtn();
+  scrollTo({ top: 0 });
+};
+const robotClose = () => { if (!rOn) return; const v = rOn; rOn = null; $('robot').hidden = true; showTab(v, true); };
+$('rToBase').addEventListener('click', () => { $('rHome').hidden = true; $('rBase').hidden = false; renderBase(); });
+$('rToHome').addEventListener('click', () => { $('rBase').hidden = true; $('rHome').hidden = false; renderRobot(); });
+$('rBot').addEventListener('click', () => {
+  const b = $('rBot'); b.classList.remove('jump'); void b.offsetWidth; b.classList.add('jump');
+  $('rBub').textContent = 'hi!'; stopVoice(); speak([EN(ROBOT_HI.w)]);
+  clearTimeout(b.tm); b.tm = setTimeout(() => { $('rBub').textContent = (enWords[0] || 'hi') + '!'; }, 2500);
+});
+/* 진화 "짜잔": 이전 단계 → 새 단계, 6초 한 번. 새 차 팝업보다 위에 떠요 */
+const evoShow = async (k, from, to) => {
+  const R = ROBOTS[k], [o, n] = await Promise.all([rSvg(R.id, from), rSvg(R.id, to)]);
+  $('rOld').innerHTML = o; $('rNew').innerHTML = n;
+  $('rEvoName').textContent = `${R_STAGE[to]} 로봇이 됐어요!`;
+  $('rEvoParts').textContent = `새로 생긴 것: ${[R.extra && R.extra[to], R_PARTS[to]].filter(Boolean).join('·')}`;
+  $('rEvoGo').textContent = to === 5 ? '로봇 기지로 가요!' : '';
+  const ev = $('rEvo'); ev.hidden = false;
+  ev.querySelectorAll('.rays,.old,.new,.flash,.twk,.tada').forEach(x => { x.style.animation = 'none'; void x.offsetWidth; x.style.animation = ''; });
+  $('rEvoOk').focus({ preventScroll: true });
+};
+$('rEvoOk').addEventListener('click', () => { $('rEvo').hidden = true; if (rOn) renderRobot(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('rEvo').hidden) $('rEvoOk').click(); });
+rSvg(ROBOTS[rState().k].id, rState().stage);   /* 지금 로봇 그림을 미리 */
+load(EN(ROBOT_HI.w)[0]);
 const showTab = (view, quiet) => {
+  if (rOn) { rOn = null; $('robot').hidden = true; }
   const t = document.querySelector(`.tab[data-view="${view}"]`);
   document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
   document.documentElement.dataset.tab = view === 'math' ? 'ma' : view === 'korean' ? 'ko' : 'en';
