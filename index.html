@@ -598,64 +598,64 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 @keyframes mshake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px);opacity:1}100%{transform:none;opacity:0}}
 </style>
 <main>
-<section id="english" aria-labelledby="tab-en">
+<section id="english" aria-labelledby="tab-en" lang="en">
   <div class="card" id="cvc">
     <div class="pic" id="pic" aria-hidden="true"></div>
-    <button class="word en" id="word" aria-label="단어 전체 듣기"></button>
+    <button class="word en" id="word" aria-label="Listen to the word"></button>
     <div class="blocks en" id="blocks"></div>
-    <p class="hint">블록을 하나씩 눌러 글자 소리를 들어봐요</p>
+    <p class="hint">Tap each block to hear its sound</p>
     <div class="fb" id="fb" aria-live="polite"></div>
     <div class="acts">
-      <button class="big" id="blend">듣기</button>
-      <button class="big mic" id="mic">말하기</button>
+      <button class="big" id="blend">Listen</button>
+      <button class="big mic" id="mic">Speak</button>
     </div>
     <div class="wnav">
-      <button class="big" id="prev">◀ 이전 단어</button>
-      <button class="big" id="next">다음 단어 ▶</button>
+      <button class="big" id="prev">◀ Back</button>
+      <button class="big" id="next">Next ▶</button>
     </div>
   </div>
   <div class="card" id="say" hidden>
     <div class="stop"><span class="slv" id="sayLv"></span><span class="sno en" id="sayNo"></span></div>
     <div class="spic" id="sayPic" aria-hidden="true"></div>
     <p class="sent en" id="sayText"></p>
-    <div class="speed" id="speed" role="group" aria-label="빠르기"><button data-sp="slow" aria-pressed="true">천천히</button><button data-sp="norm" aria-pressed="false">보통</button></div>
+    <div class="speed" id="speed" role="group" aria-label="Speed"><button data-sp="slow" aria-pressed="true">Slow</button><button data-sp="norm" aria-pressed="false">Normal</button></div>
     <div class="fb" id="sayFb" aria-live="polite"></div>
     <div class="acts">
-      <button class="big" id="sayPlay">듣기</button>
-      <button class="big mic" id="sayMic">따라 말하기</button>
+      <button class="big" id="sayPlay">Listen</button>
+      <button class="big mic" id="sayMic">Say it</button>
     </div>
     <div class="srow">
-      <button class="big out" id="sayMine" disabled>내 목소리 들어보기</button>
-      <button class="big out" id="sayNext" hidden>다음 ▶</button>
+      <button class="big out" id="sayMine" disabled>My voice</button>
+      <button class="big out" id="sayNext" hidden>Next ▶</button>
     </div>
     <p class="srec" id="sayRec" aria-live="polite"></p>
   </div>
   <div class="card" id="match" hidden>
     <div class="mtop"><span class="mset" id="mset">1 / 3</span></div>
-    <p class="mhint">단어와 그림을 손가락으로 이어 봐요</p>
+    <p class="mhint">Draw a line from word to picture</p>
     <div class="mboard" id="mboard"></div>
   </div>
   <div class="card eg" id="hear" hidden>
-    <p class="eq2">잘 듣고 그림을 골라요</p>
-    <div class="est"><div class="lrow"><button class="spk" id="hearSpk" aria-label="단어 다시 듣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="big ebtn" id="hearAgain">다시 듣기</button></div>
+    <p class="eq2">Listen and pick the picture</p>
+    <div class="est"><div class="lrow"><button class="spk" id="hearSpk" aria-label="Listen again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><button class="big ebtn" id="hearAgain">Listen again</button></div>
     <div class="ech3" id="hearCh"></div></div>
     <div class="efb" id="hearFb" aria-live="polite"></div>
   </div>
   <div class="card eg" id="first" hidden>
-    <p class="eq2">어떤 소리로 시작할까?</p>
-    <div class="est"><button class="epic" id="firstPic" aria-label="단어 듣기"></button><div class="eword en" id="firstWord"></div>
+    <p class="eq2">What is the first sound?</p>
+    <div class="est"><button class="epic" id="firstPic" aria-label="Listen to the word"></button><div class="eword en" id="firstWord"></div>
     <div class="blocks en eblocks" id="firstCh"></div></div>
     <div class="efb" id="firstFb" aria-live="polite"></div>
   </div>
   <div class="card eg" id="vowel" hidden>
-    <p class="eq2">가운데 모음을 넣어 볼까?</p>
-    <div class="est"><button class="epic" id="vowelPic" aria-label="단어 듣기"></button><div class="eword en" id="vowelWord"></div>
+    <p class="eq2">Which vowel goes in the middle?</p>
+    <div class="est"><button class="epic" id="vowelPic" aria-label="Listen to the word"></button><div class="eword en" id="vowelWord"></div>
     <div class="blocks en eblocks" id="vowelCh"></div></div>
     <div class="efb" id="vowelFb" aria-live="polite"></div>
   </div>
   <div class="card eg" id="truck" hidden>
-    <p class="eq2 one">글자 별을 로켓 창문에 넣어 볼까?</p>
-    <div class="est" id="truckBoard"><div class="lrow tr"><button class="epic sm" id="truckPic" aria-label="단어 듣기"></button><button class="hpbtn" id="truckPlay" aria-label="듣기"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8" fill="#fff"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8" fill="#fff"/></svg><span>듣기</span></button></div>
+    <p class="eq2 one">Fill the rocket windows!</p>
+    <div class="est" id="truckBoard"><div class="lrow tr"><button class="epic sm" id="truckPic" aria-label="Listen to the word"></button><button class="hpbtn" id="truckPlay" aria-label="Listen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;flex:none"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8" fill="#fff"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8" fill="#fff"/></svg><span>Listen</span></button></div>
     <div class="rpanel" id="tslots"></div><div class="stars3" id="trucks"></div></div>
     <div class="efb" id="truckFb" aria-live="polite"></div>
   </div>
@@ -970,6 +970,11 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 .slot.lock .vimg{filter:brightness(0);opacity:.13}
 .slot.lock em{position:absolute;left:0;right:0;top:14px;font:800 26px/1 "Baloo 2",sans-serif;color:#b3a98f;font-style:normal}
 .slot.lock b{color:#b3a98f}
+.ghint{margin:8px 0 0;font-size:13px;color:#8f7540;line-height:1.3;word-break:keep-all}
+button.slot{font:inherit;color:inherit;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent;border-top:0;border-left:0;border-right:0}
+.slot.ping .vimg{animation:gping .5s ease-out}
+@keyframes gping{0%{transform:none}30%{transform:translateY(-6px) scale(1.06)}60%{transform:translateY(0) scale(.98)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.slot.ping .vimg{animation:none}}
 .slot.flash{animation:gflash .55s ease-in-out 4}
 @keyframes gflash{50%{background:#ffe7a8;box-shadow:0 0 0 4px #e3b75a}}
 .gnext{margin:12px 0 0;text-align:center;font-size:16px;color:#857d70;flex:none}
@@ -1139,7 +1144,7 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 <section class="garage" id="garage" aria-labelledby="gTitle">
   <div class="ghead"><h2 id="gTitle">지호의 차고</h2><span id="gStars"></span></div>
   <div class="gtop"><div class="gbld" id="gBld" role="group" aria-label="차고 층 고르기"></div>
-    <div class="ginfo"><b id="gFT"></b><span id="gCnt"></span><div class="gprog"><b id="gBar"></b></div></div></div>
+    <div class="ginfo"><b id="gFT"></b><span id="gCnt"></span><div class="gprog"><b id="gBar"></b></div><p class="ghint">🔊 탈것을 누르면 소리가 나요</p></div></div>
   <div class="slots" id="slots"></div>
   <p class="gnext" id="gNext"></p>
 </section>
@@ -1363,6 +1368,8 @@ html.dvon,html.dvon body{overflow:hidden}
 @keyframes dvshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-2deg)}75%{transform:translateX(8px) rotate(2deg)}}
 .dvask .hpbtn.pulse{animation:dvpulse 1s ease-in-out infinite}
 @keyframes dvpulse{0%,100%{box-shadow:0 4px 0 #1d5ea8,0 0 0 0 rgba(47,127,216,.5)}50%{box-shadow:0 4px 0 #1d5ea8,0 0 0 10px rgba(47,127,216,0)}}
+/* ABC 도로 게임 카드 안 글씨는 영어 (2026-12-06): 영어 글꼴 Nunito 800 */
+#english .card{font-family:"Nunito",system-ui,sans-serif;font-weight:800}
 /* 깜빡이 (시안 ko-1b-road-blinker) · 경적 · 영어 자막 · 깜빡이 보너스 */
 .drive .dvblink{position:absolute;bottom:26px;width:74px;height:58px;border:3px solid #2b2f37;display:flex;align-items:center;justify-content:center;box-sizing:border-box;background:#6b4a12;padding:0;z-index:1}
 .drive .dvblink.l{left:22px;border-radius:30px 12px 12px 30px}
@@ -1562,9 +1569,22 @@ const renderGarage = () => {
   $('gBar').style.width = `${Math.round(n / 9 * 100)}%`;
   $('gNext').textContent = nextCar() ? `다음 차까지 별 ${Math.max(1, nextNeed() - stars)}개 ★` : '모든 탈것을 모았어요! 🎉';
   $('slots').innerHTML = floorCars(gFloor).map(g => owned(g.id)
-    ? `<div class="slot" data-id="${g.id}">${vImg(g)}<b>${g.name}</b></div>`
+    ? `<button class="slot" data-id="${g.id}" aria-label="${g.name} 소리 듣기">${vImg(g)}<b>${g.name}</b></button>`
     : `<div class="slot lock" aria-label="아직 못 모은 차">${vImg(g)}<em>?</em><b>???</b></div>`).join('');
 };
+/* 차고: 모은 탈것을 누르면 그 탈것 소리(vehicles.json 의 sound, EngineSound.play: 3초쯤 뒤 저절로 꺼지고, 다른 탈것을 누르면 앞 소리는 멈춰요). 못 모은 칸은 소리 없음 */
+let gSnd = null;
+const gPlay = (g, list) => { const v = list.find(v => vehGar(v) === g); if (v && v.sound && gSnd) try { gSnd.play(v.sound); } catch(err) {} };
+$('slots').addEventListener('click', e => {
+  const b = e.target.closest('button.slot'); if (!b || !window.EngineSound) return;
+  const g = GARAGE.find(x => x.id === b.dataset.id); if (!g) return;
+  if (!gSnd) gSnd = new EngineSound();
+  b.classList.remove('ping'); void b.offsetWidth; b.classList.add('ping');
+  if (VEH) gPlay(g, VEH); else { gSnd.ac(); vehLoad().then(l => gPlay(g, l)); }   /* 첫 소리는 누른 순간 안에서 (아이폰) */
+});
+const gSndOff = () => { if (gSnd) { try { gSnd.dispose(); } catch(e) {} gSnd = null; } };
+document.addEventListener('visibilitychange', () => { if (document.hidden) gSndOff(); });
+addEventListener('pagehide', gSndOff);
 $('gBld').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; gFloor = +b.dataset.f; renderGarage(); });
 const renderRoad = () => {
   const lap = stars % 10, laps = Math.floor(stars / 10);
@@ -1769,6 +1789,10 @@ const speak = (items, after = false) => {
   return chain;
 };
 const KO = (id, text) => [`sounds/ko/${id}.mp3`, text, 'ko-KR'];
+/* ABC 도로 영어 안내 목소리 (2026-12-06, Sulafat): tools/tts-build.mjs 가 EL(아이디, 문장) 꼴을 모두 읽어 sounds/en-ui/<id>.mp3 를 만들어요 */
+const EL = (id, text) => [`sounds/en-ui/${id}.mp3`, text, 'en-US'];
+/* 지금 ABC 도로면 영어, 아니면 한글 (말하기·자동 다음 문제처럼 여러 탭이 같이 쓰는 글씨) */
+const tl = (ko, en) => (typeof curView === 'function' && curView() === 'english') ? en : ko;
 const EN = w => [`sounds/en/${w}.mp3`, w, 'en-US'];
 /* 아이폰: 첫 터치 때 소리를 깨워 둬요 (아주 짧은 무음을 한 번 재생) */
 const unlock = () => {
@@ -1782,12 +1806,16 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) wake
 const PRAISE = [['jalhaesseo', '잘했어!', '🎉'], ['choegoya', '최고야!', '🌟'], ['dingdongdaeng', '딩동댕!', '👏'], ['meotjida', '멋지다!', '💪'], ['wa-daedanhae', '와, 대단해!', '🤩'], ['jeongdabiya', '정답이야!', '⭕']];
 let lastPraise = -1;
 const pickPraise = () => { let i; do { i = Math.floor(Math.random() * PRAISE.length); } while (i === lastPraise); lastPraise = i; return PRAISE[i]; };
-const EN_CHEER = [['jalhaesseo', '잘했어!', '🎉'], ['majasseo', '맞았어!', '🌟'], ['maja', '맞아!', '👏'], ['geureochi', '그렇지!', '💪']];
+/* ABC 도로 칭찬은 영어로 (2026-12-06): c[0] 파일 id, c[1] 글씨, c[2] 그림 글자. cheerV(c) 가 목소리 */
+const EN_CHEER = [['great', 'Great job!', '🎉'], ['got-it', 'You got it!', '🌟'], ['right', 'That’s right!', '👏'], ['awesome', 'Awesome!', '💪']];
+const cheerV = c => EL(c[0], c[1]);
+const EN_UI = [EL('great', 'Great job!'), EL('got-it', 'You got it!'), EL('right', "That's right!"), EL('awesome', 'Awesome!'), EL('try', 'Oops! Try again.'),
+  EL('listen-again', 'Listen again?'), EL('listen', 'Listen!'), EL('first-q', "What's the first sound?"), EL('in-order', 'Put the letters in order.'), EL('did-it', 'You did it, Jiho!')];
 let enCheer = 0;
 /* 페이지가 열릴 때 모두 미리 불러 둬요 */
-[...PRAISE, ...EN_CHEER].forEach(p => load(KO(p[0])[0]));
+PRAISE.forEach(p => load(KO(p[0])[0])); EN_UI.forEach(x => load(x[0]));
 for (let n = 0; n <= 29; n++) load(KO('num-' + n)[0]);
-['retry-count', 'retry-again', 'retry-try', 'house-done', 'mk-1', 'mk-2', 'friend-q', 'first-q'].forEach(id => load(KO(id)[0]));
+['retry-count', 'retry-again', 'house-done', 'mk-1', 'mk-2', 'friend-q'].forEach(id => load(KO(id)[0]));
 if (nextCar()) load(`sounds/ko/got-${nextCar().id}.mp3`);
 [...WORDS, ...MATCH, ...XW, ...VW].forEach(w => load(EN(w.w)[0]));
 Object.values(SOUNDS).forEach(load);
@@ -1837,7 +1865,7 @@ const renderWord = () => {
   $('pic').innerHTML = picHTML(it.w);  /* 그림: 이모지 또는 짝 맞추기와 같은 SVG */
   $('prev').disabled = di === 0;  /* 처음 본 단어에서는 돌아갈 곳이 없어요 */
   $('word').textContent = it.w;
-  $('blocks').innerHTML = [...it.w].map((c, i) => `<button class="blk${VOW.includes(c) ? ' v' : ''}" data-i="${i}" aria-label="${c} 소리">${c}<small>/${c}/</small></button>`).join('');
+  $('blocks').innerHTML = [...it.w].map((c, i) => `<button class="blk${VOW.includes(c) ? ' v' : ''}" data-i="${i}" aria-label="${c} sound">${c}<small>/${c}/</small></button>`).join('');
   $('fb').innerHTML = '';
 };
 const flash = el => { el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 380); };
@@ -1864,21 +1892,21 @@ const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',
 const hasWord = t => t.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).some(x => WORDS[wi].alt.includes(x));
 const praise = heard => {
   const c = EN_CHEER[enCheer++ % EN_CHEER.length];
-  $('fb').innerHTML = `${c[1]} ${c[2]}<span class="heard">들은 말: ${esc(heard)}</span>`;
-  speak([KO(c[0], c[1])]);
+  $('fb').innerHTML = `${c[1]} ${c[2]}<span class="heard">I heard: ${esc(heard)}</span>`;
+  speak([cheerV(c)]);
   dayPlay(WORDS[wi].w);
   if (!done.has(wi)) { done.add(wi); addStar(1); }
 };
 const tryAgain = heard => {
-  speak([KO('retry-again', '한 번 더 해보자!')]);
-  $('fb').innerHTML = `한 번 더 해보자! 🙂<span class="heard">들은 말: ${esc(heard)}</span>`;
+  speak([EL('try', 'Oops! Try again.')]);
+  $('fb').innerHTML = `Oops! Try again. 🙂<span class="heard">I heard: ${esc(heard)}</span>`;
 };
-const UNHEARD = '잘 안 들렸어요. 다시 눌러볼까?';
+const UNHEARD = 'I didn’t hear you. Tap again?';   /* CVC·따라 말하기 (영어) */
 const micBtn = $('mic');
-const CVC_JOB = { btn: micBtn, label: '말하기', fb: $('fb'), check: texts => texts.find(hasWord), hit: praise, miss: tryAgain, none: () => { $('fb').textContent = UNHEARD; } };
+const CVC_JOB = { btn: micBtn, label: 'Speak', fb: $('fb'), check: texts => texts.find(hasWord), hit: praise, miss: tryAgain, none: () => { $('fb').textContent = UNHEARD; } };
 const SILENCE = 4000, AFTER = 1500, SOON = 800;  // 아무 말 없을 때 4초, 말이 멈춘 뒤 1.5초면 끝, 거의 맞으면 0.8초 더 듣기
 let dict = null, live = false, sess = null, srInterim = true, recOK = true, job = CVC_JOB;
-const setLive = on => { live = on; job.btn.classList.toggle('live', on); job.btn.textContent = on ? '듣고 있어요…' : job.label; };
+const setLive = on => { live = on; job.btn.classList.toggle('live', on); job.btn.textContent = on ? tl('듣고 있어요…', 'Listening…') : job.label; };
 /* 한 번 듣기(세션). finish: 마지막 결과를 받으려고 부드럽게 멈추기(stop), kill: 바로 끊기(abort).
    streams: 녹음용 MediaStream. micOff 가 녹음(rec)을 멈추고 모든 track 을 stop 해요. */
 const newSess = (finish, kill) => {
@@ -1903,7 +1931,7 @@ const micOff = () => {
     s.rec.addEventListener('stop', offTracks); setTimeout(offTracks, 1000);
     try { s.rec.stop(); } catch(e) { offTracks(); }
   } else offTracks();
-  if (s.recWait && s.job.noRec) s.job.noRec('녹음 마이크가 아직 준비되지 않았어요. 한 번 더 해볼까?');  /* 폰이 마이크를 끝내 안 내줬어요 */
+  if (s.recWait && s.job.noRec) s.job.noRec(tl('녹음 마이크가 아직 준비되지 않았어요. 한 번 더 해볼까?', 'The recorder wasn’t ready. Try again?'));  /* 폰이 마이크를 끝내 안 내줬어요 */
   s.recWait = false;
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e) {}  // 녹음용 오디오 세션을 놓아요
 };
@@ -1933,7 +1961,7 @@ const endSess = s => {
   else if (heard) s.job.miss(heard); else s.job.none();
 };
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const noMic = () => { document.querySelectorAll('#mic, #sayMic, #kMic').forEach(b => { b.disabled = true; b.textContent = '이 화면에선 안 돼요'; }); };
+const noMic = () => { document.querySelectorAll('#mic, #sayMic, #kMic').forEach(b => { b.disabled = true; b.textContent = b.id === 'kMic' ? '이 화면에선 안 돼요' : 'Not on this screen'; }); };
 if (window.claude && claude.use) {
   /* Claude 링크 안에서만: 받아쓰기 도구를 받아 두기만 하고, 마이크는 dict.start() 때 켜져요 */
   claude.use('dictation').then(d => {
@@ -1955,8 +1983,8 @@ const recSession = () => { try { if (navigator.audioSession) navigator.audioSess
 const startRec = s => new Promise(done => {
   if (!s.job.record) return done(false);
   const why = msg => { if (s.job.noRec) s.job.noRec(msg); };
-  if (!recOK || !recFirst) { why('이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요'); return done(false); }
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { why('이 브라우저에서는 녹음을 할 수 없어요'); return done(false); }
+  if (!recOK || !recFirst) { why(tl('이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요', 'This phone can’t record while listening')); return done(false); }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { why(tl('이 브라우저에서는 녹음을 할 수 없어요', 'This browser can’t record')); return done(false); }
   s.recWait = true;
   /* 마이크를 받기 전에 아이폰 오디오 세션을 '재생+녹음'으로 바꿔요. 'playback'(무음 스위치용) 그대로면
      사파리가 마이크 요청을 InvalidStateError 로 거절해요 (2026-12-05). 끌 때는 micOff 가 다시 'playback' 으로 */
@@ -1965,19 +1993,19 @@ const startRec = s => new Promise(done => {
   const late = setTimeout(() => done(false), 10000);
   navigator.mediaDevices.getUserMedia({ audio: true }).then(st => {
     s.recWait = false;
-    if (sess !== s || s.over) { st.getTracks().forEach(t => t.stop()); why('녹음이 시작되기 전에 끝났어요. 한 번 더 하면 들을 수 있어요'); clearTimeout(late); return done(false); }
+    if (sess !== s || s.over) { st.getTracks().forEach(t => t.stop()); why(tl('녹음이 시작되기 전에 끝났어요. 한 번 더 하면 들을 수 있어요', 'It ended before recording started. Try once more')); clearTimeout(late); return done(false); }
     s.streams.push(st);
-    st.getAudioTracks().forEach(t => { t.onmute = () => { if (sess === s) why('음성 인식이 켜지면서 녹음이 멈췄어요 (mute)'); }; });
+    st.getAudioTracks().forEach(t => { t.onmute = () => { if (sess === s) why(tl('음성 인식이 켜지면서 녹음이 멈췄어요 (mute)', 'Recording stopped when listening began (mute)')); }; });
     const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
     const rec = new MediaRecorder(st, type ? { mimeType: type } : undefined), chunks = [];
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-    rec.onstop = () => { if (chunks.length && s.job.recorded) s.job.recorded(new Blob(chunks, { type: rec.mimeType || type || 'audio/mp4' })); else why('녹음이 비어 있어요. 다시 해볼까?'); };
-    rec.onerror = e => why(`녹음 중 문제가 생겼어요 (${(e.error && e.error.name) || 'error'})`);
-    try { rec.start(250); s.rec = rec; } catch(err) { why(`녹음을 시작하지 못했어요 (녹음기 · ${err.name || err} · 마이크 ${st.active ? '켜짐' : '꺼짐'})`); }   /* 0.25초마다 조각을 모아 둬요 */
+    rec.onstop = () => { if (chunks.length && s.job.recorded) s.job.recorded(new Blob(chunks, { type: rec.mimeType || type || 'audio/mp4' })); else why(tl('녹음이 비어 있어요. 다시 해볼까?', 'The recording is empty. Try again?')); };
+    rec.onerror = e => why(`${tl('녹음 중 문제가 생겼어요', 'Recording problem')} (${(e.error && e.error.name) || 'error'})`);
+    try { rec.start(250); s.rec = rec; } catch(err) { why(`${tl('녹음을 시작하지 못했어요', 'Couldn’t start recording')} (${tl('녹음기', 'recorder')} · ${err.name || err} · mic ${st.active ? 'on' : 'off'})`); }   /* 0.25초마다 조각을 모아 둬요 */
     clearTimeout(late); done(!!s.rec);
   }).catch(err => {
     s.recWait = false; clearTimeout(late);
-    why(err && err.name === 'NotAllowedError' ? '마이크 녹음을 허용하면 내 목소리를 들을 수 있어요' : `녹음을 시작하지 못했어요 (마이크 · ${(err && err.name) || err} · ${navigator.audioSession ? navigator.audioSession.type : '-'})`);
+    why(err && err.name === 'NotAllowedError' ? tl('마이크 녹음을 허용하면 내 목소리를 들을 수 있어요', 'Allow the mic to hear your voice') : `${tl('녹음을 시작하지 못했어요', 'Couldn’t start recording')} (mic · ${(err && err.name) || err} · ${navigator.audioSession ? navigator.audioSession.type : '-'})`);
     done(false);
   });
 });
@@ -1999,13 +2027,13 @@ const startSR = interim => {
     if (sess !== s) return;
     if ((s.rec || s.recWait) && ['audio-capture', 'not-allowed', 'service-not-allowed'].includes(e.error)) {
       /* 녹음을 켠 채로는 음성 인식이 안 되는 폰: 다음부터는 음성 인식만 해요(따라 말하기 판정이 먼저) */
-      recOK = false; if (s.job.noRec) s.job.noRec(`이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요 (${e.error})`);
-      micOff(); s.job.fb.textContent = '한 번 더 눌러볼까?'; return;
+      recOK = false; if (s.job.noRec) s.job.noRec(`${tl('이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요', 'This phone can’t record while listening')} (${e.error})`);
+      micOff(); s.job.fb.textContent = tl('한 번 더 눌러볼까?', 'Tap again?'); return;
     }
     if (interim && !gotAny && !['not-allowed', 'service-not-allowed', 'no-speech', 'aborted', 'audio-capture'].includes(e.error)) {
       micOff(); setTimeout(() => { if (!sess) { srInterim = false; startSR(false); } }, 0); return;  // 다른 방식으로 바로 다시
     }
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { micOff(); s.job.fb.textContent = '마이크를 쓸 수 없어요'; return; }
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { micOff(); s.job.fb.textContent = tl('마이크를 쓸 수 없어요', 'The mic isn’t working'); return; }
     endSess(s);
   };
   r.onend = () => endSess(s);
@@ -2014,7 +2042,7 @@ const startSR = interim => {
     try { r.start(); }
     catch(err) {
       micOff();
-      if (s.rec) { recFirst = false; if (s.job.noRec) s.job.noRec(`이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요 (${err.name || err})`); return; }
+      if (s.rec) { recFirst = false; if (s.job.noRec) s.job.noRec(`${tl('이 폰에서는 따라 말하기와 녹음을 같이 할 수 없어요', 'This phone can’t record while listening')} (${err.name || err})`); return; }
       if (interim) { srInterim = false; startSR(false); }
     }
   };
@@ -2028,8 +2056,8 @@ const listen = j => {
   job = j;
   if (dict) {
     const s = newSess(() => dict.stop().catch(() => {}), () => { (dict.abort || dict.cancel || dict.stop).call(dict).catch?.(() => {}); }); s.dict = true;
-    if (j.record && j.noRec) j.noRec('Claude 받아쓰기에서는 녹음을 할 수 없어요');
-    dict.start().catch(() => { if (sess === s) { micOff(); s.job.fb.textContent = '마이크를 쓸 수 없어요'; } });
+    if (j.record && j.noRec) j.noRec(tl('Claude 받아쓰기에서는 녹음을 할 수 없어요', 'Claude dictation can’t record'));
+    dict.start().catch(() => { if (sess === s) { micOff(); s.job.fb.textContent = tl('마이크를 쓸 수 없어요', 'The mic isn’t working'); } });
     return;
   }
   if (SR) startSR(srInterim);
@@ -2086,7 +2114,7 @@ const estimate = async items => {
 const startAuto = async (items, spoken, finished, fb = $('mfb'), next = nextQ) => {   /* ABC 새 게임은 자기 안내 줄(fb)과 다음 문제(next)를 줘요 */
   cancelAuto();
   const me = auto = { timers: [], skip: null, next };
-  fb.innerHTML = '<div class="auto"><i></i><i></i><i></i><span>톡 누르면 바로 다음 문제</span></div>';
+  fb.innerHTML = `<div class="auto"><i></i><i></i><i></i><span>${tl('톡 누르면 바로 다음 문제', 'Tap for the next one')}</span></div>`;
   me.skip = e => {
     if (e.target.closest && e.target.closest('#gameBtn, #gMenu, #gShade, #gPop, #rEvo')) return;  /* 게임 메뉴는 스스로 새 문제를 내요 */
     goNext();
@@ -2715,7 +2743,7 @@ const renderSet = () => {
   cfg.set.textContent = `${mSetNo + 1} / 3`;
   mBoard.innerHTML = '<svg class="mlines" aria-hidden="true"></svg>'
     + set.map((w, i) => `<button class="mi mw ${cfg.wcls}" data-w="${w}" style="grid-row:${i + 1}">${cfg.word(w)}</button>`).join('')
-    + pics.map((w, i) => `<button class="mi mp" data-w="${w}" style="grid-row:${i + 1}" aria-label="그림 ${i + 1}">${cfg.pic(w)}</button>`).join('');
+    + pics.map((w, i) => `<button class="mi mp" data-w="${w}" style="grid-row:${i + 1}" aria-label="${cfg.en ? 'Picture' : '그림'} ${i + 1}">${cfg.pic(w)}</button>`).join('');
 };
 const nextSet = () => {
   mSetNo++;
@@ -2792,7 +2820,7 @@ return { start: matchStart, stop: matchStop, reset: () => { matchStop(); mRound 
 };
 const EN_MATCH = makeMatch({ id: 'm', board: $('mboard'), set: $('mset'), pool: () => MATCH.map(m => m.w), confuse, word: w => w, wcls: 'en',
   pic: w => `<svg viewBox="0 0 100 100" aria-hidden="true"><use href="#m-${w}"/></svg>`, say: w => EN(w),
-  cheer: () => { const c = EN_CHEER[enCheer++ % EN_CHEER.length]; return KO(c[0], c[1]); } });
+  cheer: () => cheerV(EN_CHEER[enCheer++ % EN_CHEER.length]), en: true });
 const matchStart = EN_MATCH.start, matchStop = EN_MATCH.stop;
 
 /* ---------- 따라 말하기 (ABC 도로) ----------
@@ -2801,7 +2829,8 @@ const matchStart = EN_MATCH.start, matchStop = EN_MATCH.stop;
    단어 시작 시간은 문장 소리 길이를 단어 길이(글자 수 + 2, 쉼표 뒤 쉼 + 3)로 나눠 어림해요(Chirp 3 HD 는 SSML mark 가 안 돼요).
    따라 말하기: 문장 단어의 70% 이상이 들리면 바로 칭찬. 부족하면 "한 번 더 해볼까?" + 빠진 단어만 살짝 흔들기.
    듣는 동안 녹음도 같이 해서 "내 목소리 들어보기"로 원어민 소리 → 지호 목소리를 이어 들어요. 녹음은 메모리에만 있고 저장·전송하지 않아요. */
-const SAY_LV = [null, '1단계 · 짧은 말', '2단계 · 소리 친구', '3단계 · 짧은 문장'];
+const SAY_LV = [null, '1단계 · 짧은 말', '2단계 · 소리 친구', '3단계 · 짧은 문장'];   /* 게임 목록(머리, 한글) */
+const SAY_LV_EN = [null, 'Level 1 · Short words', 'Level 2 · Rhymes', 'Level 3 · Sentences'];   /* 카드 안 알약 (영어) */
 /* t: 문장, k: 그림으로 보여 줄 단어(기존 단어 그림). tools/tts-build.mjs 가 {lv:.., t:'...'} 를 읽어 sounds/say/<id>.mp3(보통)·<id>-slow.mp3(천천히)를 만들어요 */
 const SAY = [
   {lv:1, t:'a red hen', k:'hen'}, {lv:1, t:'a big pig', k:'pig'}, {lv:1, t:'a hot pot', k:'pot'}, {lv:1, t:'a red bug', k:'bug'}, {lv:1, t:'a big rug', k:'rug'},
@@ -2861,7 +2890,7 @@ const forgetVoice = () => { myVoice = null; myBuf = null; $('sayMine').disabled 
 const renderSay = () => {
   sayGen++; sayOk = false; sayMiss = 0; forgetVoice();
   const it = curSay(), ks = it.k.split(' ');
-  $('sayLv').textContent = SAY_LV[sayLv];
+  $('sayLv').textContent = SAY_LV_EN[sayLv];
   $('sayNo').textContent = `${sayI + 1} / 5`;
   $('sayPic').className = 'spic' + (ks.length > 1 ? ' two' : '');
   $('sayPic').innerHTML = ks.map(picHTML).join('');
@@ -2911,7 +2940,7 @@ const sayScore = text => {
   return { got, ratio: got.filter(Boolean).length / target.length };
 };
 const SAY_JOB = {
-  label: '따라 말하기', record: true,
+  label: 'Say it', record: true,
   /* 모든 단어가 들리면 바로 칭찬. 70% 이상이면 마지막 단어까지 들리도록 0.8초(SOON) 더 듣거나 말이 끝날 때 칭찬해요
      (바로 끊으면 "들은 말"과 녹음에서 마지막 단어가 빠져요) */
   check: texts => sayMiss >= 2 ? texts.find(t => /[a-z0-9]/i.test(t)) : texts.find(t => sayScore(t).ratio === 1),   /* 두 번 틀렸으면 세 번째는 소리만 내도 */
@@ -2919,17 +2948,17 @@ const SAY_JOB = {
   hit: heard => {
     sayOk = true; dayPlay(curSay().k.split(' ')[0]);
     const c = sayMiss >= 2 ? EN_CHEER[0] : EN_CHEER[enCheer++ % EN_CHEER.length];   /* 세 번째 시도는 "잘했어!" */
-    speak([KO(c[0], c[1])]);
     const last = sayI === 4;
-    $('sayFb').innerHTML = `${c[1]} ${c[2]}<span class="heard">들은 말: ${esc(heard)}</span>`;
+    speak(last ? [cheerV(c), EL('did-it', 'You did it, Jiho!')] : [cheerV(c)]);   /* 5문장을 다 하면 "You did it, Jiho!" */
+    $('sayFb').innerHTML = `${c[1]} ${c[2]}<span class="heard">I heard: ${esc(heard)}</span>`;
     if (last) addStar(1);  /* 5문장을 다 하면 별 1개 */
-    $('sayNext').textContent = last ? '다음 판 ▶' : '다음 ▶';
+    $('sayNext').textContent = last ? 'New round ▶' : 'Next ▶';
     $('sayNext').hidden = false;
   },
   miss: heard => {
     sayMiss++;
-    speak([KO('retry-try', '한 번 더 해볼까?')]);
-    $('sayFb').innerHTML = `한 번 더 해볼까? 🙂<span class="heard">들은 말: ${esc(heard)}</span>`;
+    speak([EL('try', 'Oops! Try again.')]);
+    $('sayFb').innerHTML = `Oops! Try again. 🙂<span class="heard">I heard: ${esc(heard)}</span>`;
     const { got } = sayScore(heard);
     sayTokens().forEach((s, i) => { if (!got[i]) { s.classList.remove('miss'); void s.offsetWidth; s.classList.add('miss'); } });  /* 빠진 단어만 살짝 흔들기 */
   },
@@ -2994,7 +3023,7 @@ const pickFrom = (pool, n, ok) => { const out = []; for (const x of shuffle([...
 const efb = (id, t) => { $(id).innerHTML = t ? `<span>${t}</span>` : ''; };
 const enWin = (card, w, next) => {
   dayPlay(w);
-  const c = EN_CHEER[enCheer++ % EN_CHEER.length], items = [EN(w), KO(c[0], c[1])];
+  const c = EN_CHEER[enCheer++ % EN_CHEER.length], items = [EN(w), cheerV(c)];
   const spoken = speak(items); addStar(1);
   startAuto(items, spoken, false, card.querySelector('.efb'), next);
 };
@@ -3009,9 +3038,9 @@ const hearNew = () => {
   if (last && last.includes(w) && bags.hear.q.length) { bags.hear.q.push(w); w = draw('hear', []); }   /* 같은 묶음이 연달아 나오지 않게 */
   hear.w = w; hear.busy = false;
   const set = LISTEN_SETS.find(g => g.includes(w));
-  $('hearCh').innerHTML = shuffle([...set]).map((x, i) => `<button class="etile" data-w="${x}" aria-label="그림 ${i + 1}">${picHTML(x)}</button>`).join('');
-  efb('hearFb', '모음만 다른 단어예요. 잘 들어 봐요');
-  if (!$('hear').hidden) speak([EN(w)]);
+  $('hearCh').innerHTML = shuffle([...set]).map((x, i) => `<button class="etile" data-w="${x}" aria-label="Picture ${i + 1}">${picHTML(x)}</button>`).join('');
+  efb('hearFb', 'Only the middle sound is different. Listen!');
+  if (!$('hear').hidden) speak([EL('listen', 'Listen!'), EN(w)]);
 };
 const hearSay = () => { if (hear.w) speak([EN(hear.w)]); };
 $('hearSpk').addEventListener('click', hearSay);
@@ -3024,8 +3053,8 @@ $('hearCh').addEventListener('click', e => {
     enWin($('hear'), hear.w, hearNew); auto.card = 'hear';
   } else {
     b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
-    speak([EN(b.dataset.w)]);
-    efb('hearFb', `그건 ${b.dataset.w}이에요. 다시 들어 볼까?`);
+    speak([EN(b.dataset.w), EL('listen-again', 'Listen again?')]);
+    efb('hearFb', `That’s <b class="en">${b.dataset.w}</b>. Listen again?`);
   }
 });
 
@@ -3037,9 +3066,9 @@ const firstNew = () => {
   const others = pickFrom(CONS, 2, (x, out) => !sameSnd(x, c) && out.every(y => !sameSnd(x, y)));
   $('firstPic').innerHTML = picHTML(w);
   $('firstWord').innerHTML = gapWord(w, 0);
-  $('firstCh').innerHTML = shuffle([c, ...others]).map(x => `<button class="blk" data-c="${x}" aria-label="${x} 소리">${x}</button>`).join('');
-  efb('firstFb', '글자를 누르면 소리도 들려요');
-  if (!$('first').hidden && !$('english').hidden) speak([KO('first-q', '어떤 소리로 시작할까?')]);   /* 질문을 목소리로 (2026-12-05) */
+  $('firstCh').innerHTML = shuffle([c, ...others]).map(x => `<button class="blk" data-c="${x}" aria-label="${x} sound">${x}</button>`).join('');
+  efb('firstFb', 'Tap a letter to hear its sound');
+  if (!$('first').hidden && !$('english').hidden) speak([EL('first-q', "What's the first sound?")]);   /* 질문을 목소리로 (2026-12-05) */
 };
 const vowelNew = () => {
   const w = vowel.w = draw('vowel', CVC_W), v = w[1]; vowel.busy = false;
@@ -3047,8 +3076,8 @@ const vowelNew = () => {
   const others = [...real, ...fake].slice(0, 2);   /* 되도록 진짜 단어가 되는 모음을 보기로 */
   $('vowelPic').innerHTML = picHTML(w);
   $('vowelWord').innerHTML = gapWord(w, 1);
-  $('vowelCh').innerHTML = shuffle([v, ...others]).map(x => `<button class="blk v" data-c="${x}" aria-label="${x} 소리">${x}</button>`).join('');
-  efb('vowelFb', '모음 블록을 눌러 가운데에 넣어 봐요');
+  $('vowelCh').innerHTML = shuffle([v, ...others]).map(x => `<button class="blk v" data-c="${x}" aria-label="${x} sound">${x}</button>`).join('');
+  efb('vowelFb', 'Tap a vowel to fill the gap');
 };
 $('firstPic').addEventListener('click', () => first.w && speak([EN(first.w)]));
 $('vowelPic').addEventListener('click', () => vowel.w && speak([EN(vowel.w)]));
@@ -3063,7 +3092,7 @@ $('firstCh').addEventListener('click', e => {
   const b = e.target.closest('.blk'); if (!b || first.busy) return;
   const c = b.dataset.c;
   if (c === first.w[0]) { first.busy = true; playLetter(c).then(() => { if (first.busy && !auto) blockWin('first', first, b, 0, firstNew); }); }
-  else { stopVoice(); playLetter(c); shake(b); efb('firstFb', '그림을 누르면 단어를 들을 수 있어요'); }
+  else { stopVoice(); playLetter(c); shake(b); efb('firstFb', 'Tap the picture to hear the word'); }
 });
 $('vowelCh').addEventListener('click', e => {
   const b = e.target.closest('.blk'); if (!b || vowel.busy) return;
@@ -3072,9 +3101,9 @@ $('vowelCh').addEventListener('click', e => {
   shake(b);
   if (REAL.has(x)) {   /* 틀린 모음이 진짜 단어면 그 단어를 읽어 줘요 */
     $('vowelWord').innerHTML = gapWord(w, 1, v, 'try'); speak([EN(x)]);
-    efb('vowelFb', `그건 ${x}이에요. 그림은 무슨 단어일까?`);
+    efb('vowelFb', `That’s <b class="en">${x}</b>. What’s the picture?`);
     const g = vowel.w; setTimeout(() => { if (vowel.w === g && !vowel.busy) $('vowelWord').innerHTML = gapWord(w, 1); }, 1100);
-  } else { stopVoice(); playLetter(v); efb('vowelFb', '그림을 누르면 단어를 들을 수 있어요'); }
+  } else { stopVoice(); playLetter(v); efb('vowelFb', 'Tap the picture to hear the word'); }
 });
 
 /* 끌어서 넣기 (글자 로켓 · 낱말 기차 공통, 2026-12-05)
@@ -3167,11 +3196,11 @@ const truckNew = () => {
   $('truckPic').innerHTML = picHTML(w);
   const order = (() => { let o, n = 0; do o = shuffle([...w]); while (o.join('') === w && ++n < 9); return o; })();
   const paint = () => { rocketSVG(); $('trucks').querySelectorAll('.ltr').forEach((b, i) => { b.innerHTML = starSVG(b.dataset.l, i); }); };
-  $('trucks').innerHTML = order.map((l, i) => `<div class="sslot"><button class="ltr en" data-l="${l}" aria-label="${l} 별">${starSVG(l, i)}</button></div>`).join('');
+  $('trucks').innerHTML = order.map((l, i) => `<div class="sslot"><button class="ltr en" data-l="${l}" aria-label="${l} star">${starSVG(l, i)}</button></div>`).join('');
   rocketSVG();
   inkFix.then(() => { if (tk.w === w) paint(); });   /* 글꼴이 늦게 오면 글자 가운데를 다시 맞춰요 */
-  efb('truckFb', '별을 로켓 창문으로 끌어서 넣어요');
-  if (!$('truck').hidden) speak([EN(w)]);
+  efb('truckFb', 'Drag the stars into the windows');
+  if (!$('truck').hidden) speak([EN(w), EL('in-order', 'Put the letters in order.')]);   /* "Cat! Put the letters in order." */
 };
 const tkBack = t => { t.style.transform = ''; t.classList.remove('drag'); };
 const park = (t, slot) => {
@@ -3179,7 +3208,7 @@ const park = (t, slot) => {
   if (t.dataset.l !== tk.w[+slot.dataset.i]) {   /* 순서가 틀리면 살짝 흔들리고 돌아와요 */
     tkBack(t); t.classList.remove('bad'); void t.offsetWidth; t.classList.add('bad');
     stopVoice(); playLetter(t.dataset.l);
-    efb('truckFb', '단어를 다시 들어 볼까? 듣기를 눌러 봐요');
+    efb('truckFb', 'Oops! Tap Listen and try again.');
     return;
   }
   t.style.transition = 'none'; t.style.transform = ''; t.classList.add('gone'); t.parentNode.classList.add('out'); void t.offsetWidth; t.style.transition = '';
@@ -3840,6 +3869,7 @@ let VEH = null;   /* assets/vehicles/vehicles.json (층·순서·한글/영어 �
 const vehLoad = () => VEH ? Promise.resolve(VEH) : fetch('assets/vehicles/vehicles.json').then(r => r.json()).then(j => (VEH = j))
   .catch(() => (VEH = GARAGE.filter(g => g.f <= 5).map(g => ({ floor: g.f, order: g.s + 1, name: g.name, file: vSrc(g), color: '#2f6fd8', drivable: true, sound: 'sedan' }))));
 const vehGar = v => GARAGE.find(g => g.f === v.floor && g.s === v.order - 1);
+setTimeout(vehLoad, 2500);   /* 차고 소리를 누른 순간 바로 내려고 미리 받아 둬요 */
 const DLV = { ko: [1, 2, 3].includes(STATE.dlv) ? STATE.dlv : 1, en: [1, 2, 3].includes(STATE.dlvEn) ? STATE.dlvEn : 1 };
 const dv = { on: false, lang: 'ko', car: null, i: 0, round: [], q: null, lock: true, gen: 0, snd: null, want: false, got: 0, say: 0, res: null, mode: 'road', pv: 0, blink: null };
 const DT = () => DV_TXT[dv.lang], dlv = () => DLV[dv.lang];

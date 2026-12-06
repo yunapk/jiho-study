@@ -17,17 +17,13 @@ const EN_RATE = 0.85;                        // 또박또박, 조금 천천히
 const KO = {
   // 숫자 정답 뒤 칭찬 (매번 다르게)
   jalhaesseo: '잘했어!', choegoya: '최고야!', dingdongdaeng: '딩동댕!', meotjida: '멋지다!', 'wa-daedanhae': '와, 대단해!', jeongdabiya: '정답이야!',
-  // 영어 말하기 정답 (순서대로)
-  majasseo: '맞았어!', maja: '맞아!', geureochi: '그렇지!',
   // 틀렸을 때
-  'retry-count': '다시 세어볼까?', 'retry-again': '한 번 더 해보자!', 'retry-try': '한 번 더 해볼까?',
+  'retry-count': '다시 세어볼까?', 'retry-again': '한 번 더 해보자!',
   // 차고 새 차 목소리는 아래 GOT (got-<id>)
   // 10 만들기 단계 질문 (2026-12-05)
   'mk-1': '차를 넣어서 주차장을 꽉 채워 볼까?', 'mk-2': '꽉 찼다! 모두 몇 대일까?',
   // 10 친구 질문 (2026-12-05)
   'friend-q': '몇 대가 더 들어갈 수 있을까?',
-  // ABC 도로 첫소리 찾기 질문 (2026-12-05)
-  'first-q': '어떤 소리로 시작할까?',
   // 차고 2층·3층 (2026-12-05)
   // 집 짓기 완성
   'house-done': '집 완성!',
@@ -71,6 +67,8 @@ const sentences = [...html.matchAll(/\{lv:\d, t:'([^']+)'/g)].map(m => m[1]);
 // 갈림길 드라이브 영어판 (2026-12-06): CVC 단어(WORDS)마다 "Which way is cat?" + 고정 문장 → sounds/en-drive/
 const cvc = [...(html.match(/const WORDS = \[[\s\S]*?\n\];/) || [''])[0].matchAll(/\{w:'([a-z]+)'/g)].map(m => m[1]);
 const END = { 'listen-go': 'Listen and go!', ding: 'Ding-dong!', 'lets-go': "Let's go this way!", oops: 'Oops! Listen again?', signal: 'Nice signal!', end: 'Great driving, Jiho!' };
+// ABC 도로 영어 안내 (2026-12-06): index.html 의 EL(아이디, 문장) 을 모두 읽어 sounds/en-ui/<id>.mp3
+const ELS = [...new Map([...html.matchAll(/EL\('([a-z0-9-]+)', (['"])(.*?)\2\)/g)].map(m => [m[1], m[3]])).entries()];
 const sayText = t => t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.');
 // 가나다 기찻길(2026-12-05): 글자 k-<글자 코드 16진수>(자음 10 × 모음 5 + 낱말 글자 + 받침 뺀 글자 + 2단계 듣고 고르기 K_SETS2), 낱말 kw-<id>
 // 낱말은 index.html 의 {k:'나무', id:'namu'} 를 읽어요 (1단계 KWORDS + 2단계 KWORDS2). 글자 합체의 자음 이름(kj-*)은 2026-12-05에 지웠어요
@@ -114,6 +112,7 @@ const jobs = [
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...words.map(w => ({ file: `sounds/en/${w}.mp3`, voice: EN_VOICE, text: w[0].toUpperCase() + w.slice(1) + '.', rate: EN_RATE })),
   ...cvc.map(w => ({ file: `sounds/en-drive/q-${w}.mp3`, voice: EN_VOICE, text: `Which way is ${w}?`, rate: EN_RATE })),
+  ...ELS.map(([id, text]) => ({ file: `sounds/en-ui/${id}.mp3`, voice: EN_VOICE, text, rate: EN_RATE })),
   ...Object.entries(END).map(([id, text]) => ({ file: `sounds/en-drive/${id}.mp3`, voice: EN_VOICE, text, rate: EN_RATE })),
   ...sentences.flatMap(t => [
     { file: `sounds/say/${sayId(t)}.mp3`, voice: EN_VOICE, text: sayText(t), rate: SAY_RATE },
@@ -127,6 +126,7 @@ mkdirSync(join(ROOT, 'sounds', 'ko-pattern'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'en'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'say'), { recursive: true });
 mkdirSync(join(ROOT, 'sounds', 'en-drive'), { recursive: true });
+mkdirSync(join(ROOT, 'sounds', 'en-ui'), { recursive: true });
 let made = 0, skipped = 0, failed = 0;
 for (const j of jobs) {
   const out = join(ROOT, j.file);

@@ -502,7 +502,7 @@
   "file": "assets/vehicles/v-6-01.svg",
   "color": "#e8453c",
   "drivable": false,
-  "sound": null
+  "sound": "toytrain"
  },
  {
   "floor": 6,
@@ -512,7 +512,7 @@
   "file": "assets/vehicles/v-6-02.svg",
   "color": "#2b2f37",
   "drivable": false,
-  "sound": null
+  "sound": "steam"
  },
  {
   "floor": 6,
@@ -522,7 +522,7 @@
   "file": "assets/vehicles/v-6-03.svg",
   "color": "#f4f6f9",
   "drivable": false,
-  "sound": null
+  "sound": "ktx"
  },
  {
   "floor": 6,
@@ -532,7 +532,7 @@
   "file": "assets/vehicles/v-6-04.svg",
   "color": "#c9d1db",
   "drivable": false,
-  "sound": null
+  "sound": "subway"
  },
  {
   "floor": 6,
@@ -542,7 +542,7 @@
   "file": "assets/vehicles/v-6-05.svg",
   "color": "#f28a1e",
   "drivable": false,
-  "sound": null
+  "sound": "tram"
  },
  {
   "floor": 6,
@@ -552,7 +552,7 @@
   "file": "assets/vehicles/v-6-06.svg",
   "color": "#b0553a",
   "drivable": false,
-  "sound": null
+  "sound": "freight"
  },
  {
   "floor": 6,
@@ -562,7 +562,7 @@
   "file": "assets/vehicles/v-6-07.svg",
   "color": "#7fd3e8",
   "drivable": false,
-  "sound": null
+  "sound": "monorail"
  },
  {
   "floor": 6,
@@ -572,7 +572,7 @@
   "file": "assets/vehicles/v-6-08.svg",
   "color": "#e8453c",
   "drivable": false,
-  "sound": null
+  "sound": "cablecar"
  },
  {
   "floor": 6,
@@ -582,7 +582,7 @@
   "file": "assets/vehicles/v-6-09.svg",
   "color": "#ffc93c",
   "drivable": false,
-  "sound": null
+  "sound": "freight"
  },
  {
   "floor": 7,
@@ -592,7 +592,7 @@
   "file": "assets/vehicles/v-7-01.svg",
   "color": "#2f6fd8",
   "drivable": false,
-  "sound": null
+  "sound": "waves"
  },
  {
   "floor": 7,
@@ -602,7 +602,7 @@
   "file": "assets/vehicles/v-7-02.svg",
   "color": "#2f6fd8",
   "drivable": false,
-  "sound": null
+  "sound": "shiphorn"
  },
  {
   "floor": 7,
@@ -612,7 +612,7 @@
   "file": "assets/vehicles/v-7-03.svg",
   "color": "#f4f6f9",
   "drivable": false,
-  "sound": null
+  "sound": "motorboat"
  },
  {
   "floor": 7,
@@ -622,7 +622,7 @@
   "file": "assets/vehicles/v-7-04.svg",
   "color": "#ffc93c",
   "drivable": false,
-  "sound": null
+  "sound": "sonar"
  },
  {
   "floor": 7,
@@ -632,7 +632,7 @@
   "file": "assets/vehicles/v-7-05.svg",
   "color": "#f4f6f9",
   "drivable": false,
-  "sound": null
+  "sound": "jet"
  },
  {
   "floor": 7,
@@ -642,7 +642,7 @@
   "file": "assets/vehicles/v-7-06.svg",
   "color": "#9aa3ae",
   "drivable": false,
-  "sound": null
+  "sound": "jet"
  },
  {
   "floor": 7,
@@ -652,7 +652,7 @@
   "file": "assets/vehicles/v-7-07.svg",
   "color": "#e8453c",
   "drivable": false,
-  "sound": null
+  "sound": "prop"
  },
  {
   "floor": 7,
@@ -662,7 +662,7 @@
   "file": "assets/vehicles/v-7-08.svg",
   "color": "#888888",
   "drivable": false,
-  "sound": null
+  "sound": "burner"
  },
  {
   "floor": 7,
@@ -672,7 +672,7 @@
   "file": "assets/vehicles/v-7-09.svg",
   "color": "#5b636e",
   "drivable": false,
-  "sound": null
+  "sound": "prop"
  },
  {
   "floor": 8,
@@ -682,7 +682,7 @@
   "file": "assets/vehicles/v-8-01.svg",
   "color": "#2f6fd8",
   "drivable": false,
-  "sound": null
+  "sound": "heli"
  },
  {
   "floor": 8,
@@ -692,7 +692,7 @@
   "file": "assets/vehicles/v-8-02.svg",
   "color": "#e8453c",
   "drivable": false,
-  "sound": null
+  "sound": "heli-siren"
  },
  {
   "floor": 8,
@@ -702,7 +702,7 @@
   "file": "assets/vehicles/v-8-03.svg",
   "color": "#f4f6f9",
   "drivable": false,
-  "sound": null
+  "sound": "drone"
  },
  {
   "floor": 8,
@@ -712,7 +712,7 @@
   "file": "assets/vehicles/v-8-04.svg",
   "color": "#888888",
   "drivable": false,
-  "sound": null
+  "sound": "rocket"
  },
  {
   "floor": 8,
@@ -722,7 +722,7 @@
   "file": "assets/vehicles/v-8-05.svg",
   "color": "#f4f6f9",
   "drivable": false,
-  "sound": null
+  "sound": "rocket"
  },
  {
   "floor": 8,
@@ -732,7 +732,7 @@
   "file": "assets/vehicles/v-8-06.svg",
   "color": "#c99a00",
   "drivable": false,
-  "sound": null
+  "sound": "beeps"
  },
  {
   "floor": 8,
@@ -742,7 +742,7 @@
   "file": "assets/vehicles/v-8-07.svg",
   "color": "#d9b44a",
   "drivable": false,
-  "sound": null
+  "sound": "lander"
  },
  {
   "floor": 8,
@@ -752,7 +752,7 @@
   "file": "assets/vehicles/v-8-08.svg",
   "color": "#888888",
   "drivable": false,
-  "sound": null
+  "sound": "ufo"
  },
  {
   "floor": 8,
@@ -762,6 +762,6 @@
   "file": "assets/vehicles/v-8-09.svg",
   "color": "#dfe4ea",
   "drivable": false,
-  "sound": null
+  "sound": "rover"
  }
 ]

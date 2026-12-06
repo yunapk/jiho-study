@@ -138,7 +138,7 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
     - 마이크를 쓰는 기능(예: 부모 목소리 녹음)을 더하면 반드시 이 규칙과 `micOff()`를 따라요.
     - 따라 말하기의 녹음(MediaRecorder)도 이 규칙을 따라요: `micOff()`가 녹음을 멈추고(`rec.stop()`), 마지막 조각을 받은 뒤(`onstop`, 보통 수십 ms, 늦어도 1초) 녹음 스트림의 track을 모두 stop해요. **순서: 녹음용 마이크를 받아 녹음을 시작한 다음에 음성 인식을 켜요**(`startRec(s).then(go)`, 마이크가 3초 안에 안 오면 녹음 없이 인식부터). 2026-12-04 아이폰에서 음성 인식을 먼저 켜면 녹음이 "녹음을 시작하지 못했어요"로 실패해서 바꿨어요. 녹음을 켠 채로 음성 인식이 거부되면(audio-capture / not-allowed) 그 뒤로는 음성 인식만 해요(`recOK`, `recFirst`). 0.25초마다 조각을 모아요(`rec.start(250)`). 실패 안내에는 원인 확인용으로 에러 이름을 괄호로 붙여요(예: "녹음을 시작하지 못했어요 (NotReadableError)"). **이 순서가 실제 아이폰에서 되는지는 부모 확인 중이에요.** 녹음 허용이 늦거나 거부되거나 비어 있으면 버튼 아래에 작은 글씨로 이유를 보여 줘요(`#sayRec`, `job.noRec`). 마이크 요청이 한 번 실패해도 다음 시도에서 다시 요청해요(2026-12-04 고침: 정답 뒤에도 "내 목소리 들어보기"가 꺼져 있던 문제). 녹음은 메모리(`myVoice`)에만 있고 저장·전송하지 않으며, 문장·게임이 바뀌면 바로 버려요(`forgetVoice`). 녹음과 음성 인식을 같이 못 쓰는 폰이면(`audio-capture` 오류, getUserMedia 실패) 다음부터는 녹음 없이 인식만 해요(`recOK = false`). **실제 아이폰에서 인식 + 녹음 동시 사용은 아직 확인 전이에요.**
   - 실제 아이폰에서의 빠르기는 아직 확인 전이에요. 가짜 음성 인식으로 순서(정답 0.6초에 바로 칭찬, 오답은 끝난 뒤, 무음 4초)만 확인했어요.
-  - 맞으면 "잘했어! → 맞았어! → 맞아! → 그렇지!"를 순서대로 돌아가며 말해요(`EN_CHEER`). 틀리면 "한 번 더 해보자!"라고 말해요.
+  - 맞으면 "Great job! → You got it! → That's right! → Awesome!"을 순서대로 돌아가며 말해요(`EN_CHEER`, 2026-12-06 영어로). 틀리면 "Oops! Try again."
 
 ## 123 공사장 탭 (숫자)
 - 게임 7개: 몇 대일까? / 한눈에 몇 대? / 더하기 / 빼기 / 10 친구 / 이어 세기 / 10 만들기, 그리고 맨 끝에 숫자 이야기(게임 아님, 아래 참고). 문제 글은 "자동차가 모두 몇 대일까?"처럼 모두 "자동차"예요(예전의 덤프트럭·레미콘 같은 탈것 이름(`VEH`)은 없앴어요).
@@ -277,6 +277,17 @@ Claude 채팅에서 만들기 시작했고, 이 파일은 그 대화에서 정�
 - **깜빡이**: 보닛 양 끝 버튼(`.dvblink`, 74×58, 아래 26 · 옆 22, #6b4a12, 켜면 `.blinkon` 주황 깜빡 + `startBlinker()`). 다시 누르면 끄기, 반대쪽을 누르면 그쪽으로(`dvBlink`), `aria-pressed`. 정답 쪽 깜빡이를 켜고 정답을 고르면 보너스 별 1개 + 알약 "깜빡이 잘 켰어요! ★+1" / "Nice signal! ★+1"(아래 96px, #ffb21f) + 목소리. 3갈래 가운데 길은 깜빡이 보너스 없음. 길을 고르면(꺾기 직전) 저절로 꺼져요. 첫 구간 길 안내는 "깜빡이를 눌러 보세요!" / "Try the turn signals!".
 - 경적은 보닛 가운데만(투명 버튼 `#dvHorn` 150×90). 아이스크림 트럭은 `preview`가 노래(처음 길게, 그다음 짧게, localStorage `jiho_icecream_heard`, engine-sound.js 안).
 - 크기 확인: 380×680, 390×844, 360×740, 344×882, 720×640 모두 표지판·깜빡이·말풍선·자막이 화면 안이고 겹치지 않아요.
+
+## ABC 도로 게임 안은 모두 영어 (2026-12-06, 부모 요청)
+- ABC 도로 탭의 모든 게임(CVC · 듣고 고르기 · 첫소리 · 빠진 모음 · 글자 로켓 · 짝 맞추기 · 따라 말하기 · 갈림길 드라이브 영어판)의 카드 안 글씨·버튼·안내·칭찬 목소리는 영어예요. 카드 글씨는 Nunito 800(`#english .card`), `#english`에 `lang="en"`.
+- **그대로 한글**: 맨 위 머리(앱 이름, 탭, 별, 길 위 "결승선까지", 게임 버튼과 게임 목록 · 따라 말하기 단계 이름 `SAY_LV`), 123 공사장, 가나다 기찻길, 로봇 친구, 차고, 새 차 팝업.
+- 영어 목소리: `EL(id, 문장)` → `sounds/en-ui/<id>.mp3`(Sulafat, tts-build가 index.html의 `EL(...)`을 모두 읽어 만들어요): great "Great job!" · got-it "You got it!" · right "That's right!" · awesome "Awesome!"(칭찬 `EN_CHEER` 순서대로, `cheerV`), try "Oops! Try again.", listen "Listen!", listen-again "Listen again?", first-q "What's the first sound?", in-order "Put the letters in order.", did-it "You did it, Jiho!".
+- 여러 탭이 같이 쓰는 글씨(듣는 중 버튼 "Listening…", 마이크·녹음 안내, 자동 다음 문제 "Tap for the next one")는 `tl(한글, 영어)`로 지금 탭에 맞춰요.
+- 한글 → 영어 문구: 말하기 → Speak, 듣기 → Listen, ◀ 이전 단어 → ◀ Back, 다음 단어 ▶ → Next ▶, 블록 안내 → "Tap each block to hear its sound", 들은 말 → I heard, 잘 안 들렸어요 → "I didn't hear you. Tap again?", 한 번 더 해보자!/해볼까? → "Oops! Try again.", 따라 말하기 → Say it, 천천히/보통 → Slow/Normal, 내 목소리 들어보기 → My voice, 다음 판 ▶ → New round ▶(5문장 끝 목소리 "You did it, Jiho!"), 단계 알약 → Level 1 · Short words / Level 2 · Rhymes / Level 3 · Sentences, 짝 맞추기 안내 → "Draw a line from word to picture", 듣고 고르기 → "Listen and pick the picture" · "Listen again" · "Only the middle sound is different. Listen!" · 오답 "That's pen. Listen again?"(목소리 단어 + Listen again?) · 새 문제 목소리 "Listen!" + 단어, 첫소리 → "What is the first sound?"(목소리 first-q) · "Tap a letter to hear its sound" · "Tap the picture to hear the word", 빠진 모음 → "Which vowel goes in the middle?" · "Tap a vowel to fill the gap" · "That's cut. What's the picture?", 글자 로켓 → "Fill the rocket windows!" · 목소리 "(Word)! Put the letters in order." · "Drag the stars into the windows" · 오답 "Oops! Tap Listen and try again.".
+- 예전 한글 목소리 majasseo · maja · geureochi · retry-try · first-q는 지웠어요.
+
+## 차고 탈것 소리 (2026-12-06, jiho-drive3)
+- 차고에서 모은 탈것 칸(`button.slot`)을 누르면 `EngineSound.play(sound)`(vehicles.json `sound`): 1~5층 엔진 + 부릉(아이스크림 트럭은 노래, 처음 길게), 6~8층 기차·배·비행기·우주 소리(engine-sound.js `fx`). 3초쯤 뒤 저절로 꺼지고, 다른 탈것을 누르면 앞 소리는 멈춰요. 못 모은 칸은 소리 없음. 누르면 그림이 살짝 통통(`.ping`). 차고 정보 칸 아래 "🔊 탈것을 누르면 소리가 나요"(`.ghint`). 소리 객체 `gSnd`는 화면이 숨으면 `dispose()`. vehicles.json은 페이지를 열고 2.5초 뒤 미리 받아요.
 
 ## 차고 탈것 그림 (2026-12-06)
 - 72대 그림을 부모가 준 `assets/vehicles/v-<층>-<순서>.svg`(viewBox 240×114)로 바꿨어요. `vehicles.json`의 층·순서·이름이 `G_FLOORS`와 모두 같아요(다른 것 없음). `vSrc(g)` / `vImg(g)`. 차고 칸·자물쇠 실루엣·새 차 팝업(`#gpVeh`, 220×105)·지나가는 차(`#zoom`)가 같은 그림을 써요. 층·받는 순서·저장은 그대로.
