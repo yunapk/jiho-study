@@ -258,7 +258,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 @keyframes smk2{0%{transform:scale(.3);opacity:0}8%{transform:scale(1.1);opacity:.7}60%{opacity:.5}85%{opacity:.3}100%{transform:scale(1.25);opacity:0}}
 .road .lane{position:absolute;left:0;right:0;bottom:0;height:22px;background:#3b4252;border-radius:10px;background-image:linear-gradient(90deg,#fff 0 40%,transparent 40%);background-size:28px 3px;background-repeat:repeat-x;background-position:0 9px}
 .road .me{position:absolute;bottom:3px;width:50px;height:30px;color:var(--tom);left:var(--carx);z-index:3;transition:left .8s cubic-bezier(.3,1.4,.5,1)}
-.road .msg{position:absolute;left:4px;top:0;z-index:4;font-size:12px;line-height:1.4;background:rgba(255,255,255,.2);border-radius:999px;padding:1px 9px}
+.road .msg{position:absolute;left:4px;top:0;z-index:4;font-size:12px;line-height:1.4;background:rgba(29,94,168,.62);border-radius:999px;padding:1px 9px;white-space:nowrap;max-width:calc(100% - 8px);overflow:hidden;text-overflow:ellipsis}  /* 흰 구름 위에서도 읽히게 진한 파랑 (2026-12-06) */
 .tabs{width:min(760px,calc(100% - 2 * max(4vw,14px)));margin:14px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tab{background:rgba(255,255,255,.2);color:#fff;border-radius:18px 18px 0 0;padding:8px;font-size:21px;min-height:48px}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
@@ -1272,7 +1272,7 @@ button.slot{font:inherit;color:inherit;width:100%;cursor:pointer;-webkit-tap-hig
     <div class="dvcap" id="dvCap" hidden><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><i id="dvCapT"></i></span></div>
     <div class="dvok dvpop" id="dvOk" role="status" hidden><b id="dvOkB">딩동댕!</b><span id="dvOkW"></span></div>
     <div class="dvtw" id="dvTw" hidden></div>
-    <div class="dvbonus" id="dvBonus" role="status" hidden><span><i id="dvBonusT">깜빡이 잘 켰어요!</i> <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#fff" stroke="#2B3445" stroke-width="1.5" stroke-linejoin="round"/></svg>+1</span></div>
+    <div class="dvbonus" id="dvBonus" role="status" hidden><span><i id="dvBonusT">깜빡이 잘 켰어요!</i> 👍</span></div>
     <div class="dvend" id="dvEnd" role="status" hidden><b id="dvEndB">도착!</b><p id="dvEndP">갈림길 5개를 모두 지났어요!</p>
       <div class="dvgot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffc93c" stroke="#e0a412" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="dvGot">별 5개를 모았어요</span></div>
       <div class="dvbtns"><button id="dvAgain">한 번 더</button><button id="dvOther">다른 차로</button></div></div>
@@ -1810,7 +1810,7 @@ const pickPraise = () => { let i; do { i = Math.floor(Math.random() * PRAISE.len
 const EN_CHEER = [['great', 'Great job!', '🎉'], ['got-it', 'You got it!', '🌟'], ['right', 'That’s right!', '👏'], ['awesome', 'Awesome!', '💪']];
 const cheerV = c => EL(c[0], c[1]);
 const EN_UI = [EL('great', 'Great job!'), EL('got-it', 'You got it!'), EL('right', "That's right!"), EL('awesome', 'Awesome!'), EL('try', 'Oops! Try again.'),
-  EL('listen-again', 'Listen again?'), EL('listen', 'Listen!'), EL('first-q', "What's the first sound?"), EL('in-order', 'Put the letters in order.'), EL('did-it', 'You did it, Jiho!')];
+  EL('listen-again', 'Listen again?'), EL('listen', 'Listen!'), EL('first-q', "What's the first sound?"), EL('in-order', 'Put the letters in order.'), EL('did-it', 'You did it, Jiho!'), EL('vowel-q', 'Which vowel goes in the middle?')];
 let enCheer = 0;
 /* 페이지가 열릴 때 모두 미리 불러 둬요 */
 PRAISE.forEach(p => load(KO(p[0])[0])); EN_UI.forEach(x => load(x[0]));
@@ -3078,6 +3078,7 @@ const vowelNew = () => {
   $('vowelWord').innerHTML = gapWord(w, 1);
   $('vowelCh').innerHTML = shuffle([v, ...others]).map(x => `<button class="blk v" data-c="${x}" aria-label="${x} sound">${x}</button>`).join('');
   efb('vowelFb', 'Tap a vowel to fill the gap');
+  if (!$('vowel').hidden && !$('english').hidden) speak([EL('vowel-q', 'Which vowel goes in the middle?')]);   /* 질문을 목소리로 (2026-12-06) */
 };
 $('firstPic').addEventListener('click', () => first.w && speak([EN(first.w)]));
 $('vowelPic').addEventListener('click', () => vowel.w && speak([EN(vowel.w)]));
@@ -3848,22 +3849,26 @@ const eu = name => hasBat(name.slice(-1)) && (name.charCodeAt(name.length - 1) -
 const capW = w => w[0].toUpperCase() + w.slice(1);
 const ED = (id, text) => [`sounds/en-drive/${id}.mp3`, text, 'en-US'];
 /* 화면 글씨와 목소리 (한글판 / 영어판) */
+/* 정답 추임새: 매번 다른 말로 (바로 앞과 같은 말은 안 나와요). 영어는 sounds/en-drive/<id>.mp3 */
+const DV_EN_CHEER = [['ding', 'Ding-dong!'], ['yes', 'Yes!'], ['super', 'Super!'], ['way-to-go', 'Way to go!'], ['nice', 'Nice one!'], ['great', 'Great job!'], ['got-it', 'You got it!'], ['awesome', 'Awesome!'], ['woohoo', 'Woo-hoo!'], ['perfect', 'Perfect!']];
+let dvLastCheer = '';
+const dvCheer = () => { const all = DT().cheers().filter(c => c[0] !== dvLastCheer), c = all[Math.floor(Math.random() * all.length)]; dvLastCheer = c[0]; return c; };
 const DV_TXT = {
   ko: { area: '갈림길 드라이브', x: '그만하기', pick: '어떤 차로 달릴까?', tip: '자동차마다 엔진 소리가 달라요. 눌러 보세요!', lock: '차고에서 모으면 열려요', locked: n => `${n} 잠김`,
     go: v => `${v.name}${eu(v.name)} 출발!`, name: v => v.name, prog: (l, n) => `${l}단계 · 갈림길 ${n}/5`,
     road: '부우웅~ 다음 갈림길까지 조금만!', road1: '깜빡이를 눌러 보세요!', ask: '들리는 낱말 쪽으로<br>가 볼까?', again: '다시 들어<br>볼까?', hear: '듣기', hearL: '낱말 다시 듣기',
-    okB: '딩동댕!', okW: w => `${w} 쪽으로 출발~`, bonus: '깜빡이 잘 켰어요!', endB: '도착!', endP: '갈림길 5개를 모두 지났어요!', got: n => `별 ${n}개를 모았어요`, againB: '한 번 더', other: '다른 차로',
+    cheers: () => PRAISE.map(p => [p[1], KO(p[0], p[1])]), okW: w => `${w} 쪽으로 출발~`, bonus: '깜빡이 잘 켰어요!', endB: '도착!', endP: '갈림길 5개를 모두 지났어요!', got: n => `별 ${n}개를 모았어요`, againB: '한 번 더', other: '다른 차로',
     horn: '빵빵 경적', bl: '왼쪽 깜빡이', br: '오른쪽 깜빡이', mOff: '엔진 소리 끄기', mOn: '엔진 소리 켜기',
-    word: w => KHW(w), vQ: w => [KHW(w), KO('dv-q', '쪽으로 가 볼까?')], vOk: w => [KO('dingdongdaeng', '딩동댕!'), KHW(w), KO('dv-go', '쪽으로 출발!')],
+    word: w => KHW(w), vQ: w => [KHW(w), KO('dv-q', '쪽으로 가 볼까?')], vOk: (w, c) => [c[1], KHW(w), KO('dv-go', '쪽으로 출발!')],
     vNo: w => [PT_VOICE.again, KHW(w)], vSig: () => KO('dv-sig', '깜빡이 잘 켰어요!'), vEnd: () => [KO('dv-end', '도착! 갈림길을 모두 지났어요!'), kPraise()], cap: null },
   en: { area: 'Fork Road Drive', x: 'Stop', pick: 'Which car will you drive?', tip: 'Tap a car to hear its engine!', lock: 'Collect it in the garage', locked: n => `${n} locked`,
     go: v => `Go with the ${v.nameEn || v.name}!`, name: v => v.nameEn || v.name, prog: (l, n) => `Level ${l} · Fork ${n}/5`,
     road: 'Vroom! Next fork coming up!', road1: 'Try the turn signals!', ask: 'Which way?<br>Listen and go!', again: 'Oops!<br>Listen again?', hear: 'Listen', hearL: 'Listen again',
-    okB: 'Ding-dong!', okW: w => `${capW(w)}! Let’s go this way!`, bonus: 'Nice signal!', endB: 'Great driving, Jiho!', endP: 'You passed all 5 forks!', got: n => `You got ${n} star${n === 1 ? '' : 's'}`, againB: 'Again', other: 'Other car',
+    cheers: () => DV_EN_CHEER.map(c => [c[1], ED(c[0], c[1])]), okW: w => `${capW(w)}! Let’s go this way!`, bonus: 'Nice signal!', endB: 'Great driving, Jiho!', endP: 'You passed all 5 forks!', got: n => `You got ${n} star${n === 1 ? '' : 's'}`, againB: 'Again', other: 'Other car',
     horn: 'Beep beep horn', bl: 'Left signal', br: 'Right signal', mOff: 'Engine sound off', mOn: 'Engine sound on',
-    word: w => EN(w), vQ: w => [ED(`q-${w}`, `Which way is ${w}?`), ED('listen-go', 'Listen and go!')], vOk: w => [ED('ding', 'Ding-dong!'), EN(w), ED('lets-go', "Let's go this way!")],
+    word: w => EN(w), vQ: w => [EN(w), ED('which-go', 'Which way? Listen and go!')],   /* "Fig!" 다음에 질문 (2026-12-06) */ vOk: (w, c) => [c[1], EN(w), ED('lets-go', "Let's go this way!")],
     vNo: w => [ED('oops', 'Oops! Listen again?'), EN(w)], vSig: () => ED('signal', 'Nice signal!'), vEnd: () => [ED('end', 'Great driving, Jiho!')],
-    cap: (w, no) => no ? `“Oops! Listen again? <b>${w}</b>”` : `“Which way is <b>${w}</b>? Listen and go!”` },
+    cap: (w, no) => no ? `“Oops! Listen again? <b>${w}</b>”` : `“<b>${capW(w)}!</b> Which way? Listen and go!”` },
 };
 let VEH = null;   /* assets/vehicles/vehicles.json (층·순서·한글/영어 이름·파일·색·운전 가능·소리) */
 const vehLoad = () => VEH ? Promise.resolve(VEH) : fetch('assets/vehicles/vehicles.json').then(r => r.json()).then(j => (VEH = j))
@@ -4017,7 +4022,7 @@ const dvLangDraw = () => {
   d.dataset.lang = dv.lang; d.setAttribute('aria-label', T.area); d.lang = dv.lang;
   d.querySelectorAll('[data-dvx]').forEach(b => b.setAttribute('aria-label', T.x));
   $('dvPT').textContent = T.pick; $('dvTip').textContent = T.tip; $('dvHearT').textContent = T.hear; $('dvHear').setAttribute('aria-label', T.hearL);
-  $('dvOkB').textContent = T.okB; $('dvBonusT').textContent = T.bonus; $('dvEndB').textContent = T.endB; $('dvEndP').textContent = T.endP;
+  $('dvBonusT').textContent = T.bonus; $('dvEndB').textContent = T.endB; $('dvEndP').textContent = T.endP;
   $('dvAgain').textContent = T.againB; $('dvOther').textContent = T.other; $('dvHorn').setAttribute('aria-label', T.horn);
   d.querySelector('[data-blink=L]').setAttribute('aria-label', T.bl); d.querySelector('[data-blink=R]').setAttribute('aria-label', T.br);
   dvMuteDraw();
@@ -4105,13 +4110,14 @@ const dvChoose = async b => {
   $('dvSigns').querySelectorAll('.dsign').forEach(x => x.classList.add(x === b ? 'ok' : 'dim'));
   b.insertAdjacentHTML('beforeend', `<span class="dchk">${DV_CHK}</span>`);
   dvS('ding');
-  dvClear(); $('dvOkW').textContent = T.okW(q.ans); $('dvOk').hidden = false;
+  const ch = dvCheer();
+  dvClear(); $('dvOkB').textContent = ch[0]; $('dvOkW').textContent = T.okW(q.ans); $('dvOk').hidden = false;
   $('dvTw').innerHTML = DV_TW.map(([x, y, s, c, d]) => `<svg class="dvtwk" style="left:${x}%;top:${y}%;animation-delay:${d}s" width="${s}" height="${s}" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9L2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z" fill="${c}"/></svg>`).join(''); $('dvTw').hidden = false;
   addStar(1); dv.got++;   /* 별·차고·하루 기록 */
-  if (bonus) { addStar(1); dv.got++; $('dvBonus').hidden = false; }   /* 정답 쪽 깜빡이를 켜고 골랐으면 보너스 별 */
+  if (bonus) $('dvBonus').hidden = false;   /* 정답 쪽 깜빡이를 켜고 골랐으면 칭찬만 (2026-12-06: 보너스 별은 빼달라고 함) */
   $('dvStar').textContent = stars;
   await dvT(650); if (!dvAlive(g)) return;
-  const said = dvSay([...T.vOk(q.ans), ...(bonus ? [T.vSig()] : [])]);
+  const said = dvSay([...T.vOk(q.ans, ch), ...(bonus ? [T.vSig()] : [])]);
   await Promise.all([said, dvT(1500)]); if (!dvAlive(g)) return;
   await dvPopWait(g); if (!dvAlive(g)) return;
   dvBlink(null);   /* 길을 고르면 깜빡이는 저절로 꺼져요 */

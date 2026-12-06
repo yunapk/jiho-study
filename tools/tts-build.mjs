@@ -64,9 +64,8 @@ const words = [...new Set([...html.matchAll(/\{w:'([a-z]+)'/g)].map(m => m[1]))]
 const SAY_RATE = 0.85, SAY_SLOW = 0.85 * 0.75;
 const sayId = t => t.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
 const sentences = [...html.matchAll(/\{lv:\d, t:'([^']+)'/g)].map(m => m[1]);
-// 갈림길 드라이브 영어판 (2026-12-06): CVC 단어(WORDS)마다 "Which way is cat?" + 고정 문장 → sounds/en-drive/
-const cvc = [...(html.match(/const WORDS = \[[\s\S]*?\n\];/) || [''])[0].matchAll(/\{w:'([a-z]+)'/g)].map(m => m[1]);
-const END = { 'listen-go': 'Listen and go!', ding: 'Ding-dong!', 'lets-go': "Let's go this way!", oops: 'Oops! Listen again?', signal: 'Nice signal!', end: 'Great driving, Jiho!' };
+// 갈림길 드라이브 영어판 (2026-12-06): 질문(단어 다음 "Which way? Listen and go!")·추임새 등 고정 문장 → sounds/en-drive/
+const END = { 'which-go': 'Which way? Listen and go!', ding: 'Ding-dong!', yes: 'Yes!', super: 'Super!', 'way-to-go': 'Way to go!', nice: 'Nice one!', great: 'Great job!', 'got-it': 'You got it!', awesome: 'Awesome!', woohoo: 'Woo-hoo!', perfect: 'Perfect!', 'lets-go': "Let's go this way!", oops: 'Oops! Listen again?', signal: 'Nice signal!', end: 'Great driving, Jiho!' };
 // ABC 도로 영어 안내 (2026-12-06): index.html 의 EL(아이디, 문장) 을 모두 읽어 sounds/en-ui/<id>.mp3
 const ELS = [...new Map([...html.matchAll(/EL\('([a-z0-9-]+)', (['"])(.*?)\2\)/g)].map(m => [m[1], m[3]])).entries()];
 const sayText = t => t[0].toUpperCase() + t.slice(1) + (/[.!?]$/.test(t) ? '' : '.');
@@ -111,7 +110,6 @@ const jobs = [
   ...Object.entries(KOP).map(([id, text]) => ({ file: `sounds/ko-pattern/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...Object.entries(KO).map(([id, text]) => ({ file: `sounds/ko/${id}.mp3`, voice: KO_VOICE, text, rate: 1 })),
   ...words.map(w => ({ file: `sounds/en/${w}.mp3`, voice: EN_VOICE, text: w[0].toUpperCase() + w.slice(1) + '.', rate: EN_RATE })),
-  ...cvc.map(w => ({ file: `sounds/en-drive/q-${w}.mp3`, voice: EN_VOICE, text: `Which way is ${w}?`, rate: EN_RATE })),
   ...ELS.map(([id, text]) => ({ file: `sounds/en-ui/${id}.mp3`, voice: EN_VOICE, text, rate: EN_RATE })),
   ...Object.entries(END).map(([id, text]) => ({ file: `sounds/en-drive/${id}.mp3`, voice: EN_VOICE, text, rate: EN_RATE })),
   ...sentences.flatMap(t => [
