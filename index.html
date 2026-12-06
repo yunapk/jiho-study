@@ -1242,6 +1242,7 @@ button.slot{font:inherit;color:inherit;width:100%;cursor:pointer;-webkit-tap-hig
     <button class="revok" id="rEvoOk">우와, 좋아!</button>
   </div>
 </div>
+<div class="pkdots" id="pkDots" hidden></div><div class="pkcard" id="pkCard" role="status" aria-live="polite" hidden></div><div class="pkbot" id="pkBot" role="status" hidden></div>
 <section class="drive" id="drive" aria-label="갈림길 드라이브" hidden>
   <style id="dvKf"></style>
   <div class="dvpick" id="dvPick">
@@ -1368,6 +1369,40 @@ html.dvon,html.dvon body{overflow:hidden}
 @keyframes dvshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-2deg)}75%{transform:translateX(8px) rotate(2deg)}}
 .dvask .hpbtn.pulse{animation:dvpulse 1s ease-in-out infinite}
 @keyframes dvpulse{0%,100%{box-shadow:0 4px 0 #1d5ea8,0 0 0 0 rgba(47,127,216,.5)}50%{box-shadow:0 4px 0 #1d5ea8,0 0 0 10px rgba(47,127,216,0)}}
+/* 고르기 규칙 (2026-12-06): 처음에 맞히기 점 · 결과 카드 · 로봇 말풍선 · 빨간 테두리 · 숨 고르기 */
+.pkdots{position:absolute;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:3px 10px;box-shadow:0 2px 0 rgba(43,52,69,.12),0 0 0 1.5px #e3e9f2;font-size:12px;color:#5b6577;line-height:16px;pointer-events:none;white-space:nowrap}
+.pkdots span{margin-right:2px}
+.pkdots i{width:10px;height:10px;border-radius:50%;background:#e3e7ee}
+.pkdots i.on{background:#ffc93c;box-shadow:0 0 0 2px #fff3c4}
+.pkdots.fx,.pkcard.fx,.pkbot.fx{position:fixed;z-index:47}
+.pkcard{position:absolute;transform:translateX(-50%);z-index:31;width:min(330px,calc(100vw - 40px));box-sizing:border-box;background:#fff;border-radius:26px;padding:12px 16px;box-shadow:0 8px 24px rgba(43,52,69,.2),0 0 0 2px #eef2f7;display:flex;align-items:center;gap:12px;text-align:left;pointer-events:none;animation:pkpop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pkpop{from{opacity:0;transform:translate(-50%,40px) scale(.9)}to{opacity:1;transform:translate(-50%,0)}}
+.pkic{flex:none;width:58px;height:58px;position:relative;display:flex;align-items:center;justify-content:center}
+.pkic>svg{width:58px;height:58px;display:block}
+.pkic>b{position:absolute;right:-8px;bottom:-6px;font:800 20px/1 "Baloo 2",sans-serif;color:#e0a412}
+.pkic.ring>svg+svg{position:absolute;left:17px;top:17px;width:24px;height:24px}
+.pkt{stroke-dasharray:119.4;stroke-dashoffset:0;animation:pkring 2s linear forwards}
+@keyframes pkring{to{stroke-dashoffset:119.4}}
+.pkic.ear>svg{animation:pkear .5s ease-in-out 4;transform-origin:50% 90%}
+@keyframes pkear{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.pktx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pktx b{font-size:19px;color:#2B3445;line-height:1.2;font-weight:inherit}
+.pktx span{font-size:14px;color:#6b7486;line-height:1.3}
+.pktx i{font-style:normal}
+.pktx .pkplus{display:flex;align-items:center;gap:2px;font:800 22px/1 "Baloo 2",sans-serif;color:#e0a412}
+.pkplus svg{width:24px;height:24px}
+.pkcard.again .pktx b{color:#4b5568}
+.pkcard[lang=en],.pkbot[lang=en]{font-family:"Nunito",system-ui,sans-serif;font-weight:800}
+.pkbot{position:absolute;transform:translateX(-50%);z-index:32;display:flex;align-items:flex-end;gap:4px;pointer-events:none;width:min(330px,calc(100vw - 40px));animation:pkpop .6s cubic-bezier(.2,1.5,.4,1) both}
+.pkbot img{width:84px;height:84px;flex:none;display:block}
+.pkbot p{margin:0 0 34px;background:#fff;border-radius:20px 20px 20px 6px;padding:10px 14px;box-shadow:0 6px 18px rgba(43,52,69,.2),0 0 0 2px #eef2f7;display:flex;flex-direction:column;gap:2px;text-align:left}
+.pkbot p b{font-size:17px;color:#2B3445;font-weight:inherit;line-height:1.2}
+.pkbot p span{font-size:14px;color:#6b7486}
+.pk-no{outline:4px solid #ff5a5f!important;outline-offset:2px}
+.pk-glow{outline:4px solid #ffc93c!important;outline-offset:2px;filter:drop-shadow(0 0 10px rgba(255,201,60,.85))}
+.pk-wait button,.pk-wait .pc,.dvsigns.pk-wait .dsign{opacity:.45;cursor:default;transition:none}
+.pk-wait .pk-no{opacity:.7}
+@media (prefers-reduced-motion:reduce){.pkcard,.pkbot,.pkic.ear>svg,.pkt{animation:none}}
 /* ABC 도로 게임 카드 안 글씨는 영어 (2026-12-06): 영어 글꼴 Nunito 800 */
 #english .card{font-family:"Nunito",system-ui,sans-serif;font-weight:800}
 /* 깜빡이 (시안 ko-1b-road-blinker) · 경적 · 영어 자막 · 깜빡이 보너스 */
@@ -2105,6 +2140,128 @@ const cancelAuto = () => {
   auto = null;
 };
 const goNext = () => { const n = auto ? auto.next : nextQ; cancelAuto(); n(); };
+/* ---------- 고르기 규칙 (2026-12-06, 부모 요청: 보기를 다 눌러서 별만 모으지 않게) ----------
+   보기 중 정답 하나를 고르는 모든 게임(듣고 고르기·첫소리·빠진 모음·짝 맞추기·한글 듣고 고르기·한글 짝 맞추기·숫자 게임·규칙 찾기·갈림길 드라이브)이 같이 써요.
+   ① 별은 한 번에 맞혔을 때만(+1). 틀린 뒤 맞히면 칭찬만, 별·차고·하루 기록·집 짓기는 없음. 먼저 틀린 보기는 빨간 테두리로 남겨요.
+   ② 틀리면 2초 숨 고르기: 보기를 모두 흐리게 + 누를 수 없게, 카드 "앗, 아니야! 다시 잘 들어 봐요" + 줄어드는 파란 원, 문제 낱말을 한 번 더.
+   ③ 한 번에 맞히기 3번 연속이면 보너스: 귀가 쫑긋! 별 +2(정답 1 + 보너스 1). 점은 다시 0부터. 틀리면 0으로. 연속 기록은 게임마다 따로.
+   ④ 문제 소리가 아직 나오는 중에 누르면 틀린 걸로 치지 않고, 지금 키우는 로봇이 "잠깐! 소리가 아직 안 끝났어".
+   점(처음에 맞히기 ●●○)과 결과 카드는 문서 위에 떠 있어요(#pkDots, #pkCard, #pkBot). 카드는 보기를 가리지 않는 자리에(보기 위 빈 곳, 모자라면 카드 위쪽 머리 쪽으로). */
+const PK = { key: '', st: {}, miss: {}, wait: false, talk: 0, talking: false, restore: null, t1: 0, t2: 0, t3: 0, drv: null };
+/* 지금 보이는 고르기 게임: card(흰 카드), box(보기 묶음) */
+const PK_REG = [
+  { key: () => 'hear', card: 'hear', box: 'hearCh' }, { key: () => 'first', card: 'first', box: 'firstCh' }, { key: () => 'vowel', card: 'vowel', box: 'vowelCh' },
+  { key: () => 'match', card: 'match', box: 'mboard' }, { key: () => 'khear', card: 'khear', box: 'khCh' }, { key: () => 'kmatch', card: 'kmatch', box: 'kmboard' },
+  { key: () => 'm-' + mode, card: 'mcard', box: 'choices' }, { key: () => 'pattern', card: 'pat', box: 'patCh' },
+];
+const pkEn = () => PK.drv ? PK.drv === 'en' : (typeof curView === 'function' && curView() === 'english');
+const pkT = (ko, en) => pkEn() ? en : ko;
+const PK_V = {
+  again: [KO('pk-again', '맞았어! 다음엔 끝까지 잘 듣고 골라 보자!'), EL('pk-again', "That's right! Listen carefully next time!")],
+  oops: [KO('pk-oops', '앗, 아니야! 다시 잘 들어 봐요'), EL('pk-oops', 'Oops! Listen again...')],
+  count: [KO('pk-count', '앗, 아니야! 다시 잘 세어 봐요'), EL('pk-oops', 'Oops! Listen again...')],
+  bonus: [KO('pk-bonus', '귀가 쫑긋! 보너스 별!'), EL('pk-bonus', 'Super ears! Two stars!')],
+};
+const pkV = k => PK_V[k][pkEn() ? 1 : 0];
+Object.values(PK_V).forEach(v => v.forEach(x => load(x[0])));
+const pkCur = () => {
+  if (PK.drv) return { key: 'drive-' + PK.drv, drive: true, box: $('dvSigns') };
+  for (const r of PK_REG) { const c = $(r.card); if (c && !c.hidden && c.offsetParent) return { key: r.key(), card: c, box: $(r.box) }; }
+  return null;
+};
+const PK_STAR = (c, s) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="${c}" stroke="${s}" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+const PK_EAR = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 18a11 11 0 0 1 22 0c0 6-4 8-6 11s-1 9-7 10c-4 1-6-2-6-4" fill="#ffd9c7" stroke="#2B3445" stroke-width="3" stroke-linecap="round"/><path d="M19 18a6 6 0 0 1 12 0c0 3-3 4-4 6" fill="none" stroke="#2B3445" stroke-width="3" stroke-linecap="round"/><path d="M40 10q4 4 4 10M6 10q-4 4-4 10" fill="none" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/></svg>';
+const PK_SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#2f7fd8"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="#2f7fd8" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+/* 점 3개: 흰 카드 위 가장자리 가운데(드라이브는 위 줄 아래) */
+const pkDraw = () => {
+  const el = $('pkDots'), c = pkCur();
+  if (!c) { el.hidden = true; return; }
+  const n = PK.st[c.key] || 0;
+  el.innerHTML = `<span>${pkT('처음에 맞히기', 'First try')}</span>` + [0, 1, 2].map(i => `<i class="${i < n ? 'on' : ''}"></i>`).join('');
+  el.setAttribute('aria-label', pkT(`처음에 맞히기 ${n} / 3`, `First try ${n} / 3`));
+  el.hidden = false; el.classList.toggle('fx', !!c.drive);
+  if (c.drive) { const b = $('dvProg').getBoundingClientRect(); el.style.top = (b.bottom + 8) + 'px'; el.style.left = '50%'; }
+  else { const r = c.card.getBoundingClientRect(); el.style.top = (r.top + scrollY - 12) + 'px'; el.style.left = (r.left + r.width / 2) + 'px'; }
+};
+/* 결과 카드·로봇을 둘 자리: 보기 위 빈 곳. 모자라면 보기 바로 위에 붙여 머리 쪽으로 올려요 */
+const pkPlace = el => {
+  const c = pkCur(); if (!c) return false;
+  el.classList.toggle('fx', !!c.drive);
+  const h = el.offsetHeight;
+  if (c.drive) { const b = $('dvProg').getBoundingClientRect(), s = c.box.getBoundingClientRect(); el.style.left = '50%'; el.style.top = Math.max(b.bottom + 36, Math.min(b.bottom + 40, s.top - h - 8)) + 'px'; return true; }
+  const r = c.card.getBoundingClientRect(), o = (c.box || c.card).getBoundingClientRect();
+  const free = o.top - r.top - 22;
+  let top = free >= h ? r.top + 16 : o.top - h - 8;
+  if (el.id === 'pkCard' && (el.classList.contains('count') || el.classList.contains('oops')) && c.card.id === 'mcard') top = r.top - h + 10;   /* 숫자 게임에서 틀렸을 때: 다시 셀 수 있게 차 그림 위가 아니라 카드 위쪽에 */
+  el.style.left = (r.left + r.width / 2) + 'px'; el.style.top = (top + scrollY) + 'px';
+  return true;
+};
+const pkHide = () => { $('pkCard').hidden = true; clearTimeout(PK.t2); };
+/* kind: one(한 번에) · bonus · again(다시 해서) · oops(숨 고르기) · count(숫자 숨 고르기) */
+const pkShow = (kind, word, cheer) => {
+  const el = $('pkCard'), n = PK.st[(pkCur() || {}).key] || 0;
+  const en = pkEn(), wd = word ? String(word) : '';
+  const josa = en ? '' : (w => { const ch = w.slice(-1), c = ch.charCodeAt(0); if (c >= 0xAC00 && c <= 0xD7A3) return (c - 0xAC00) % 28 ? '이야' : '야'; return /[013678]$/.test(w) ? '이야' : '야'; })(wd);
+  let h = '';
+  if (kind === 'one') h = `<div class="pkic">${PK_STAR('#ffc93c', '#e0a412')}<b>+1</b></div><div class="pktx"><b>${en ? 'Got it in one! ★+1' : `${cheer || '딩동댕!'} 한 번에 맞혔어요`}</b>`
+    + `<span>${en ? (n === 2 ? 'One more for a bonus star!' : 'Two more for a bonus star!') : (n === 2 ? '한 번 더 맞히면 보너스 별!' : '두 번 더 맞히면 보너스 별!')}</span></div>`;
+  else if (kind === 'bonus') h = `<div class="pkic ear">${PK_EAR}</div><div class="pktx"><b>${en ? 'Super ears!' : '귀가 쫑긋!'}</b><span class="pkplus">${PK_STAR('#ffc93c', '#e0a412')}${PK_STAR('#ffc93c', '#e0a412')} +2</span><span>${en ? '+2 stars' : '정답 별 1개 + 보너스 별 1개'}</span></div>`;
+  else if (kind === 'again') h = `<div class="pkic">${PK_STAR('#eef0f4', '#b8bfcc')}</div><div class="pktx"><b>${!wd ? (en ? 'That’s right!' : '맞았어!') : en ? `That’s right! It’s <i class="en">${wd}</i>.` : `맞았어! ${wd}${josa}`}</b>`
+    + `<span>${en ? 'Stars are for first tries.' : '별은 한 번에 맞혀야 받아요'}</span><span>${en ? 'Listen carefully next time!' : '다음엔 끝까지 잘 듣고 골라 보자!'}</span></div>`;
+  else h = `<div class="pkic ring"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="#dcebfb" stroke-width="5"/><circle class="pkt" cx="22" cy="22" r="19" fill="none" stroke="#2f7fd8" stroke-width="5" stroke-linecap="round" transform="rotate(-90 22 22)"/></svg>${PK_SPK}</div>`
+    + `<div class="pktx"><b>${en ? 'Oops! Listen again...' : kind === 'count' ? '앗, 아니야! 다시 잘 세어 봐요' : '앗, 아니야! 다시 잘 들어 봐요'}</b></div>`;
+  $('pkBot').hidden = true; clearTimeout(PK.t3);
+  el.className = 'pkcard ' + kind; el.lang = en ? 'en' : 'ko'; el.innerHTML = h; el.hidden = false;
+  if (!pkPlace(el)) el.hidden = true;
+  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+};
+/* 문제 소리가 나오는 동안(promise)은 "너무 빨리" */
+const pkAsk = p => { const t = ++PK.talk; PK.talking = true; Promise.resolve(p).then(() => { if (PK.talk === t) PK.talking = false; }); return p; };
+/* 보기를 눌렀을 때: 눌러도 되면 true. 숨 고르기 중이면 무시, 소리가 아직이면 로봇이 알려 줘요 */
+const pkGate = () => {
+  if (PK.wait) return false;
+  if (!PK.talking) return true;
+  const el = $('pkBot'), R = ROBOTS[rState().k], s = rState().stage;
+  el.innerHTML = `<img src="assets/robots/robot-${R.id}-${s}.svg" alt=""><p><b>${pkT('잠깐! 소리가 아직 안 끝났어', 'Wait! Listen to the end.')}</b><span>${pkT('끝까지 잘 듣고 같이 골라 보자~', 'Let’s choose together!')}</span></p>`;
+  el.lang = pkEn() ? 'en' : 'ko'; el.hidden = false; $('pkCard').hidden = true;
+  if (!pkPlace(el)) el.hidden = true;
+  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  clearTimeout(PK.t3); PK.t3 = setTimeout(() => { el.hidden = true; }, 2600);
+  return false;
+};
+const pkUnwait = () => { clearTimeout(PK.t1); if (PK.restore) { const f = PK.restore; PK.restore = null; f(); } PK.wait = false; };
+/* 새 문제: 이번 문제는 아직 안 틀렸어요 */
+const pkNew = key => { pkUnwait(); pkHide(); $('pkBot').hidden = true; PK.talking = false; PK.talk++; if (key) PK.miss[key] = false; setTimeout(pkDraw, 0); };
+/* 화면·게임이 바뀌면: 떠 있는 것만 정리 (연속 기록은 게임마다 그대로) */
+const pkSync = () => { pkUnwait(); pkHide(); $('pkBot').hidden = true; PK.talking = false; PK.talk++; setTimeout(pkDraw, 0); };
+/* 틀림: 빨간 테두리, 2초 동안 모든 보기 흐리게 + 못 누르게, 카드 + 문제 낱말 한 번 더 */
+const pkWrong = (btn, items, kind = 'oops', pre = []) => {
+  const c = pkCur(); if (!c) return;
+  PK.miss[c.key] = true; PK.st[c.key] = 0; pkDraw();
+  if (btn) btn.classList.add('pk-no');
+  pkUnwait();
+  const box = c.box, bs = box ? [...box.querySelectorAll('button')].filter(b => !b.disabled) : [];
+  PK.wait = true; bs.forEach(b => { b.disabled = true; }); if (box) box.classList.add('pk-wait');
+  PK.restore = () => { bs.forEach(b => { b.disabled = false; }); if (box) box.classList.remove('pk-wait'); };
+  pkShow(kind);
+  if (items) pkAsk(speak([...pre, pkV(kind), ...items]));
+  PK.t1 = setTimeout(() => { pkUnwait(); if ($('pkCard').classList.contains(kind)) pkHide(); if (PK.after) { const f = PK.after; PK.after = null; f(); } }, 2000);
+};
+/* 맞힘: 한 번에 맞혔으면 별(+1, 세 번 연속이면 +2), 아니면 칭찬만. voice: 게임 칭찬 뒤에 이어 말할 것 */
+const pkRight = (word, cheer) => {
+  const c = pkCur(), key = c ? c.key : '';
+  if (!c) { addStar(1); return { first: true, bonus: false, n: 1, voice: [] }; }   /* 규칙 밖 게임(글자 로켓·낱말 기차)은 예전처럼 */
+  pkUnwait(); $('pkBot').hidden = true;
+  const first = !PK.miss[key]; let n = 0, bonus = false;
+  if (first) { n = 1; PK.st[key] = (PK.st[key] || 0) + 1; if (PK.st[key] >= 3) { bonus = true; n = 2; PK.st[key] = 0; } }
+  else PK.st[key] = 0;
+  pkShow(bonus ? 'bonus' : first ? 'one' : 'again', word, cheer);
+  if (n) addStar(n);   /* 별·차고·하루 기록은 한 번에 맞힌 문제만 */
+  pkDraw();
+  return { first, bonus, n, voice: bonus ? [pkV('bonus')] : first ? [] : [pkV('again')] };
+};
+addEventListener('resize', () => { pkDraw(); });
+
 /* 미리 풀어 둔 소리면 길이를 알 수 있어요. 모르면 한 마디에 1.2초로 어림 */
 const estimate = async items => {
   let t = 0;
@@ -2573,7 +2730,8 @@ const newQ = () => {
   $('mksteps').hidden = mode !== 'make'; ch.classList.remove('hide');
   if (mode === 'make') mkStep(1);
   if (mode === 'sub') subStart();
-  if (mode === 'friend' && !$('math').hidden) speak([KO('friend-q', '몇 대가 더 들어갈 수 있을까?')]);   /* 10 친구: 질문을 목소리로 (2026-12-05) */
+  pkNew('m-' + mode);
+  if (mode === 'friend' && !$('math').hidden) pkAsk(speak([KO('friend-q', '몇 대가 더 들어갈 수 있을까?')]));   /* 10 친구: 질문을 목소리로 (2026-12-05) */
 };
 /* ---------- 10 만들기 (2단계, 2026-12-05): ① 차를 넣어서 주차장 꽉 채우기 → ② 모두 몇 대? ----------
    ① 들어올 차를 빈칸으로 끌어서(또는 차 톡 → 빈칸 톡). 다 채우면 "열!"과 함께 ②.
@@ -2591,7 +2749,7 @@ const mkStep = (n, pre = []) => {
     hint = '꽉 찬 주차장 10대에 남은 차를 더해 봐요';
     const lb = $('incLabel'); if (lb) lb.remove();   /* 남은 차는 이름 없이 그대로 */
   }
-  speak([...pre, KO(`mk-${n}`, n === 1 ? '차를 넣어서 주차장을 꽉 채워 볼까?' : '꽉 찼다! 모두 몇 대일까?')]);
+  pkAsk(speak([...pre, KO(`mk-${n}`, n === 1 ? '차를 넣어서 주차장을 꽉 채워 볼까?' : '꽉 찼다! 모두 몇 대일까?')]));
 };
 /* 이어 세기: 밖의 차를 누를 때마다 위에 다음 숫자 */
 const countOn = b => {
@@ -2660,23 +2818,24 @@ $('choices').addEventListener('click', e => {
   }
   const n = +b.dataset.n;
   if (mode === 'make' && mk && mk.step < 2) return;   /* 10 만들기 ①: 아직 답을 고를 때가 아니에요 */
+  if (!pkGate()) return;
   if (n === ans) {
-    solved = true; b.classList.add('ok');
+    solved = true; b.classList.add('ok', 'pk-glow');
     ch.querySelectorAll('button').forEach(x => { if (x !== b) x.classList.add('dim'); });
     const eq = $('eq');
     if (mode === 'flash') { eq.innerHTML = `<span class="ko">${ans}대!</span>`; const L = $('beads').querySelector('.lots'); L && L.classList.remove('cover'); $('beads').querySelector('.fbar i').style.width = '0%'; $('cap').textContent = ''; }
     else if (eq.innerHTML.includes('?')) eq.innerHTML = eq.innerHTML.replace('?', ans);
     if (mode === 'friend') $('beads').querySelectorAll('.cell.dash').forEach(c => { c.classList.remove('dash'); c.innerHTML = carSVG(mixCars(1)[0], ' in'); });
     if (mode === 'on') $('beads').querySelectorAll('.oc:not(.counted)').forEach(x => { onNext++; x.querySelector('span').textContent = onNext; x.classList.add('counted'); });
+    const r = pkRight(`${ans}${mode === 'sub' ? '개' : '대'}`);   /* 별·집 짓기는 한 번에 맞혔을 때만 */
     const p = pickPraise(); /* 칭찬은 목소리로만 */
-    const finished = buildStep();
-    const items = [KO(`num-${ans}`, `${ans}!`), KO(p[0], p[1]), ...(finished ? [KO('house-done', '집 완성!')] : [])];
-    speak(items);
-    addStar(1); /* 차고 알림이 있으면 이어서 말해요 → chain 이 그것까지 기다려요 */
+    const finished = r.first && buildStep();
+    const items = r.first ? [KO(`num-${ans}`, `${ans}!`), KO(p[0], p[1]), ...(finished ? [KO('house-done', '집 완성!')] : []), ...r.voice] : [KO(`num-${ans}`, `${ans}!`), ...r.voice];
+    speak(items);   /* 차고 알림이 있으면 이어서 말해요 → chain 이 그것까지 기다려요 */
     startAuto(items, chain, finished);
   } else {
     b.classList.add('no');
-    speak([retry++ % 2 ? KO('retry-again', '한 번 더 해보자!') : KO('retry-count', '다시 세어볼까?')]);
+    pkWrong(b, [], mode === 'pattern' ? 'oops' : 'count');   /* 2초 숨 고르기: "앗, 아니야! 다시 잘 세어 봐요" */
     guide(hint);
     if (mode === 'flash') flashShow(1500);   /* 한 번 더 보여 줘요 */
   }
@@ -2741,6 +2900,7 @@ const renderSet = () => {
   mGen++; mBusy = false; mPairs = []; clearSel(); endDrag();
   const set = mRound[mSetNo], pics = shuffle([...set]);
   cfg.set.textContent = `${mSetNo + 1} / 3`;
+  pkNew(cfg.id === 'm' ? 'match' : 'kmatch');   /* 한 세트 = 한 문제: 세트 안에서 한 번도 안 틀리면 별 */
   mBoard.innerHTML = '<svg class="mlines" aria-hidden="true"></svg>'
     + set.map((w, i) => `<button class="mi mw ${cfg.wcls}" data-w="${w}" style="grid-row:${i + 1}">${cfg.word(w)}</button>`).join('')
     + pics.map((w, i) => `<button class="mi mp" data-w="${w}" style="grid-row:${i + 1}" aria-label="${cfg.en ? 'Picture' : '그림'} ${i + 1}">${cfg.pic(w)}</button>`).join('');
@@ -2758,23 +2918,24 @@ const tryPair = (a, b, line) => {
   if (w.dataset.w !== p.dataset.w) {            /* 틀림: 선이 살짝 흔들리고 사라져요 */
     line.setAttribute('class', 'drag bad');
     setTimeout(() => line.remove(), 450);
+    pkWrong(p, [cfg.say(w.dataset.w)]);   /* 2초 숨 고르기, 고른 그림은 빨간 테두리 */
     return;
   }
   line.remove();
-  w.classList.add('ok'); p.classList.add('ok');
+  w.classList.add('ok'); p.classList.add('ok'); p.classList.remove('pk-no');
   addPair(w, p);
   speak([cfg.say(w.dataset.w)]);
-  dayPlay(cfg.wcls === 'en' ? w.dataset.w : undefined);
+  if (!PK.miss[cfg.id === 'm' ? 'match' : 'kmatch']) dayPlay(cfg.wcls === 'en' ? w.dataset.w : undefined);
   if (mPairs.length < 3) return;
   /* 세트 완성: 단어 소리 → 칭찬, 별 1개, 말이 끝나고 잠깐 뒤 다음 세트 */
   mBusy = true;
-  speak([cfg.cheer()], true);
-  addStar(1);
+  const r = pkRight();
+  speak(r.first ? [cfg.cheer(), ...r.voice] : r.voice, true);
   const g = mGen;
   Promise.all([chain, new Promise(r => setTimeout(r, 1600))]).then(() => setTimeout(() => { if (g === mGen) nextSet(); }, 600));
 };
 const tapItem = it => {
-  if (it.classList.contains('ok')) return;
+  if (it.classList.contains('ok') || PK.wait) return;
   if (mSel === it) { clearSel(); return; }
   if (mSel && isW(mSel) !== isW(it)) { tryPair(mSel, it, null); return; }
   clearSel(); mSel = it; it.classList.add('sel');
@@ -2783,6 +2944,7 @@ mBoard.addEventListener('pointerdown', e => {
   const it = e.target.closest('.mi');
   if (!it || mBusy || it.classList.contains('ok') || mDrag) return;
   e.preventDefault();
+  if (!pkGate()) return;
   try { mBoard.setPointerCapture(e.pointerId); } catch(err) {}
   mDrag = { from: it, id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, line: null };
 });
@@ -3022,9 +3184,9 @@ const draw = (key, all) => {
 const pickFrom = (pool, n, ok) => { const out = []; for (const x of shuffle([...pool])) if (out.length < n && ok(x, out)) out.push(x); return out; };
 const efb = (id, t) => { $(id).innerHTML = t ? `<span>${t}</span>` : ''; };
 const enWin = (card, w, next) => {
-  dayPlay(w);
-  const c = EN_CHEER[enCheer++ % EN_CHEER.length], items = [EN(w), cheerV(c)];
-  const spoken = speak(items); addStar(1);
+  const r = pkRight(w); if (r.first) dayPlay(w);   /* 별·하루 기록·배운 단어는 한 번에 맞혔을 때만 */
+  const c = EN_CHEER[enCheer++ % EN_CHEER.length], items = r.first ? [EN(w), cheerV(c), ...r.voice] : [EN(w), ...r.voice];
+  const spoken = speak(items);
   startAuto(items, spoken, false, card.querySelector('.efb'), next);
 };
 const pending = id => auto && auto.card === id;
@@ -3040,21 +3202,22 @@ const hearNew = () => {
   const set = LISTEN_SETS.find(g => g.includes(w));
   $('hearCh').innerHTML = shuffle([...set]).map((x, i) => `<button class="etile" data-w="${x}" aria-label="Picture ${i + 1}">${picHTML(x)}</button>`).join('');
   efb('hearFb', 'Only the middle sound is different. Listen!');
-  if (!$('hear').hidden) speak([EL('listen', 'Listen!'), EN(w)]);
+  pkNew('hear');
+  if (!$('hear').hidden) pkAsk(speak([EL('listen', 'Listen!'), EN(w)]));
 };
-const hearSay = () => { if (hear.w) speak([EN(hear.w)]); };
+const hearSay = () => { if (hear.w) pkAsk(speak([EN(hear.w)])); };
 $('hearSpk').addEventListener('click', hearSay);
 $('hearAgain').addEventListener('click', hearSay);
 $('hearCh').addEventListener('click', e => {
-  const b = e.target.closest('.etile'); if (!b || hear.busy || b.classList.contains('dim')) return;
+  const b = e.target.closest('.etile'); if (!b || hear.busy || b.classList.contains('dim') || !pkGate()) return;
   if (b.dataset.w === hear.w) {
-    hear.busy = true; b.classList.add('ok');
+    hear.busy = true; b.classList.add('ok', 'pk-glow');
     $('hearCh').querySelectorAll('.etile').forEach(x => { if (x !== b) x.classList.add('dim'); });
     enWin($('hear'), hear.w, hearNew); auto.card = 'hear';
   } else {
     b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
-    speak([EN(b.dataset.w), EL('listen-again', 'Listen again?')]);
-    efb('hearFb', `That’s <b class="en">${b.dataset.w}</b>. Listen again?`);
+    pkWrong(b, [EN(hear.w)]);   /* 2초 숨 고르기 + 문제 단어를 한 번 더 */
+    efb('hearFb', `That’s <b class="en">${b.dataset.w}</b>.`);
   }
 });
 
@@ -3068,7 +3231,8 @@ const firstNew = () => {
   $('firstWord').innerHTML = gapWord(w, 0);
   $('firstCh').innerHTML = shuffle([c, ...others]).map(x => `<button class="blk" data-c="${x}" aria-label="${x} sound">${x}</button>`).join('');
   efb('firstFb', 'Tap a letter to hear its sound');
-  if (!$('first').hidden && !$('english').hidden) speak([EL('first-q', "What's the first sound?")]);   /* 질문을 목소리로 (2026-12-05) */
+  pkNew('first');
+  if (!$('first').hidden && !$('english').hidden) pkAsk(speak([EL('first-q', "What's the first sound?")]));   /* 질문을 목소리로 (2026-12-05) */
 };
 const vowelNew = () => {
   const w = vowel.w = draw('vowel', CVC_W), v = w[1]; vowel.busy = false;
@@ -3078,33 +3242,34 @@ const vowelNew = () => {
   $('vowelWord').innerHTML = gapWord(w, 1);
   $('vowelCh').innerHTML = shuffle([v, ...others]).map(x => `<button class="blk v" data-c="${x}" aria-label="${x} sound">${x}</button>`).join('');
   efb('vowelFb', 'Tap a vowel to fill the gap');
-  if (!$('vowel').hidden && !$('english').hidden) speak([EL('vowel-q', 'Which vowel goes in the middle?')]);   /* 질문을 목소리로 (2026-12-06) */
+  pkNew('vowel');
+  if (!$('vowel').hidden && !$('english').hidden) pkAsk(speak([EL('vowel-q', 'Which vowel goes in the middle?')]));   /* 질문을 목소리로 (2026-12-06) */
 };
-$('firstPic').addEventListener('click', () => first.w && speak([EN(first.w)]));
-$('vowelPic').addEventListener('click', () => vowel.w && speak([EN(vowel.w)]));
+$('firstPic').addEventListener('click', () => first.w && pkAsk(speak([EN(first.w)])));
+$('vowelPic').addEventListener('click', () => vowel.w && pkAsk(speak([EN(vowel.w)])));
 const blockWin = (id, st, b, at, next) => {
-  st.busy = true; b.classList.add('ok');
+  st.busy = true; b.classList.add('ok', 'pk-glow');
   $(id + 'Ch').querySelectorAll('.blk').forEach(x => { if (x !== b) x.classList.add('dim'); });
   $(id + 'Word').innerHTML = gapWord(st.w, at, b.dataset.c, 'on');
   enWin($(id), st.w, next); auto.card = id;
 };
 const shake = b => { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); };
 $('firstCh').addEventListener('click', e => {
-  const b = e.target.closest('.blk'); if (!b || first.busy) return;
+  const b = e.target.closest('.blk'); if (!b || first.busy || !pkGate()) return;
   const c = b.dataset.c;
   if (c === first.w[0]) { first.busy = true; playLetter(c).then(() => { if (first.busy && !auto) blockWin('first', first, b, 0, firstNew); }); }
-  else { stopVoice(); playLetter(c); shake(b); efb('firstFb', 'Tap the picture to hear the word'); }
+  else { shake(b); pkWrong(b, [EN(first.w)]); efb('firstFb', 'Tap the picture to hear the word'); }
 });
 $('vowelCh').addEventListener('click', e => {
-  const b = e.target.closest('.blk'); if (!b || vowel.busy) return;
+  const b = e.target.closest('.blk'); if (!b || vowel.busy || !pkGate()) return;
   const v = b.dataset.c, w = vowel.w, x = w[0] + v + w[2];
   if (v === w[1]) { blockWin('vowel', vowel, b, 1, vowelNew); return; }
   shake(b);
   if (REAL.has(x)) {   /* 틀린 모음이 진짜 단어면 그 단어를 읽어 줘요 */
-    $('vowelWord').innerHTML = gapWord(w, 1, v, 'try'); speak([EN(x)]);
+    $('vowelWord').innerHTML = gapWord(w, 1, v, 'try'); pkWrong(b, [EN(w)], 'oops', [EN(x)]);
     efb('vowelFb', `That’s <b class="en">${x}</b>. What’s the picture?`);
     const g = vowel.w; setTimeout(() => { if (vowel.w === g && !vowel.busy) $('vowelWord').innerHTML = gapWord(w, 1); }, 1100);
-  } else { stopVoice(); playLetter(v); efb('vowelFb', 'Tap the picture to hear the word'); }
+  } else { pkWrong(b, [EN(w)]); efb('vowelFb', 'Tap the picture to hear the word'); }
 });
 
 /* 끌어서 넣기 (글자 로켓 · 낱말 기차 공통, 2026-12-05)
@@ -3332,7 +3497,8 @@ const ptNew = () => {   /* 문제 하나 */
   $('patReadT').textContent = `${shown}…`; $('patRead').hidden = false; $('patYay').hidden = true; $('patGo').hidden = true;
   $('patCh').className = 'pch'; $('patCh').innerHTML = ptTiles(q.opts);
   $('patFb').textContent = '';
-  if (!$('math').hidden && !$('pat').hidden) ptRead(false, [q.gap ? PT_VOICE.qgap : PT_VOICE.qnext]);
+  pkNew('pattern');
+  if (!$('math').hidden && !$('pat').hidden) pkAsk(ptRead(false, [q.gap ? PT_VOICE.qgap : PT_VOICE.qnext]));
 };
 const ptStart = () => { pt.qi = 0; pt.clean = 0; ptNew(); };
 /* 줄 선 차들이 리듬에 맞춰 차례로 통통 튀고, 한 대씩 오른쪽으로 달려 나가요 */
@@ -3354,12 +3520,13 @@ const ptPut = (t, slot) => {
   const q = pt.q, i = +t.dataset.i, v = q.opts[i];
   if (pt.mode === 'make') { ptPlace(t, slot); return; }
   if (pt.busy) return;
+  if (!pkGate()) { t.style.transform = ''; t.classList.remove('drag'); return; }   /* 순서를 읽는 중이면 제자리로 */
   if (ptKey(v) !== ptKey(q.ans)) {   /* 오답: 흔들리고 제자리로, 규칙을 천천히 한 번 더. 두 번 틀리면 정답 칸이 반짝 */
     t.style.transform = ''; t.classList.remove('drag', 'bad'); void t.offsetWidth; t.classList.add('bad');
     pt.miss++;
     if (pt.miss >= 2) { const k = q.opts.findIndex(o => ptKey(o) === ptKey(q.ans)); $('patCh').querySelector(`.ptile[data-i="${k}"]`).classList.add('hint'); }
     $('patFb').textContent = pt.miss >= 2 ? '반짝이는 차를 넣어 볼까?' : '규칙을 다시 들어 봐요';
-    ptRead(true, [PT_VOICE.again]);
+    pkWrong(t, null); pkAsk(ptRead(true, [PT_VOICE.again]));
     return;
   }
   pt.busy = true; ptQuiet(); stopVoice();
@@ -3369,12 +3536,12 @@ const ptPut = (t, slot) => {
   slot.className = 'pslot'; slot.innerHTML = ptSVG(v);
   $('patRead').hidden = true; $('patYay').hidden = false; $('patFb').textContent = '';
   sfx('honk');
-  const p = pickPraise(), finished = buildStep();
-  const items = [PT_VOICE.go, KO(p[0], p[1]), ...(finished ? [KO('house-done', '집 완성!')] : [])];
+  t.classList.add('pk-glow');
+  const r = pkRight(ptName(v, q.how)), p = pickPraise(), finished = r.first && buildStep();
+  const items = r.first ? [PT_VOICE.go, KO(p[0], p[1]), ...(finished ? [KO('house-done', '집 완성!')] : []), ...r.voice] : [PT_VOICE.go, ...r.voice];
   const me = pt.q, gone = () => pt.q !== me || $('pat').hidden;
   const show = (async () => { await ptSleep(350); if (q.gap) await ptLabels(gone); await ptParade(gone); })();
   const spoken = speak(items);
-  addStar(1);
   const last = ++pt.qi >= 5;
   startAuto(items, Promise.all([spoken, show]), finished, $('patFb'), last ? ptEnd : ptNew); auto.card = 'pat';
 };
@@ -3438,7 +3605,7 @@ $('patCh').addEventListener('click', e => {
 $('patRead').addEventListener('click', () => { if (pt.mode === 'q' && !pt.busy) ptRead(false); });
 makeDrag({ board: $('pat'), item: '.pc',
   slots: () => pt.mode === 'make' ? [...$('patRow').querySelectorAll('.pslot.e')].filter(x => !x.innerHTML) : [...$('patRow').querySelectorAll('.pslot.q')],
-  busy: () => pt.busy || pt.mode === 'end', put: ptPut });
+  busy: () => pt.busy || pt.mode === 'end' || (pt.mode === 'q' && PK.wait), put: ptPut });
 patApi = { start: ptStart, lv: () => pt.lv,
   stop: () => { ptQuiet(); if (auto && auto.card === 'pat') cancelAuto(); if (pt.mode === 'q' && pt.busy) { if (pt.qi >= 5) pt.mode = 'end'; } },
   shown: () => { if (!pt.q) ptStart(); else if (pt.mode === 'end' && pt.qi >= 5 && !$('patCh').querySelector('#patMine')) ptEnd(); else if (pt.mode === 'q' && pt.busy) (pt.qi >= 5 ? ptEnd : ptNew)(); else if (pt.mode === 'q') ptRead(false); } };
@@ -3499,6 +3666,7 @@ const renderGameBtn = () => {
     : (g => g.short || g.name)(GAMES[v].list.find(g => g.id === (v === 'korean' ? kg : eg)));
 };
 const showEnglishGame = id => {
+  setTimeout(pkSync, 0);
   EN_PLAY[eg].stop(); micOff(); stopVoice();
   eg = id; saveState({ eg });
   document.querySelectorAll('#english > .card').forEach(c => { c.hidden = c.id !== eg; });
@@ -3583,8 +3751,8 @@ const K_HWORDS = [...new Set([...K_HSETS1, ...K_HSETS2].join(' ').split(' '))];
 [...K_SYLS.map(KSYL), ...K_ALL.map(w => KWORD(w.id)), ...K_HWORDS.map(KHW)].forEach(it => load(it[0]));
 const kPraise = () => { const p = pickPraise(); return KO(p[0], p[1]); };
 /* 정답: 소리 → 칭찬, 별 1개(역·차고), 칭찬이 끝나고 약 1초 뒤 다음 문제(톡 하면 바로) — 123 공사장과 같은 startAuto */
-const kWin = (id, first, next) => {
-  const items = [first, kPraise()], spoken = speak(items); addStar(1);
+const kWin = (id, first, next, word) => {
+  const r = pkRight(word), items = r.first ? [first, kPraise(), ...r.voice] : [first, ...r.voice], spoken = speak(items);   /* 별은 한 번에 맞혔을 때만 */
   startAuto(items, spoken, false, $(id).querySelector('.efb'), next); auto.card = id;
 };
 
@@ -3598,16 +3766,17 @@ const khNew = () => {
   kh.s = w; kh.busy = false;
   $('khCh').innerHTML = shuffle(opts).map(x => `<button class="etile" data-s="${x}" aria-label="${x}"><span class="ksyl">${x}</span></button>`).join('');
   efb('khearFb', '한 글자만 다른 낱말이 나와요');
-  if (!$('khear').hidden && !$('korean').hidden) speak([KHW(w)]);
+  pkNew('khear');
+  if (!$('khear').hidden && !$('korean').hidden) pkAsk(speak([KHW(w)]));
 };
-const khSay = () => { if (kh.s) speak([KHW(kh.s)]); };
+const khSay = () => { if (kh.s) pkAsk(speak([KHW(kh.s)])); };
 $('khSpk').addEventListener('click', khSay); $('khAgain').addEventListener('click', khSay);
 $('khCh').addEventListener('click', e => {
-  const b = e.target.closest('.etile'); if (!b || kh.busy || b.classList.contains('dim')) return;
+  const b = e.target.closest('.etile'); if (!b || kh.busy || b.classList.contains('dim') || !pkGate()) return;
   if (b.dataset.s === kh.s) {
-    kh.busy = true; b.classList.add('ok'); $('khCh').querySelectorAll('.etile').forEach(x => { if (x !== b) x.classList.add('dim'); });
-    kWin('khear', KHW(kh.s), khNew);
-  } else { shake(b); speak([KHW(b.dataset.s)]); efb('khearFb', `그건 '${b.dataset.s}'${iyeyo(b.dataset.s.slice(-1))}. 다시 들어 볼까?`); }
+    kh.busy = true; b.classList.add('ok', 'pk-glow'); $('khCh').querySelectorAll('.etile').forEach(x => { if (x !== b) x.classList.add('dim'); });
+    kWin('khear', KHW(kh.s), khNew, kh.s);
+  } else { shake(b); pkWrong(b, [KHW(kh.s)]); efb('khearFb', `그건 '${b.dataset.s}'${iyeyo(b.dataset.s.slice(-1))}.`); }
 });
 
 /* ③ 낱말 읽기: 그림 + 큰 낱말 + 글자 블록, 듣기·말하기(ko-KR), 이전·다음 (CVC 와 같은 방식) */
@@ -3737,6 +3906,7 @@ const KO_PLAY = {
 };
 let kg = KO_PLAY[STATE.kg] ? STATE.kg : 'khear';   /* 예전에 글자 합체였으면 듣고 고르기로 */
 const showKoreanGame = id => {
+  setTimeout(pkSync, 0);
   KO_PLAY[kg].stop(); micOff(); stopVoice();
   kg = id; saveState({ kg });
   document.querySelectorAll('#korean > .card').forEach(c => { c.hidden = c.id !== kg; });
@@ -3803,6 +3973,7 @@ const renderBase = async () => {
   for (const [i, c] of cells.entries()) if (c.pic) { const t = await rSvg(...c.pic); if (g !== rGen) return; const el = $('rGrid').querySelector(`.rpic[data-i="${i}"]`); if (el) el.innerHTML = t; }
 };
 const robotOpen = () => {
+  setTimeout(pkSync, 0);
   if (!rOn) {
     rOn = curView();
     ['english', 'math', 'korean'].forEach(v => { $(v).hidden = true; });
@@ -4056,7 +4227,7 @@ const dvProg = () => {
   $('dvStar').textContent = stars;
 };
 const dvPopWait = async g => { while (dvAlive(g) && (!$('gPop').hidden || !$('rEvo').hidden)) await dvT(200); };
-const dvClear = () => { $('dvAsk').hidden = $('dvOk').hidden = $('dvTw').hidden = $('dvCap').hidden = $('dvBonus').hidden = true; $('dvHear').classList.remove('pulse'); };
+const dvClear = () => { pkHide(); $('dvAsk').hidden = $('dvOk').hidden = $('dvTw').hidden = $('dvCap').hidden = $('dvBonus').hidden = true; $('dvHear').classList.remove('pulse'); };
 const dvSnap = () => { const r = $('dvRun'); r.classList.add('snap'); r.classList.remove('turnL', 'turnR', 'turnC'); void r.offsetWidth; r.classList.remove('snap'); };
 const dvRoad = async (g, ms) => {
   dv.q = null; dv.lock = true;
@@ -4076,8 +4247,9 @@ const dvFork = async g => {
   $('dvMsg').hidden = true;
   dvScene(q.signs.length === 3 ? 'fork3' : 'fork2'); dvSigns(q);
   await dvT(RMQ.matches ? 150 : 900); if (!dvAlive(g)) return;
+  pkNew('drive-' + dv.lang);
   dvAsk(q, false); dv.lock = false;
-  dvSay(DT().vQ(q.ans));
+  pkAsk(dvSay(DT().vQ(q.ans)));
   return new Promise(res => { dv.res = res; });
 };
 const dvRun = async () => {
@@ -4098,12 +4270,14 @@ const dvRun = async () => {
 };
 const DV_TW = [[10, 30, 26, '#ffd43b', 0], [82, 28, 22, '#fff', -.5], [23, 45, 18, '#fff', -.9], [77, 43, 28, '#ffd43b', -.3], [46, 30, 16, '#ffd43b', -1.1]];
 const dvChoose = async b => {
-  const q = dv.q, g = dv.gen, T = DT(); if (dv.lock || !q) return;
+  const q = dv.q, g = dv.gen, T = DT(); if (dv.lock || !q || !pkGate()) return;
   if (b.dataset.w !== q.ans) {   /* 오답: 표지판이 흔들리고 뿅, 듣기 버튼이 콩콩, 낱말을 다시 읽어 줘요. 벌점 없음 */
     b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
     clearTimeout(b.tm); b.tm = setTimeout(() => b.classList.remove('shake'), 1500);
-    $('dvHear').classList.add('pulse'); dvAsk(q, true);
-    dvS('wrong'); dvSay(T.vNo(q.ans)); return;
+    dvS('wrong');
+    $('dvAsk').hidden = $('dvCap').hidden = true; pkWrong(b, null);   /* 2초 숨 고르기 카드가 말풍선 자리에 */
+    PK.after = () => { if (dv.q === q && !dv.lock) { $('dvHear').classList.add('pulse'); dvAsk(q, true); } };
+    pkAsk(dvSay(T.vNo(q.ans))); return;
   }
   dv.lock = true;
   const k = q.signs.indexOf(q.ans), side = q.signs.length === 3 ? 'LCR'[k] : 'LR'[k], bonus = dv.blink && dv.blink === side;
@@ -4111,13 +4285,14 @@ const dvChoose = async b => {
   b.insertAdjacentHTML('beforeend', `<span class="dchk">${DV_CHK}</span>`);
   dvS('ding');
   const ch = dvCheer();
-  dvClear(); $('dvOkB').textContent = ch[0]; $('dvOkW').textContent = T.okW(q.ans); $('dvOk').hidden = false;
+  dvClear(); b.classList.add('pk-glow');
+  const r = pkRight(q.ans, ch[0]);   /* 결과 카드(한 번에/다시 해서/보너스)가 말풍선 자리에. 별은 한 번에 맞혔을 때만 */
   $('dvTw').innerHTML = DV_TW.map(([x, y, s, c, d]) => `<svg class="dvtwk" style="left:${x}%;top:${y}%;animation-delay:${d}s" width="${s}" height="${s}" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0-9L2.2-2.2 9 0 2.2 2.2 0 9-2.2 2.2-9 0-2.2-2.2Z" fill="${c}"/></svg>`).join(''); $('dvTw').hidden = false;
-  addStar(1); dv.got++;   /* 별·차고·하루 기록 */
+  dv.got += r.n;
   if (bonus) $('dvBonus').hidden = false;   /* 정답 쪽 깜빡이를 켜고 골랐으면 칭찬만 (2026-12-06: 보너스 별은 빼달라고 함) */
   $('dvStar').textContent = stars;
   await dvT(650); if (!dvAlive(g)) return;
-  const said = dvSay([...T.vOk(q.ans, ch), ...(bonus ? [T.vSig()] : [])]);
+  const said = dvSay([...(r.first ? T.vOk(q.ans, ch) : [T.word(q.ans)]), ...r.voice, ...(bonus ? [T.vSig()] : [])]);
   await Promise.all([said, dvT(1500)]); if (!dvAlive(g)) return;
   await dvPopWait(g); if (!dvAlive(g)) return;
   dvBlink(null);   /* 길을 고르면 깜빡이는 저절로 꺼져요 */
@@ -4126,7 +4301,7 @@ const dvChoose = async b => {
   if (dv.res) { const r = dv.res; dv.res = null; r(); }
 };
 const driveOpen = (lang, lv) => {
-  dv.lang = lang === 'en' ? 'en' : 'ko';
+  dv.lang = lang === 'en' ? 'en' : 'ko'; PK.drv = dv.lang; pkSync();
   if (lv) { DLV[dv.lang] = lv; saveState(dv.lang === 'en' ? { dlvEn: lv } : { dlv: lv }); }
   if (rOn) robotClose();
   closeMenu(); micOff(); stopVoice(); if (dv.lang === 'en') EN_PLAY[eg].stop(); else KO_PLAY[kg].stop(); if (auto) goNext();
@@ -4140,7 +4315,7 @@ const driveClose = () => {
   if (!dv.on) return;
   dv.on = false; dv.gen++; dv.q = null; dv.want = false; dv.res = null; clearTimeout(dv.pv); stopVoice(); dvBlink(null);
   if (dv.snd) { try { dv.snd.dispose(); } catch(e) {} dv.snd = null; }
-  $('drive').hidden = true; document.documentElement.classList.remove('dvon');
+  $('drive').hidden = true; document.documentElement.classList.remove('dvon'); PK.drv = null; pkSync();
   if (!$('korean').hidden) KO_PLAY[kg].start();
   if (!$('english').hidden) EN_PLAY[eg].start();
   renderGameBtn();
@@ -4189,6 +4364,7 @@ dvMuteDraw();
 const DV_MENU = lang => `<div class="gitem gdrive" role="group" aria-label="${DV_TXT[lang].area}"><button class="gdmain" data-drive="${lang}"><span class="gico">${DV_ICO}</span><span><b${lang === 'en' ? ' class="en"' : ''}>${DV_TXT[lang].area}</b><small>듣고 갈 길 고르기</small></span></button>`
   + `<div class="gdlv" role="group" aria-label="단계">${[1, 2, 3].map(n => `<button data-dlv="${n}" data-lang="${lang}" aria-label="${n}단계" aria-pressed="${n === DLV[lang]}">${n}</button>`).join('')}</div><span class="gnew">새 놀이</span></div>`;
 const showTab = (view, quiet) => {
+  setTimeout(pkSync, 0);
   if (dv.on) driveClose();
   if (rOn) { rOn = null; $('robot').hidden = true; }
   const t = document.querySelector(`.tab[data-view="${view}"]`);
