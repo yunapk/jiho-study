@@ -212,7 +212,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 [data-tab=ma] .stars{background:transparent;color:var(--sun);border:2px solid var(--sun);box-shadow:none;padding:3px 12px}
 [data-tab=ma] .road{display:none}
 /* 공사장 머리: 왼쪽 = 제목 / 별 개수·게임 버튼 / "집까지 별 ○개", 오른쪽 = 집 짓기 그림 칸 */
-[data-tab=ma] .sky{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"t t h" "s g h" "m m h";column-gap:8px;row-gap:6px;align-items:center;justify-items:start;padding:14px max(5vw,18px) 10px}
+[data-tab=ma] .sky{display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"t t h" "s s h" "m m h";column-gap:8px;row-gap:6px;align-items:center;justify-items:start;padding:14px max(5vw,18px) 10px}
 [data-tab=ma] .top .row,[data-tab=ma] .build{display:contents}
 [data-tab=ma] .top h1{grid-area:t;font-size:23px}
 [data-tab=ma] .stars{grid-area:s;font-size:16px;padding:2px 10px}
@@ -270,30 +270,46 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 .top h1{font-size:clamp(18px,4.9vw,26px);white-space:nowrap}
 .top .row{gap:8px}
 .hbtns{display:flex;align-items:center;gap:5px;flex:none}
-.gbtn{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:3px 9px 3px 8px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff;font-size:15px;line-height:1;white-space:nowrap}
-.gbtn::before,.gbtn::after{content:"";flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.gbtn::before{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Crect x='3' y='3' width='7.5' height='7.5' rx='2'/%3E%3Crect x='13.5' y='3' width='7.5' height='7.5' rx='2'/%3E%3Crect x='3' y='13.5' width='7.5' height='7.5' rx='2'/%3E%3Crect x='13.5' y='13.5' width='7.5' height='7.5' rx='2'/%3E%3C/svg%3E")}
-.gbtn::after{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");width:11px;height:11px;transition:transform .2s}
-.gbtn[aria-expanded=true]{background:#fff;color:#17263b}
-.gbtn[aria-expanded=true]::after{transform:rotate(180deg)}
 [data-tab=ma] .hbtns{display:contents}
-[data-tab=ma] .gbtn{grid-area:g;background:#3a3832;color:#ffe9a8;font-size:15px}
-[data-tab=ma] .gbtn[aria-expanded=true]{background:#ffd34d;color:#1f1e1b}
-/* 게임 목록: 머리 아래가 어두워지고 흰 카드가 펼쳐져요. 게임이 많으면 목록 안에서 스크롤 */
-.gshade{position:fixed;left:0;right:0;bottom:0;top:var(--gTop,0px);background:rgba(15,25,40,.42);z-index:20}
-.gmenu{position:fixed;top:var(--gTop,0px);z-index:21;width:min(330px,calc(100vw - 24px));max-height:calc(100svh - var(--gTop,0px) - 16px);overflow:auto;overscroll-behavior:contain;background:var(--panel);color:var(--ink);border-radius:22px;padding:14px 10px 10px;box-shadow:0 14px 40px #0004}
+/* 놀이 바꾸기 (2026-12-07): 탭 바로 아래 큰 줄 하나. 누르면 아래에서 놀이 판이 올라와요 */
+:root{--pc:#2f7fd8;--pl:#cfe0f5}
+:root[data-tab=ma]{--pc:#c9952f;--pl:#ece4d4}
+:root[data-tab=ko]{--pc:#8f8670;--pl:#e7e1d3}
+.pickbar{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:0 0 12px;padding:8px 10px 8px 8px;border:0;border-radius:20px;background:#fff;box-shadow:0 4px 0 var(--pl),inset 0 0 0 2px var(--pl);color:#2B3445;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pickbar:active{transform:translateY(2px);box-shadow:0 2px 0 var(--pl),inset 0 0 0 2px var(--pl)}
+.pbico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--pc);color:#fff;display:grid;place-items:center}
+.pbico svg{width:28px;height:28px}
+.pbtxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pbtxt small{font-size:13px;line-height:1.2;color:#6b7686}
+.pbtxt b{font-weight:400;font-size:23px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbgo{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 11px 0 15px;border-radius:999px;background:var(--pc);color:#fff;font-size:16px;line-height:1;white-space:nowrap}
+.pbgo svg{width:16px;height:16px}
+.gshade{position:fixed;inset:0;background:rgba(23,38,59,.45);z-index:40;opacity:0;transition:opacity .25s}
+.gmenu{position:fixed;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:680px;max-height:88svh;overflow:auto;overscroll-behavior:contain;z-index:41;background:#fff;color:#2B3445;border-radius:28px 28px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #0003;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.3,1)}
+.gshade.open{opacity:1}
+.gmenu.open{transform:none}
 .gshade[hidden],.gmenu[hidden]{display:none}
-.gmenu h3{margin:2px 10px 8px;font-size:15px;font-weight:400;color:var(--soft)}
-.gitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;border-radius:16px;background:none;border:2px solid transparent}
-.gitem b{display:block;font-weight:400;font-size:20px;line-height:1.25}
-.gitem small{display:block;font-size:14px;line-height:1.3;color:var(--soft)}
-.gico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:light-dark(#e8f2ff,#22364f);color:#2f7fd8}
-.gico svg{width:26px;height:26px}
-.gcat{font-weight:800;font-size:17px;line-height:1}
-.gitem[aria-current=true]{background:light-dark(#e3f0ff,#1f3553)}
-.gitem[aria-current=true] .gico{background:#2f7fd8;color:#fff}
-.gitem.soon{opacity:.45}
-[data-tab=ma] .gitem[aria-current=true]{background:light-dark(#fff3c9,#3a3420);border-color:#ffc93c}
+@media (prefers-reduced-motion:reduce){.gshade,.gmenu{transition:none}}
+.ghandle{width:44px;height:5px;border-radius:3px;background:#d5dce6;margin:0 auto 8px}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.ghead h2{margin:0;font-size:24px;font-weight:400;line-height:1.2}
+.gx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#eef2f7;color:#4a5568;display:grid;place-items:center;cursor:pointer}
+.gx svg{width:20px;height:20px}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gtile{position:relative;min-height:84px;border:0;border-radius:20px;background:#f4f8fd;box-shadow:inset 0 0 0 2px #e1e9f3;color:#2B3445;font:inherit;font-size:17px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;cursor:pointer}
+.gtile .gti{width:44px;height:44px;border-radius:13px;background:var(--tc,#2f7fd8);color:#fff;display:grid;place-items:center}
+.gtile .gti svg{width:26px;height:26px}
+.gtile[aria-current=true]{background:#fff8e1;box-shadow:inset 0 0 0 3px #ffc93c}
+.gchk{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:#ffc93c;color:#fff;display:grid;place-items:center}
+.gchk svg{width:15px;height:15px}
+.gnew2{position:absolute;top:7px;right:7px;background:#e8453c;color:#fff;font-size:12px;line-height:1.3;border-radius:999px;padding:2px 8px}
+.gmenu .glv{margin:14px 2px 0;padding-top:12px;border-top:2px solid #edf1f6}
+.gmenu .glv h3{margin:0 2px 8px;font-size:15px;font-weight:400;color:#6b7686}
+.gmenu .glv div{gap:8px}
+.gmenu .glv button{min-height:44px;border:0;font:inherit;font-size:16px;cursor:pointer}
+.gmenu .glv.col button{min-height:44px}
+.gmenu .glv.dvl div{grid-template-columns:repeat(3,1fr)}
+.gmenu .glv.dvl button[aria-pressed=true]{background:#e0a412;color:#fff}
 .glv{border-top:2px solid var(--line);margin:8px 6px 0;padding-top:10px}
 .glv h3{margin:0 4px 8px}
 .glv div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -310,14 +326,9 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 :root[data-tab=ko]{color-scheme:light;--bg:#f7f4ed;--panel:#fff;--ink:#3a4250;--soft:#6f6857;--line:#e7e1d3}
 [data-tab=ko] .top{background:#d6cdb8;color:#3a4250}
 [data-tab=ko] .road{display:none}
-[data-tab=ko] .gbtn{background:rgba(58,66,80,.08);color:#3a4250}
-[data-tab=ko] .gbtn[aria-expanded=true]{background:#3a4250;color:#fbf8f2}
 [data-tab=ko] .stars{background:#fbf8f2;color:#3a4250;box-shadow:0 2px 0 #0000000f}
 [data-tab=ko] .tab{background:rgba(58,66,80,.07);color:#3a4250}
 [data-tab=ko] .tab[aria-selected=true]{background:#f7f4ed;color:#3a4250}
-[data-tab=ko] .gitem[aria-current=true]{background:#efe9dc}
-[data-tab=ko] .gico{background:#efe9dc;color:#8f8670}
-[data-tab=ko] .gitem[aria-current=true] .gico{background:#8f8670;color:#fff}
 .gko{font-size:17px;line-height:1}
 /* 머리 기찻길 풍경 (높이 64px): 풍경 A(구름·언덕·나무) / B(해·눈 덮인 산), 철로, 기관차가 별 개수만큼 역으로 */
 .rail{display:none;position:relative;height:64px;max-width:760px;margin:8px auto 0}
@@ -438,7 +449,6 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
   <div class="row">
     <h1>지호의 놀이 공부방</h1>
     <div class="hbtns">
-      <button class="gbtn" id="gameBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="gMenu"><span id="gameName">CVC</span></button>
       <div class="stars" aria-live="polite">⭐ <span id="starCount">0</span></div>
     </div>
   </div>
@@ -498,7 +508,7 @@ button:focus-visible{outline:3px solid var(--tom);outline-offset:3px}
 </header>
 
 <style>
-main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
+main{max-width:760px;margin:0 auto;padding:8px max(4vw,14px) 40px}
 /* 첫 화면 = 머리 + 문제 영역. 문제 영역이 화면(사파리 주소창이 보일 때 높이, svh) 나머지를 채워서 차고는 스크롤해야 보여요.
    --headH 는 스크립트가 머리 높이를 재서 넣어요. 아래 여백은 주소창·홈 막대에 버튼이 가리지 않게. */
 #english:not([hidden]),#math:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - var(--headH,0px) - 14px);min-height:calc(100svh - var(--headH,0px) - 14px);padding-bottom:max(22px,env(safe-area-inset-bottom))}
@@ -506,6 +516,7 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 #english .card[hidden]{display:none}
 #english .pic{margin-top:auto} /* 남는 높이는 그림 위·블록 아래로 나눠요 (버튼 줄은 카드 아래쪽) */
 .card{background:var(--panel);border-radius:28px;padding:18px 16px 18px;box-shadow:0 6px 0 var(--line);text-align:center}
+main>section>.card{padding-top:10px;padding-bottom:10px}   /* 놀이 바꾸기 줄(64px)이 들어간 만큼 게임 카드 위아래 여백을 줄였어요 (2026-12-07) */
 .pic{font-size:clamp(64px,18vw,120px);line-height:1;margin:0;user-select:none}
 .pic .psvg{display:block;width:1.05em;height:1.05em;margin:0 auto}
 #cvc .fb{min-height:34px}
@@ -598,6 +609,7 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 @keyframes mshake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px);opacity:1}100%{transform:none;opacity:0}}
 </style>
 <main>
+<button class="pickbar" id="gameBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="gMenu" aria-label="놀이 바꾸기, 지금은 CVC"><span class="pbico" id="gameIco" aria-hidden="true"></span><span class="pbtxt"><small id="gameSub">지금 놀이</small><b id="gameName">CVC</b></span><span class="pbgo" aria-hidden="true">바꾸기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
 <section id="english" aria-labelledby="tab-en" lang="en">
   <div class="card" id="cvc">
     <div class="pic" id="pic" aria-hidden="true"></div>
@@ -899,15 +911,12 @@ main{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 40px}
 [data-tab=ma][data-mt=iv] .sky{background:#f6efe2}
 [data-tab=ma][data-mt=iv] .top h1{color:#3a4250}
 [data-tab=ma][data-mt=iv] .stars{color:#3a4250;border-color:#3a4250}
-[data-tab=ma][data-mt=iv] .gbtn{background:#ece4d4;color:#3a4250}
-[data-tab=ma][data-mt=iv] .gbtn[aria-expanded=true]{background:#3a4250;color:#fbf6ec}
 [data-tab=ma][data-mt=iv] .hmsg{color:#857d70}
 [data-tab=ma][data-mt=iv] .house .crane [fill="#ffd34d"]{fill:#c49a3f}
 [data-tab=ma][data-mt=iv] .house .crane [fill="#d9a300"]{fill:#a88232}
 [data-tab=ma][data-mt=iv] .house .crane [stroke="#d9a300"]{stroke:#a88232}
 [data-tab=ma][data-mt=iv] .hazard{background:repeating-linear-gradient(-45deg,#d9826b 0 12px,#fbf6ec 12px 24px)}
 [data-tab=ma][data-mt=iv] .tabs{background:#ece4d4}
-[data-tab=ma][data-mt=iv] .gitem[aria-current=true]{background:#fbf1dc;border-color:#d9826b}
 </style>
 <section id="math" aria-labelledby="tab-ma" hidden>
   <!-- 숫자 이야기 (2026-12-05): 게임이 아니라 수 개념을 짧은 움직임 + 목소리로 보여 주는 코너 -->
@@ -1225,9 +1234,43 @@ button.slot{font:inherit;color:inherit;width:100%;cursor:pointer;-webkit-tap-hig
   #math .choices{gap:16px}
   #math .choices button{min-height:60px;font-size:44px}
 }
+/* 접은 화면(폭 600 미만, 높이 720 이하, 예: 380×680): 놀이 바꾸기 줄(64px)이 들어간 만큼 카드 안 크기·간격을 조금 줄여서 한 화면에 들어오게 (2026-12-07) */
+@media (max-width:599px) and (max-height:720px){
+  #cvc .pic{font-size:52px}
+  #cvc .word{font-size:46px}
+  #cvc .blk{height:58px;font-size:36px}
+  #cvc .hint{margin-top:4px}
+  #cvc .fb{min-height:24px}
+  #english .wnav{margin-top:12px}
+  .lrow.tr .epic.sm{width:64px;height:64px;font-size:54px}
+  #truck .rpanel{max-width:258px}
+  #truck .sslot{flex-basis:76px}
+  .efb{margin-top:4px}
+  #sayPic{font-size:44px}
+  #sayText{font-size:40px}
+  #speed{margin-top:4px}
+  #say .srow{margin-top:8px}
+  #math .beads.pair .lots:not(.two):not(.half) .cell{aspect-ratio:58/28}
+  #math .beads.mk .lot{width:min(100%,222px)}
+  #math .eq{font-size:34px}
+  #math .q{font-size:24px}
+  #math .choices{margin-top:8px}
+  #khCh .etile{height:48px}
+  #khCh{gap:8px}
+  #khear .spk{width:64px;height:64px}
+  #hear .spk{width:80px;height:80px}
+  #korean #kread .pic{font-size:76px}
+  #kWord{font-size:70px}
+  #korean #kread .blocks .blk{height:42px}
+  #kread .wnav{margin-top:4px}
+  .ktrain .kloco{flex-basis:70px}
+  .kslot{flex-basis:80px}
+  .kcars .kcar{flex-basis:80px}
+  #korean .mi{height:66px}
+}
 </style>
 <div class="gshade" id="gShade" hidden></div>
-<div class="gmenu" id="gMenu" role="dialog" aria-label="게임 고르기" hidden></div>
+<div class="gmenu" id="gMenu" role="dialog" aria-modal="true" aria-label="어떤 놀이를 할까?" hidden></div>
 <img class="zoom" id="zoom" alt="" aria-hidden="true" src="assets/vehicles/v-5-01.svg">
 <!-- 로봇 진화 "짜잔" (새 차 팝업보다 위) -->
 <div class="revo" id="rEvo" role="dialog" aria-modal="true" aria-labelledby="rEvoT" hidden>
@@ -1427,8 +1470,6 @@ html.dvon,html.dvon body{overflow:hidden}
 #drive[data-lang=en] .dvend b{font-size:30px}
 #dvGo.long{font-size:22px}
 #drive[data-lang=en] .dvpick h1 span{font-size:19px;white-space:normal;text-align:center;line-height:1.15;padding:6px 14px}
-.gdrive b.en{white-space:normal!important;font-size:17px!important;line-height:1.1}
-.gdmain>span:last-child{min-width:0}
 .dvend{position:absolute;left:24px;right:24px;top:96px;max-width:340px;margin:0 auto;background:#fff;border-radius:26px;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 rgba(27,35,64,.15);z-index:3;box-sizing:border-box;text-align:center}
 .dvend b{font-weight:400;font-size:34px;color:#e0a412;line-height:1.2}
 .dvend p{margin:0;font-size:21px;line-height:1.3;word-break:keep-all}
@@ -1462,17 +1503,6 @@ html.dvon,html.dvon body{overflow:hidden}
   .dvst{display:inline}
   .dvmid,#dvRun .dvhoodT,.dsign{transition:none}
 }
-/* 게임 목록의 갈림길 드라이브 칸 */
-.gitem.gdrive{position:relative;padding:8px 8px 8px 10px;gap:6px;margin-top:8px;background:#fff6dc!important;box-shadow:0 3px 0 #ecd9a4,inset 0 0 0 2px #f3d98a;border-color:transparent!important}
-.gdmain{display:flex;align-items:center;gap:12px;flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
-.gdrive .gico{background:#e0a412!important;color:#fff}
-.gdrive .gico svg{width:24px;height:24px}
-.gdrive b{font-size:19px!important;white-space:nowrap}
-.gdrive small{white-space:nowrap}
-.gdlv{display:flex;gap:4px;flex:none}
-.gdlv button{width:30px;height:30px;border-radius:9px;font:inherit;font-size:15px;background:#fff;color:#6f6857;box-shadow:inset 0 0 0 2px #e7dcc0;border:0;padding:0;cursor:pointer}
-.gdlv button[aria-pressed=true]{background:#e0a412;color:#fff;box-shadow:0 2px 0 #b8840a}
-.gnew{position:absolute;left:-4px;top:-9px;background:#e8453c;color:#fff;font-size:11px;line-height:1.3;border-radius:999px;padding:2px 7px;pointer-events:none}
 @media (max-width:400px){
   .dvbar{left:10px;right:10px;gap:4px}
   .dvbar .dvx{width:38px;height:38px}
@@ -1534,9 +1564,11 @@ const $ = id => document.getElementById(id);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 /* 머리 높이를 재서 문제 영역이 화면 나머지를 채우게 해요 (탭을 바꾸거나 화면을 접고 펼 때 다시 재요) */
 const headEl = document.querySelector('.top');
-const setHeadH = () => document.documentElement.style.setProperty('--headH', headEl.offsetHeight + 'px');
+/* --headH = 머리 + 놀이 바꾸기 줄(+ 아래 여백 12, main 위 여백 8 − 14). 문제 영역 높이 계산(… − var(--headH) − 14px)에 같이 빠져요 */
+const pickEl = document.getElementById('gameBtn');
+const setHeadH = () => document.documentElement.style.setProperty('--headH', (headEl.offsetHeight + pickEl.offsetHeight + 6) + 'px');
 setHeadH();
-if (window.ResizeObserver) new ResizeObserver(setHeadH).observe(headEl); else addEventListener('resize', setHeadH);
+if (window.ResizeObserver) { const ro = new ResizeObserver(setHeadH); ro.observe(headEl); ro.observe(pickEl); } else addEventListener('resize', setHeadH);
 let stars = 0;
 try { stars = +localStorage.getItem('jiho-stars') || 0; } catch(e) {}
 /* ---------- 지호의 차고 (2026-12-05, 8층 · 72대) ----------
@@ -3657,13 +3689,55 @@ const GAMES = {
 const EN_PLAY = { cvc: { start() {}, stop() { micOff(); } }, match: { start: matchStart, stop: matchStop }, say: { start: sayStart, stop: sayStop },
   hear: enGame('hear'), first: enGame('first'), vowel: enGame('vowel'), truck: enGame('truck') };
 let eg = GAMES.english.list.some(g => g.id === STATE.eg) ? STATE.eg : 'cvc';
+/* 놀이 바꾸기 (2026-12-07): 탭 아래 큰 줄(#gameBtn) + 아래에서 올라오는 놀이 판(#gMenu). 놀이마다 흰 선 아이콘과 색 */
+const PI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const PI_TXT = t => `<svg viewBox="0 0 24 24"><text x="12" y="16.3" text-anchor="middle" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="${t === "cat" ? 11.5 : t.length > 2 ? 10 : 12}" fill="currentColor">${t}</text></svg>`;
+const PK_ICO = {
+  ear: PI('<path d="M6.5 9.5a5.5 5.5 0 0 1 11 0c0 3.2-3.2 4-3.2 7.2a3 3 0 0 1-5.6 1.4"/><path d="M9.6 9.8a2.4 2.4 0 0 1 4.8 0c0 1.6-1.8 2-1.8 3.4"/>'),
+  book: PI('<path d="M3 5.5Q7.5 4 12 6.5Q16.5 4 21 5.5V19Q16.5 17.5 12 20Q7.5 17.5 3 19Z"/><path d="M12 6.5V20"/>'),
+  abc: PI_TXT('ABC'),
+  cat: PI_TXT('cat'),
+  gap: PI('<rect x="1.8" y="7.5" width="6" height="9" rx="1.6"/><rect x="9" y="7.5" width="6" height="9" rx="1.6" stroke-dasharray="2.2 2"/><rect x="16.2" y="7.5" width="6" height="9" rx="1.6"/>'),
+  rocket: PI('<path d="M12 2.8c3 2 4.5 5.5 4.5 9.5L15 17H9l-1.5-4.7C7.5 8.3 9 4.8 12 2.8z"/><circle cx="12" cy="9.8" r="1.7"/><path d="M7.6 12.6L5 15.2l.8 3.1 2.9-1.2M16.4 12.6l2.6 2.6-.8 3.1-2.9-1.2M10.4 19.6l1.6 2 1.6-2"/>'),
+  link: PI('<rect x="2.2" y="3.5" width="7.5" height="6.5" rx="1.6"/><rect x="14.3" y="14" width="7.5" height="6.5" rx="1.6"/><path d="M9.7 6.8Q14 6.8 13.5 12T14.3 17.2"/>'),
+  mic: PI('<rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>'),
+  fork: PI('<path d="M12 21V12M12 12L5 4M12 12l7-8"/><path d="M3 7l2-3 3 1M21 7l-2-3-3 1"/>'),
+  train: PI('<rect x="4" y="3" width="16" height="13.5" rx="3.5"/><path d="M4 10.5h16M8.5 16.5l-2.5 4.5M15.5 16.5l2.5 4.5"/><path d="M8 13.5h.01M16 13.5h.01" stroke-width="3"/>'),
+  robot: PI('<rect x="5" y="8" width="14" height="11" rx="3.5"/><path d="M12 8V4.6"/><circle cx="12" cy="3.6" r="1.1"/><path d="M9.5 13h.01M14.5 13h.01" stroke-width="3.2"/><path d="M2.8 12.5v3M21.2 12.5v3"/>'),
+  car: PI('<path d="M3 16.5v-4l2.2-5.3h13.6L21 12.5v4z"/><path d="M3 12.5h18"/><circle cx="7.5" cy="16.8" r="2" fill="currentColor"/><circle cx="16.5" cy="16.8" r="2" fill="currentColor"/>'),
+  eye: PI('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  plus: PI('<path d="M12 4.5v15M4.5 12h15" stroke-width="3.2"/>'),
+  balloon: PI('<ellipse cx="12" cy="9" rx="5.6" ry="6.6"/><path d="M11 16.6h2M12 16.6c0 1.6-1.6 2.2-.8 4.6"/>'),
+  heart: PI('<path d="M12 20s-7.6-4.6-7.6-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.6 2.4C19.6 15.4 12 20 12 20z"/>'),
+  onward: PI('<circle cx="3.8" cy="12" r="1.4" fill="currentColor"/><circle cx="8.3" cy="12" r="1.4" fill="currentColor"/><path d="M12 12h9M17 7.8l4.2 4.2-4.2 4.2"/>'),
+  ten: PI('<rect x="2" y="6.5" width="20" height="11" rx="2"/><path d="M6 6.5v11M10 6.5v11M14 6.5v11M18 6.5v11M2 12h20"/>'),
+  pattern: PI('<circle cx="5" cy="12" r="2.8"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1"/><circle cx="19" cy="12" r="2.8"/>'),
+  story: PI('<path d="M4.5 4h11a3 3 0 0 1 3 3v13.5h-11a3 3 0 0 1-3-3z"/><path d="M4.5 17.5a3 3 0 0 1 3-3h11"/><path d="M10.5 6.8l.8 1.7 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3z" stroke-width="1.4"/>'),
+};
+/* 놀이 → [아이콘, 타일 색] */
+const PK_LOOK = {
+  cvc: ['cat', '#2f7fd8'], hear: ['ear', '#2fa89a'], first: ['abc', '#e8794f'], vowel: ['gap', '#e2637f'], truck: ['rocket', '#6a7fdb'],
+  match: ['link', '#9b6ad6'], say: ['mic', '#3f97c9'],
+  khear: ['ear', '#2fa89a'], kread: ['book', '#2f7fd8'], ktrain: ['train', '#d9826b'], kmatch: ['link', '#9b6ad6'],
+  count: ['car', '#6f9bc4'], flash: ['eye', '#e8794f'], add: ['plus', '#5aa95a'], sub: ['balloon', '#e2637f'], friend: ['heart', '#d95f8a'],
+  on: ['onward', '#2fa89a'], make: ['ten', '#c9952f'], pattern: ['pattern', '#9b6ad6'], story: ['story', '#6a7fdb'],
+  drive: ['fork', '#e0a412'], robot: ['robot', '#5a8fd8'],
+};
+const gBtn = $('gameBtn'), gMenu = $('gMenu'), gShade = $('gShade');
 let rOn = null;   /* 로봇 친구 화면이 열려 있으면 그때의 탭 */
 const curView = () => rOn || (!$('math').hidden ? 'math' : !$('korean').hidden ? 'korean' : 'english');
 const renderGameBtn = () => {
-  const v = curView();
-  $('gameName').textContent = rOn ? '로봇 친구' : v === 'math'
-    ? (mode === 'story' ? '숫자 이야기' : mode === 'pattern' ? `규칙 찾기 · ${patApi ? patApi.lv() : 1}단계` : `${GAMES.math.list.find(g => g.id === mode).name} · ${lvl}단계`)
-    : (g => g.short || g.name)(GAMES[v].list.find(g => g.id === (v === 'korean' ? kg : eg)));
+  const v = curView(), id = rOn ? 'robot' : v === 'math' ? mode : v === 'korean' ? kg : eg;
+  const g = rOn ? null : GAMES[v].list.find(x => x.id === id);
+  const name = rOn ? '로봇 친구' : (g.short || g.name);
+  const lv = rOn ? 0 : v === 'math' ? (mode === 'story' ? 0 : mode === 'pattern' ? (patApi ? patApi.lv() : 1) : lvl) : v === 'english' && eg === 'say' ? sayLv : 0;
+  $('gameName').textContent = name;
+  $('gameSub').textContent = lv ? `지금 놀이 · ${lv}단계` : '지금 놀이';
+  $('gameIco').innerHTML = PK_ICO[(PK_LOOK[id] || PK_LOOK.robot)[0]];
+  gBtn.setAttribute('aria-label', `놀이 바꾸기, 지금은 ${rOn ? '로봇 친구' : g.name}${lv ? ` ${lv}단계` : ''}`);
+  /* 이름이 길면 글씨를 조금 줄여요(23 → 최소 18px) */
+  const b = $('gameName'); b.style.fontSize = '';
+  for (let f = 23; f > 18 && b.scrollWidth > b.clientWidth + 1; f--) b.style.fontSize = f - 1 + 'px';
 };
 const showEnglishGame = id => {
   setTimeout(pkSync, 0);
@@ -3673,28 +3747,38 @@ const showEnglishGame = id => {
   EN_PLAY[eg].start();
   renderGameBtn();
 };
-const gBtn = $('gameBtn'), gMenu = $('gMenu'), gShade = $('gShade');
-const closeMenu = () => { if (gMenu.hidden) return; gMenu.hidden = gShade.hidden = true; gBtn.setAttribute('aria-expanded', 'false'); };
+let gMenuT = 0;
+const closeMenu = () => {
+  if (gMenu.hidden || !gMenu.classList.contains('open')) return;
+  gMenu.classList.remove('open'); gShade.classList.remove('open'); gBtn.setAttribute('aria-expanded', 'false');
+  clearTimeout(gMenuT);
+  gMenuT = setTimeout(() => { gMenu.hidden = gShade.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260);
+};
+const ICO_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const ICO_CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const gTile = (attr, look, name, cur, isNew) => `<button class="gtile" ${attr} aria-current="${!!cur}" style="--tc:${look[1]}"><span class="gti" aria-hidden="true">${PK_ICO[look[0]]}</span><span>${name}</span>${cur ? `<span class="gchk" aria-hidden="true">${ICO_CHK}</span>` : isNew ? '<span class="gnew2">새 놀이</span>' : ''}</button>`;
 const openMenu = byKey => {
   const view = curView(), G = GAMES[view], cur = view === 'math' ? mode : view === 'korean' ? kg : eg;
-  gMenu.innerHTML = `<h3>${G.title}</h3>`
-    + G.list.map(g => `<button class="gitem" data-g="${g.id}" aria-current="${g.id === cur && !rOn}">${g.ico ? `<span class="gico">${g.ico}</span>` : ''}<span><b>${g.name}</b><small>${g.desc}</small></span></button>`).join('')
-    + (view === 'english' ? DV_MENU('en') : '')
-    + (G.more ? `<div class="gitem soon" aria-hidden="true"><span class="gico">${ICO_PLUS}</span><span><b>새 게임 자리</b><small>게임이 늘면 여기에 생겨요</small></span></div>` : '')
-    + (view === 'korean' ? DV_MENU('ko') : '')
-    + `<button class="gitem" data-robot aria-current="${!!rOn}"><span class="gico">${ICO_BOT}</span><span><b>로봇 친구</b><small>놀 때마다 자라는 로봇</small></span></button>`
-    + (G.levels ? `<div class="glv${G.levels.length > 2 ? ' col' : ''}"><h3>${G.levelsTitle || '단계'}</h3><div>${G.levels.map(l => `<button data-lv="${l.n}" aria-pressed="${l.n === (view === 'math' ? lvl : sayLv)}">${l.name}</button>`).join('')}</div></div>` : '');
-  /* 버튼 바로 아래부터 어둡게. ABC 도로는 오른쪽(별) 끝에, 123 공사장은 왼쪽(제목) 끝에 맞춰요 */
-  const r = gBtn.getBoundingClientRect(), row = gBtn.closest('.sky').querySelector('h1').getBoundingClientRect(), stars = document.querySelector('.stars').getBoundingClientRect();
-  document.documentElement.style.setProperty('--gTop', Math.round(r.bottom + 6) + 'px');
-  if (view !== 'math') { gMenu.style.left = 'auto'; gMenu.style.right = Math.max(12, Math.round(innerWidth - stars.right - 4)) + 'px'; }
-  else { gMenu.style.right = 'auto'; gMenu.style.left = Math.max(12, Math.round(row.left - 8)) + 'px'; }
-  gMenu.hidden = gShade.hidden = false; gBtn.setAttribute('aria-expanded', 'true');
+  const lang = view === 'english' ? 'en' : 'ko';
+  gMenu.innerHTML = `<div class="ghandle" aria-hidden="true"></div><div class="ghead"><h2>어떤 놀이를 할까?</h2><button class="gx" data-close aria-label="닫기">${ICO_X}</button></div>`
+    + '<div class="ggrid">'
+    + G.list.map(g => gTile(`data-g="${g.id}"`, PK_LOOK[g.id] || ['story', '#6a7fdb'], g.name, g.id === cur && !rOn)).join('')
+    + (view !== 'math' ? gTile(`data-drive="${lang}"`, PK_LOOK.drive, DV_TXT[lang].area, false, true) : '')
+    + gTile('data-robot', PK_LOOK.robot, '로봇 친구', !!rOn)
+    + '</div>'
+    + (G.levels ? `<div class="glv${G.levels.length > 2 ? ' col' : ''}"><h3>${G.levelsTitle || '단계'}</h3><div>${G.levels.map(l => `<button data-lv="${l.n}" aria-pressed="${l.n === (view === 'math' ? lvl : sayLv)}">${l.name}</button>`).join('')}</div></div>` : '')
+    + (view !== 'math' ? `<div class="glv dvl"><h3>${DV_TXT[lang].area} 단계</h3><div>${[1, 2, 3].map(n => `<button data-dlv="${n}" data-lang="${lang}" aria-pressed="${n === DLV[lang]}">${n}단계</button>`).join('')}</div></div>` : '');
+  clearTimeout(gMenuT);
+  gMenu.hidden = gShade.hidden = false;
+  void gMenu.offsetHeight;   /* 아래에서 올라오는 움직임이 보이게 */
+  gMenu.classList.add('open'); gShade.classList.add('open'); gBtn.setAttribute('aria-expanded', 'true');
+  gMenu.scrollTop = 0;
   const curBtn = gMenu.querySelector('[aria-current=true]'); if (byKey && curBtn) curBtn.focus({ preventScroll: true });  /* 키보드로 열 때만 */
 };
-gBtn.addEventListener('click', e => gMenu.hidden ? openMenu(e.detail === 0) : closeMenu());
+gBtn.addEventListener('click', e => gMenu.classList.contains('open') ? closeMenu() : openMenu(e.detail === 0));
 gShade.addEventListener('click', closeMenu);
 gMenu.addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) { closeMenu(); return; }
   const it = e.target.closest('[data-g]'), lv = e.target.closest('[data-lv]');
   const dvb = e.target.closest('[data-drive],[data-dlv]'); if (dvb) { driveOpen(dvb.dataset.drive || dvb.dataset.lang, dvb.dataset.dlv ? +dvb.dataset.dlv : 0); return; }   /* 갈림길 드라이브: 전체 화면 */
   if (e.target.closest('[data-robot]')) { closeMenu(); robotOpen(); return; }
@@ -3706,12 +3790,11 @@ gMenu.addEventListener('click', e => {
     if (lv) { setLvl(+lv.dataset.lv); saveState({ lvl }); }
     goNext(); renderGameBtn();
   } else if (curView() === 'korean') { if (it && it.dataset.g !== kg) showKoreanGame(it.dataset.g); }
-  else if (lv) { setSayLv(+lv.dataset.lv); if (eg !== 'say') showEnglishGame('say'); }  /* 따라 말하기 단계 → 그 단계로 새 판 */
+  else if (lv) { setSayLv(+lv.dataset.lv); if (eg !== 'say') showEnglishGame('say'); else renderGameBtn(); }  /* 따라 말하기 단계 → 그 단계로 새 판 */
   else if (it && it.dataset.g !== eg) showEnglishGame(it.dataset.g);
 });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !gMenu.hidden) { closeMenu(); gBtn.focus(); } });
-addEventListener('resize', closeMenu);
-addEventListener('scroll', closeMenu, { passive: true });
+addEventListener('keydown', e => { if (e.key === 'Escape' && gMenu.classList.contains('open')) { closeMenu(); gBtn.focus(); } });
+addEventListener('resize', () => renderGameBtn());
 document.querySelectorAll('#english > .card').forEach(c => { c.hidden = c.id !== eg; });
 
 /* ---------- 가나다 기찻길 (한글 읽기, 2026-12-05, 시안 kor_games_sand) ----------
@@ -4360,9 +4443,6 @@ addEventListener('resize', () => {
 });
 dvMuteDraw();
 ['dv-q', 'dv-go', 'dv-end', 'dv-sig'].forEach(id => load(`sounds/ko/${id}.mp3`));
-/* 게임 목록: 한글판은 다섯 번째, 영어판은 맨 아래. 노란 칸 + "새 놀이" + 단계 1·2·3 (시안 ko-menu-5-games) */
-const DV_MENU = lang => `<div class="gitem gdrive" role="group" aria-label="${DV_TXT[lang].area}"><button class="gdmain" data-drive="${lang}"><span class="gico">${DV_ICO}</span><span><b${lang === 'en' ? ' class="en"' : ''}>${DV_TXT[lang].area}</b><small>듣고 갈 길 고르기</small></span></button>`
-  + `<div class="gdlv" role="group" aria-label="단계">${[1, 2, 3].map(n => `<button data-dlv="${n}" data-lang="${lang}" aria-label="${n}단계" aria-pressed="${n === DLV[lang]}">${n}</button>`).join('')}</div><span class="gnew">새 놀이</span></div>`;
 const showTab = (view, quiet) => {
   setTimeout(pkSync, 0);
   if (dv.on) driveClose();
