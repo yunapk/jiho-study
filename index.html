@@ -1242,7 +1242,7 @@ button.slot{font:inherit;color:inherit;width:100%;cursor:pointer;-webkit-tap-hig
   #cvc .hint{margin-top:4px}
   #cvc .fb{min-height:24px}
   #english .wnav{margin-top:12px}
-  .lrow.tr .epic.sm{width:64px;height:64px;font-size:54px}
+  .lrow.tr .epic.sm,#truck .lrow.tr .epic.sm{width:64px;height:64px;font-size:54px}
   #truck .rpanel{max-width:258px}
   #truck .sslot{flex-basis:76px}
   .efb{margin-top:4px}
@@ -1267,6 +1267,49 @@ button.slot{font:inherit;color:inherit;width:100%;cursor:pointer;-webkit-tap-hig
   .kslot{flex-basis:80px}
   .kcars .kcar{flex-basis:80px}
   #korean .mi{height:66px}
+}
+/* 펼친 화면(폭 600 이상, 높이 700 이하, 예: 720×640): 놀이 바꾸기 줄이 들어간 만큼 카드 안 크기·간격을 줄여요 (2026-12-07) */
+@media (min-width:600px) and (max-height:700px){
+  #cvc .pic{font-size:50px}
+  #cvc .word{font-size:48px}
+  #cvc .blk{height:56px;width:60px;font-size:34px}
+  #cvc .acts{padding-top:6px}
+  #cvc .acts .big{min-height:52px;font-size:21px}
+  #cvc .wnav .big{min-height:46px;font-size:18px}
+  #cvc .hint{margin-top:4px}
+  #cvc .fb{min-height:24px}
+  #english .wnav{margin-top:10px}
+  #first .epic,#vowel .epic{width:84px;height:84px;font-size:70px}
+  #firstWord,#vowelWord{font-size:54px}
+  .lrow.tr .epic.sm,#truck .lrow.tr .epic.sm{width:64px;height:64px;font-size:54px}
+  #truck .rpanel{max-width:220px}
+  #truck .sslot{flex-basis:70px}
+  .efb{margin-top:4px}
+  #match .mi,#english .mi{height:66px}
+  #sayPic{font-size:56px}
+  #sayText{font-size:46px}
+  #speed{margin-top:4px}
+  #say .srow{margin-top:6px}
+  #math .eq{font-size:40px}
+  #math .choices{margin-top:8px}
+  #math .choices button{min-height:52px;font-size:38px}
+  #mfb,#patFb{min-height:0}
+  #math .beads.mk .lot{width:210px}
+  #math .lots.cover .lot,#math .beads .lot{max-width:240px}
+  .ststage{min-height:130px}
+  #khCh .etile{height:46px}
+  #khCh{gap:6px}
+  #khear .spk{width:56px;height:56px}
+  #korean #kread .pic{font-size:44px}
+  #kWord{font-size:52px}
+  #kread .acts{padding-top:2px}
+  #korean #kread .blocks .blk{height:44px}
+  #kread .wnav{margin-top:4px}
+  #kread #kHint{margin-top:2px}
+  .ktrain .kloco{flex-basis:60px}
+  .kslot{flex-basis:70px}
+  .kcars .kcar{flex-basis:70px}
+  #korean .mi{height:56px}
 }
 </style>
 <div class="gshade" id="gShade" hidden></div>
