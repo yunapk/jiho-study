@@ -1513,6 +1513,29 @@ html.dvon,html.dvon body{overflow:hidden}
 #drive[data-lang=en] .dvend b{font-size:30px}
 #dvGo.long{font-size:22px}
 #drive[data-lang=en] .dvpick h1 span{font-size:19px;white-space:normal;text-align:center;line-height:1.15;padding:6px 14px}
+/* 영어판 모던 플랫 (2026-12-08, 부모 요청): 흰 바탕 · 회색 Y자 길 · 아이보리 표지판(네이비 테두리, 주황 화살표) + 기둥 하나씩 · 아이보리 동그란 깜빡이. 한글판은 그대로 */
+#drive[data-lang=en],#drive[data-lang=en] .dvrun{background:#fff}
+#drive[data-lang=en] .dvx,#drive[data-lang=en] .dvmute{background:#23395d!important}
+#drive[data-lang=en] .dvprog{background:#23395d}
+#drive[data-lang=en] .dvprog i{background:rgba(255,255,255,.4)}
+#drive[data-lang=en] .dvprog i.on{background:#ffc93c}
+#drive[data-lang=en] .dvstar,#drive[data-lang=en] .dvmsg span,#drive[data-lang=en] .dvpick h1 span{background:#fff;box-shadow:inset 0 0 0 2px #e3e8ef}
+#drive[data-lang=en] .dvask,#drive[data-lang=en] .dvok,#drive[data-lang=en] .dvend{background:#fff;box-shadow:0 0 0 2px #e3e8ef,0 3px 0 #e3e8ef}
+#drive[data-lang=en] .dvcap span{background:#23395d}
+#drive[data-lang=en] .dvask .hpbtn{background:#2f7fd8;box-shadow:0 3px 0 #1d5ea8}
+#drive[data-lang=en] .dsign{background:#fbf5e6;border:3px solid #23395d!important;border-radius:12px;box-shadow:0 3px 0 rgba(35,57,93,.18);color:#23395d!important;text-shadow:none}
+#drive[data-lang=en] .dvsigns.three .dsign{box-shadow:0 3px 0 rgba(35,57,93,.18)}
+#drive[data-lang=en] .dsign .gl,#drive[data-lang=en] .dsign .bt{display:none}
+#drive[data-lang=en] .dsign::before{top:calc(100% + 3px);left:calc(50% - 4px);width:8px;height:var(--pole,40px);background:#6d7a8f;border-radius:0 0 2px 2px}
+#drive[data-lang=en] .dsign::after{top:calc(100% + var(--pole,40px));left:calc(50% - 13px);width:26px;height:6px;border-radius:50%;background:rgba(35,57,93,.14)}
+#drive[data-lang=en] .dsign.ok,#drive[data-lang=en] .dvsigns.three .dsign.ok{box-shadow:0 0 0 5px #ffc93c,0 0 18px 6px rgba(255,201,60,.55)!important}
+#drive[data-lang=en] .dsign.dim{filter:none}
+#drive[data-lang=en] .dsign .dchk{box-shadow:none}
+#drive[data-lang=en] .dvblink{width:64px;height:64px;border-radius:50%!important;background:#fbf5e6;border:3px solid #23395d;box-shadow:0 3px 0 rgba(35,57,93,.25)}
+#drive[data-lang=en] .dvblink svg{stroke:#23395d}
+#drive[data-lang=en] .dvblink.blinkon{animation:dvblinkEn .76s steps(1) infinite}
+@keyframes dvblinkEn{0%{background:#ffb21f;box-shadow:0 0 0 4px rgba(255,178,31,.4),0 0 20px 6px rgba(255,178,31,.6)}50%{background:#fbf5e6;box-shadow:0 3px 0 rgba(35,57,93,.25)}}
+@media (prefers-reduced-motion:reduce){#drive[data-lang=en] .dvblink.blinkon{animation:none;background:#ffb21f}}
 .dvend{position:absolute;left:24px;right:24px;top:96px;max-width:340px;margin:0 auto;background:#fff;border-radius:26px;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 0 rgba(27,35,64,.15);z-index:3;box-sizing:border-box;text-align:center}
 .dvend b{font-weight:400;font-size:34px;color:#e0a412;line-height:1.2}
 .dvend p{margin:0;font-size:21px;line-height:1.3;word-break:keep-all}
@@ -4214,11 +4237,16 @@ const T_ROUND = '<rect x="-5" y="-40" width="10" height="40" fill="#7a5233"/><ci
 const T_PINE = '<rect x="-4" y="-26" width="8" height="26" fill="#6b472c"/><path d="M0-110L-28-40H28Z" fill="#2f8a47"/><path d="M0-90L-24-26H24Z" fill="#37985a"/>';
 const T_SIDE = [[30, 520, .6, T_ROUND], [360, 530, .6, T_PINE], [-10, 640, 1, T_PINE], [400, 660, 1, T_ROUND], [70, 470, .35, T_PINE], [320, 470, .35, T_ROUND]]
   .map(([x, y, k, t]) => `<g transform="translate(${x} ${y}) scale(${k})">${t}</g>`).join('');
+/* 영어판 풍경: 채도 낮은 작은 관목 (2026-12-08) */
+const T_SHRUB = '<ellipse cx="0" cy="0" rx="30" ry="5" fill="#eef0ec"/><circle cx="-14" cy="-14" r="14" fill="#b7c4b1"/><circle cx="12" cy="-15" r="15" fill="#a9b8a3"/><circle cx="0" cy="-24" r="16" fill="#c3cebd"/>';
+const T_SIDE_EN = [[30, 520, .55], [360, 530, .5], [-10, 660, .9], [400, 670, .85]]
+  .map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})">${T_SHRUB}</g>`).join('');
 const DV_CLOUD = '<ellipse cx="0" cy="0" rx="46" ry="20" fill="#fff"/><ellipse cx="-22" cy="-10" rx="24" ry="18" fill="#fff"/><ellipse cx="16" cy="-18" rx="28" ry="22" fill="#fff"/><ellipse cx="0" cy="8" rx="50" ry="10" fill="#e6f2fc"/>';
 const dvWing = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="dvwing" d="M0 0q7-8 14 0q7-8 14 0" fill="none" stroke="#2b3445" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 const dvSky = () => {
   const { W, H, hz, g } = dvGeo(), ly = y => (hz + (y - 436) * g).toFixed(1), sv = $('dvSky');
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  if (dv.lang === 'en') { sv.innerHTML = `<rect width="${W}" height="${H}" fill="#fff"/>`; return; }   /* 영어판 (2026-12-08): 흰 바탕, 하늘·산·들판 없음 */
   $('dvKf').textContent = `@keyframes dvdrift{from{transform:translateX(-160px)}to{transform:translateX(${W + 90}px)}}@keyframes dvfly{from{transform:translate(-80px,150px)}to{transform:translate(${W + 80}px,90px)}}`;
   sv.innerHTML = `<defs><linearGradient id="dvSkyG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fb2f5"/><stop offset="1" stop-color="#d2ecff"/></linearGradient></defs>`
     + `<rect width="${W}" height="${hz}" fill="url(#dvSkyG)"/><circle cx="${W - 72}" cy="96" r="52" fill="#fff6c9" opacity=".45"/><circle cx="${W - 72}" cy="96" r="34" fill="#ffe27a"/>`
@@ -4234,6 +4262,22 @@ const dvScene = mode => {
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
   const road = 'fill="url(#dvRoadG)"';
   let in1 = '';
+  if (dv.lang === 'en') {   /* 영어판 (2026-12-08): 흰 바탕 위 회색 Y자 길 + 흰 점선, 관목만. 철골 빔 없음(표지판마다 기둥) */
+    const R = 'fill="#c5cad2"', D = 'stroke="#fff" stroke-width="5" stroke-dasharray="26 24"';
+    if (mode === 'road') {
+      in1 = `<path d="M178 436H212L470 844H-80Z" ${R}/><path class="dvdash" d="M195 440V844" stroke="#fff" stroke-width="5" stroke-dasharray="30 30"/>`
+        + [['l', 0], ['l', -.8], ['l', -1.6], ['r', -.4], ['r', -1.2], ['r', -2]].map(([s, d]) => `<g class="dvt${s}" style="animation-delay:${d}s"><g transform="scale(.7)">${T_SHRUB}</g></g>`).join('')
+        + `<g class="dvst">${T_SIDE_EN}</g>`;
+    } else if (mode === 'fork2') {
+      in1 = `<path d="M150 600H240L470 844H-80Z" ${R}/><g class="dvfk"><path d="M150 600H196L112 436H86Z" ${R}/><path d="M194 600H240L304 436H278Z" ${R}/><path d="M196 600L112 436H278L194 600Z" fill="#fff"/>`
+        + `<path d="M173 598L99 440M217 598L291 440" stroke="#fff" stroke-width="3" stroke-dasharray="10 12"/><g transform="translate(195 560) scale(.45)">${T_SHRUB}</g></g><path d="M195 610V844" ${D}/>${T_SIDE_EN}`;
+    } else {
+      in1 = `<path d="M140 600H250L470 844H-80Z" ${R}/><g class="dvfk"><path d="M140 600H176L96 436H72Z" ${R}/><path d="M177 600H213L207 436H183Z" ${R}/><path d="M214 600H250L318 436H294Z" ${R}/><path d="M176 600L96 436H183L177 600Z" fill="#fff"/><path d="M213 600L207 436H294L214 600Z" fill="#fff"/>`
+        + `<path d="M158 598L84 440M195 598V440M232 598L306 440" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 11"/></g><path d="M195 610V844" ${D}/>${T_SIDE_EN}`;
+    }
+    sv.innerHTML = `<g class="dvfade"><g transform="translate(${W / 2} ${hz}) scale(${g.toFixed(4)}) translate(-195 -436)">${in1}</g></g>`;
+    return;
+  }
   if (mode === 'road') {
     in1 = `<path d="M178 436H212L470 844H-80Z" ${road}/><path d="M179 436L-60 844M211 436L450 844" stroke="#fff" stroke-width="5"/><path class="dvdash" d="M195 440V844" stroke="#ffd43b" stroke-width="6" stroke-dasharray="30 30"/>`
       + [['l', 0, T_ROUND], ['l', -.8, T_PINE], ['l', -1.6, T_ROUND], ['r', -.4, T_PINE], ['r', -1.2, T_ROUND], ['r', -2, T_PINE]].map(([s, d, t]) => `<g class="dvt${s}" style="animation-delay:${d}s"><g>${t}</g></g>`).join('')
@@ -4259,15 +4303,17 @@ const dvScene = mode => {
 };
 /* 표지판: 2개면 168×104, 3개면 112×104 (좁은 화면은 줄여요). 표지판이 곧 버튼.
    글씨: 한글 Noto Sans KR 800(40 / 30px), 영어 Overpass 900 소문자(44 / 34px). 길면 줄여요 */
-const dvArrow = (deg, s) => `<svg width="${s}" height="${s}" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(${deg} 22 22)"><path d="M22 3L39 21H28.5V41H15.5V21H5Z" fill="#fff"/></g></svg>`;
+const dvArrow = (deg, s, c = '#fff') => `<svg width="${s}" height="${s}" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(${deg} 22 22)"><path d="M22 3L39 21H28.5V41H15.5V21H5Z" fill="${c}"/></g></svg>`;
 const dvBolts = '<span class="gl"></span>' + ['top:4px;left:4px', 'top:4px;right:4px', 'bottom:4px;left:4px', 'bottom:4px;right:4px'].map(p => `<span class="bt" style="${p}"></span>`).join('');
 const dvSignsPos = () => {
   const box = $('dvSigns'), n = box.children.length; if (!n) return;
   const { W, dx, beam } = dvGeo(), three = n === 3, en = dv.lang === 'en';
   const L = Math.max(three ? 8 : 10, dx + (three ? 12 : 18)), R = Math.min(W - (three ? 8 : 10), dx + (three ? 378 : 372)), rw = R - L;
   const sw = Math.floor(three ? Math.min(112, (rw - 12) / 3) : Math.min(168, (rw - 14) / 2));
-  Object.assign(box.style, { left: L + 'px', width: rw + 'px', top: (beam + 34) + 'px' });
+  const top = en ? beam + 14 : beam + 34;   /* 영어판: 빔 없이 표지판마다 기둥 하나, 기둥은 갈래 길 끝(시안 y 460)까지 */
+  Object.assign(box.style, { left: L + 'px', width: rw + 'px', top: top + 'px' });
   box.style.setProperty('--sw', sw + 'px');
+  if (en) { const { hz, g } = dvGeo(); box.style.setProperty('--pole', Math.max(18, Math.round(hz + 24 * g - top - 104)) + 'px'); }
   [...box.children].forEach(b => {
     const len = [...b.dataset.w].length, per = en ? .62 : .98;
     const fs = three ? Math.min(en ? 34 : 30, (sw - 18) / (len * per)) : Math.min(en ? 44 : 40, (sw - 66) / (len * per));
@@ -4278,7 +4324,7 @@ const dvSigns = q => {
   const box = $('dvSigns'), three = q.signs.length === 3;
   box.className = 'dvsigns in' + (three ? ' three' : '');
   box.innerHTML = q.signs.map((w, i) => {
-    const deg = three ? [-40, 0, 40][i] : i ? 38 : -38, ar = dvArrow(deg, three ? 34 : 46);
+    const deg = three ? [-40, 0, 40][i] : i ? 38 : -38, ar = dvArrow(deg, three ? 34 : 46, dv.lang === 'en' ? '#f07f1e' : '#fff');   /* 영어판: 주황 화살표 */
     return `<button class="dsign" data-w="${w}" aria-label="${w}">${dvBolts}${three || !i ? ar : ''}<b>${w}</b>${!three && i ? ar : ''}</button>`;
   }).join('');
   dvSignsPos();
@@ -4295,7 +4341,8 @@ const dvHoodDraw = () => {
   const { W, H } = dvGeo(), cx = W / 2, c = v.color, sv = $('dvHood');
   const hp = `M-20 ${H}V${H - 74}Q${cx} ${H - 142} ${W + 20} ${H - 74}V${H}Z`, bits = dvHoodBits(v, W, H, 124, hp);
   sv.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  sv.innerHTML = `<defs><linearGradient id="dvHoodGr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${dvMix(c, '#ffffff', .15)}"/><stop offset="1" stop-color="${dvMix(c, '#000000', .2)}"/></linearGradient>${bits.clip}</defs>`
+  const fl = dv.lang === 'en';   /* 영어판: 그라데이션 없이 평평한 색 */
+  sv.innerHTML = `<defs><linearGradient id="dvHoodGr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${fl ? c : dvMix(c, '#ffffff', .15)}"/><stop offset="1" stop-color="${fl ? c : dvMix(c, '#000000', .2)}"/></linearGradient>${bits.clip}</defs>`
     + `<g class="dvhoodT"><g class="dvhood" id="dvHoodIn"><path d="${hp}" fill="url(#dvHoodGr)"/>${bits.over}`
     + `<path d="M${cx - 135} ${H - 64}Q${cx} ${H - 110} ${cx + 135} ${H - 64}" fill="none" stroke="${dvMix(c, '#ffffff', .4)}" stroke-width="5" stroke-linecap="round" opacity=".7"/>`
     + `<path d="M${cx} ${H - 109}V${H}" stroke="${dvMix(c, '#000000', .3)}" stroke-width="3" opacity=".5"/>`
@@ -4306,6 +4353,13 @@ const dvPickHead = () => {
   const el = $('dvPHead'), W = el.clientWidth || innerWidth, hh = el.clientHeight || 200, cx = W / 2, sh = hh - 200;
   const hp = `M-20 ${hh}V${hh - 36}Q${cx} ${hh - 72} ${W + 20} ${hh - 36}V${hh}Z`, bits = dvHoodBits(v, W, hh, 68, hp);
   el.setAttribute('viewBox', `0 0 ${W} ${hh}`);
+  if (dv.lang === 'en') {   /* 영어판 (2026-12-08): 흰 바탕 + 회색 길 + 흰 점선 + 관목 */
+    el.innerHTML = `<defs>${bits.clip}</defs><rect width="${W}" height="${hh}" fill="#fff"/>`
+      + `<g transform="translate(${cx - 195} ${sh})"><path d="M180 120H210L330 200H60Z" fill="#c5cad2"/><path d="M195 124V200" stroke="#fff" stroke-width="4" stroke-dasharray="14 12"/>`
+      + `<g transform="translate(110 150) scale(.5)">${T_SHRUB}</g><g transform="translate(290 156) scale(.55)">${T_SHRUB}</g></g>`
+      + `<path d="${hp}" fill="${v.color}"/>${bits.over}<path d="M${cx - 135} ${hh - 28}Q${cx} ${hh - 54} ${cx + 135} ${hh - 28}" fill="none" stroke="#fff" stroke-width="4" opacity=".35"/>${bits.lb}`;
+    return;
+  }
   el.innerHTML = `<defs><linearGradient id="dvPk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5fb2f5"/><stop offset="1" stop-color="#d2ecff"/></linearGradient>${bits.clip}</defs>`
     + `<rect width="${W}" height="${hh}" fill="url(#dvPk)"/><circle cx="${W - 104}" cy="${Math.round(50 * hh / 200)}" r="22" fill="#ffe27a"/>`
     + `<g transform="translate(0 ${sh}) scale(${W / 390} 1)"><path d="M0 120L60 90L120 112L190 80L260 110L320 92L390 110V130H0Z" fill="#a9c9e8"/></g><rect y="${hh - 80}" width="${W}" height="80" fill="#74c27f"/>`
